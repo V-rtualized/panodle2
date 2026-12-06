@@ -65,5 +65,16 @@ export default [
       }
     }
   },
-  prettierConfig
+  prettierConfig,
+  {
+    files: ['src/**/*.test.{js,jsx}', 'api/**/*.test.js'],
+    languageOptions: {
+      globals: {
+        test: 'readonly',
+        expect: 'readonly',
+        describe: 'readonly',
+        afterEach: 'readonly'
+      }
+    }
+  }
 ]

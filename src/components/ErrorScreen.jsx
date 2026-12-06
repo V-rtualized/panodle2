@@ -9,7 +9,7 @@ const ErrorScreen = ({ message }) => (
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
-      padding: '0 0 120px 0',
+      padding: '0 0 40px 0',
       fontFamily: typography.fontFamily.sans
     }}>
     <div style={{ fontSize: typography.fontSize['2xl'], color: colors.error }}>

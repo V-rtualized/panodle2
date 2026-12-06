@@ -19,21 +19,19 @@ const Navigation = () => {
   return (
     <nav
       style={{
-        position: 'fixed',
-        bottom: 0,
-        left: 0,
-        right: 0,
+        position: 'sticky',
+        top: 0,
         background: colors.bgOverlay,
-        borderTop: `3px solid ${colors.borderLight}`,
+        borderBottom: `3px solid ${colors.borderLight}`,
         zIndex: zIndex.navigation,
         backdropFilter: 'blur(10px)',
         boxShadow: shadows.nav
       }}
       role="navigation"
       aria-label="Main navigation">
-      {hasSubNav && <SubNavTabs items={subNavItems} />}
-
       <MainNavTabs items={mainNavItems} />
+
+      {hasSubNav && <SubNavTabs items={subNavItems} />}
     </nav>
   )
 }

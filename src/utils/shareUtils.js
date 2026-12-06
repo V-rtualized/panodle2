@@ -20,23 +20,23 @@ const getStatEmoji = (statValue) => {
   }
 }
 
+// Hints of the original game, in column order.
+const CLASSIC_HINT_KEYS = [
+  'lift',
+  'zone',
+  'difficulty',
+  'category',
+  'length',
+  'starting_elevation',
+  'ending_elevation'
+]
+
 /**
  * Convert a single guess to a row of emojis
  */
-const getGuessRow = (comparison) => {
-  if (!comparison) return '⬜⬜⬜⬜⬜⬜⬜'
-
-  const stats = [
-    comparison.lift,
-    comparison.zone,
-    comparison.difficulty,
-    comparison.features,
-    comparison.length,
-    comparison.starting_elevation,
-    comparison.ending_elevation
-  ]
-
-  return stats.map((stat) => getStatEmoji(stat)).join('')
+const getGuessRow = (comparison, hintKeys) => {
+  if (!comparison) return '⬜'.repeat(hintKeys.length)
+  return hintKeys.map((key) => getStatEmoji(comparison[key])).join('')
 }
 
 /**
@@ -48,7 +48,9 @@ export const generateShareText = (
   maxGuesses,
   guesses,
   date,
-  usedMap = false
+  usedMap = false,
+  hintKeys = CLASSIC_HINT_KEYS,
+  extraLines = []
 ) => {
   const dateFormatted = formatDate(date)
   const result = won ? guessCount : 'X'
@@ -58,13 +60,13 @@ export const generateShareText = (
   const emojiGrid = guesses
     .slice()
     .reverse() // Reverse to show oldest to newest
-    .map((guess) => getGuessRow(guess.comparison))
+    .map((guess) => getGuessRow(guess.comparison, hintKeys))
     .join('\n')
 
   return `Panodle ${dateFormatted}
 ${result}/${maxGuesses}${mapSuffix}
 
 ${emojiGrid}
-
+${extraLines.map((line) => `\n${line}`).join('')}
 https://panodle.virtualized.dev`
 }

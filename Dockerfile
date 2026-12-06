@@ -36,6 +36,8 @@ COPY --from=builder /app/build ./build
 # Copy server files
 COPY server.js ./
 COPY api ./api
+# The server reads the height grid and run lines (round 2 trail checks)
+COPY public/terrain ./public/terrain
 
 # Expose port
 EXPOSE 3000

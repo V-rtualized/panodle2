@@ -1,0 +1,2050 @@
+{
+ "source": "Suggested from OpenStreetMap lines (ODbL); check in the editor",
+ "lifts": [
+  {
+   "key": "lift:Champagne Express",
+   "name": "Champagne Express"
+  },
+  {
+   "key": "lift:Discovery",
+   "name": "Discovery"
+  },
+  {
+   "key": "lift:Mile 1 Express",
+   "name": "Mile 1 Express"
+  },
+  {
+   "key": "lift:Summit Quad",
+   "name": "Summit Quad"
+  },
+  {
+   "key": "lift:Sunbird",
+   "name": "Sunbird"
+  },
+  {
+   "key": "lift:Toby",
+   "name": "Toby"
+  }
+ ],
+ "runs": [
+  {
+   "key": "run:picture-perfect",
+   "id": "picture-perfect",
+   "name": "Picture Perfect",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    371524923
+   ]
+  },
+  {
+   "key": "run:pi",
+   "id": "pi",
+   "name": "Pi",
+   "difficulty": "Double Black",
+   "lift": "Champagne Express",
+   "osmIds": [
+    1577999954
+   ]
+  },
+  {
+   "key": "run:rollercoaster",
+   "id": "rollercoaster",
+   "name": "Rollercoaster",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    48572338,
+    774866303
+   ]
+  },
+  {
+   "key": "run:canadian-way",
+   "id": "canadian-way",
+   "name": "Canadian Way",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    48572344
+   ]
+  },
+  {
+   "key": "run:world-cup-way",
+   "id": "world-cup-way",
+   "name": "World Cup Way",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866304,
+    774866306
+   ]
+  },
+  {
+   "key": "run:schober-s-dream",
+   "id": "schober-s-dream",
+   "name": "Schober's Dream",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    48572334,
+    48572345,
+    774866294
+   ]
+  },
+  {
+   "key": "run:chute",
+   "id": "chute",
+   "name": "Chute",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866305
+   ]
+  },
+  {
+   "key": "run:schober-s-glade",
+   "id": "schober-s-glade",
+   "name": "Schober's Glade",
+   "difficulty": "Black",
+   "lift": "Champagne Express",
+   "osmIds": [
+    1360206243
+   ]
+  },
+  {
+   "key": "run:lower-canadian-way",
+   "id": "lower-canadian-way",
+   "name": "Lower Canadian Way",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    455423305
+   ]
+  },
+  {
+   "key": "run:surf",
+   "id": "surf",
+   "name": "Surf",
+   "difficulty": "Double Black",
+   "lift": "Champagne Express",
+   "osmIds": [
+    1578847005
+   ]
+  },
+  {
+   "key": "run:skyline",
+   "id": "skyline",
+   "name": "Skyline",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    48836229
+   ]
+  },
+  {
+   "key": "run:millennium",
+   "id": "millennium",
+   "name": "Millennium",
+   "difficulty": "Black",
+   "lift": "Champagne Express",
+   "osmIds": [
+    48572340
+   ]
+  },
+  {
+   "key": "run:elkhorn",
+   "id": "elkhorn",
+   "name": "Elkhorn",
+   "difficulty": "Black",
+   "lift": "Champagne Express",
+   "osmIds": [
+    777349944
+   ]
+  },
+  {
+   "key": "run:deck-s-cross",
+   "id": "deck-s-cross",
+   "name": "Deck's Cross",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866307
+   ]
+  },
+  {
+   "key": "run:downhill",
+   "id": "downhill",
+   "name": "Downhill",
+   "difficulty": "Black",
+   "lift": "Champagne Express",
+   "osmIds": [
+    48572346,
+    1347243074
+   ]
+  },
+  {
+   "key": "run:madson-s-mile",
+   "id": "madson-s-mile",
+   "name": "Madson's Mile",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866308
+   ]
+  },
+  {
+   "key": "run:sun-bowl-trail",
+   "id": "sun-bowl-trail",
+   "name": "Sun Bowl Trail",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    48572335,
+    774866284
+   ]
+  },
+  {
+   "key": "run:tacky",
+   "id": "tacky",
+   "name": "Tacky",
+   "difficulty": "Black",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866301
+   ]
+  },
+  {
+   "key": "run:mcintosh-way",
+   "id": "mcintosh-way",
+   "name": "McIntosh Way",
+   "difficulty": "Black",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866310,
+    1359426024
+   ]
+  },
+  {
+   "key": "run:alive-glades",
+   "id": "alive-glades",
+   "name": "Alive Glades",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866288
+   ]
+  },
+  {
+   "key": "run:sunshine",
+   "id": "sunshine",
+   "name": "Sunshine",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866286
+   ]
+  },
+  {
+   "key": "run:solarium",
+   "id": "solarium",
+   "name": "Solarium",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    1578847007
+   ]
+  },
+  {
+   "key": "run:zehnder-way",
+   "id": "zehnder-way",
+   "name": "Zehnder Way",
+   "difficulty": "Black",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866311
+   ]
+  },
+  {
+   "key": "run:sunset",
+   "id": "sunset",
+   "name": "Sunset",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866283,
+    774866285
+   ]
+  },
+  {
+   "key": "run:delesalle",
+   "id": "delesalle",
+   "name": "Delesalle",
+   "difficulty": "Black",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866313
+   ]
+  },
+  {
+   "key": "run:stump-farm",
+   "id": "stump-farm",
+   "name": "Stump Farm",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866287
+   ]
+  },
+  {
+   "key": "run:sundog",
+   "id": "sundog",
+   "name": "Sundog",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866292
+   ]
+  },
+  {
+   "key": "run:sunburst",
+   "id": "sunburst",
+   "name": "Sunburst",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866291
+   ]
+  },
+  {
+   "key": "run:cfi",
+   "id": "cfi",
+   "name": "CFI",
+   "difficulty": "Black",
+   "lift": "Champagne Express",
+   "osmIds": [
+    777349946
+   ]
+  },
+  {
+   "key": "run:sunna",
+   "id": "sunna",
+   "name": "Sunna",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866290
+   ]
+  },
+  {
+   "key": "run:sunseeker",
+   "id": "sunseeker",
+   "name": "Sunseeker",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866289
+   ]
+  },
+  {
+   "key": "run:marshall",
+   "id": "marshall",
+   "name": "Marshall",
+   "difficulty": "Black",
+   "lift": "Champagne Express",
+   "osmIds": [
+    777349947
+   ]
+  },
+  {
+   "key": "run:lower-millennium",
+   "id": "lower-millennium",
+   "name": "Lower Millennium",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    48572333
+   ]
+  },
+  {
+   "key": "run:ostrander-alley",
+   "id": "ostrander-alley",
+   "name": "Ostrander Alley",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866312
+   ]
+  },
+  {
+   "key": "run:cow-s-face",
+   "id": "cow-s-face",
+   "name": "Cow's Face",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    48836234
+   ]
+  },
+  {
+   "key": "run:strobl-strasse",
+   "id": "strobl-strasse",
+   "name": "Strobl Strasse",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    48572331
+   ]
+  },
+  {
+   "key": "run:silky",
+   "id": "silky",
+   "name": "Silky",
+   "difficulty": "Green",
+   "lift": "Champagne Express",
+   "osmIds": [
+    48572336
+   ]
+  },
+  {
+   "key": "run:marker-s-mark",
+   "id": "marker-s-mark",
+   "name": "Marker's Mark",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    1347243076
+   ]
+  },
+  {
+   "key": "run:sun-s-out",
+   "id": "sun-s-out",
+   "name": "Sun's Out",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    1347243077
+   ]
+  },
+  {
+   "key": "run:lower-bowl",
+   "id": "lower-bowl",
+   "name": "Lower Bowl",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    774866293
+   ]
+  },
+  {
+   "key": "run:draino",
+   "id": "draino",
+   "name": "Draino",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    86069440,
+    455423308
+   ]
+  },
+  {
+   "key": "run:village-way",
+   "id": "village-way",
+   "name": "Village Way",
+   "difficulty": "Blue",
+   "lift": "Champagne Express",
+   "osmIds": [
+    48572329
+   ]
+  },
+  {
+   "key": "run:moose-trail",
+   "id": "moose-trail",
+   "name": "Moose Trail",
+   "difficulty": "Green",
+   "lift": "Mile 1 Express",
+   "osmIds": [
+    -48210791
+   ]
+  },
+  {
+   "key": "run:showoff",
+   "id": "showoff",
+   "name": "Showoff",
+   "difficulty": "Green",
+   "lift": "Mile 1 Express",
+   "osmIds": [
+    48836223,
+    1363783082
+   ]
+  },
+  {
+   "key": "run:triple-traverse",
+   "id": "triple-traverse",
+   "name": "Triple Traverse",
+   "difficulty": "Green",
+   "lift": "Mile 1 Express",
+   "osmIds": [
+    48836236
+   ]
+  },
+  {
+   "key": "run:old-timer",
+   "id": "old-timer",
+   "name": "Old Timer",
+   "difficulty": "Blue",
+   "lift": "Mile 1 Express",
+   "osmIds": [
+    48158970
+   ]
+  },
+  {
+   "key": "run:horseshoe",
+   "id": "horseshoe",
+   "name": "Horseshoe",
+   "difficulty": "Green",
+   "lift": "Mile 1 Express",
+   "osmIds": [
+    48210791
+   ]
+  },
+  {
+   "key": "run:powder-trail",
+   "id": "powder-trail",
+   "name": "Powder Trail",
+   "difficulty": "Blue",
+   "lift": "Mile 1 Express",
+   "osmIds": [
+    48572328
+   ]
+  },
+  {
+   "key": "run:loose-moose",
+   "id": "loose-moose",
+   "name": "Loose Moose",
+   "difficulty": "Blue",
+   "lift": "Mile 1 Express",
+   "osmIds": [
+    1347243075
+   ]
+  },
+  {
+   "key": "run:hay-fever",
+   "id": "hay-fever",
+   "name": "Hay Fever",
+   "difficulty": "Black",
+   "lift": "Mile 1 Express",
+   "osmIds": [
+    777349953
+   ]
+  },
+  {
+   "key": "run:cliff-glades",
+   "id": "cliff-glades",
+   "name": "Cliff Glades",
+   "difficulty": "Double Black",
+   "lift": "Mile 1 Express",
+   "osmIds": [
+    777349954,
+    777349955
+   ]
+  },
+  {
+   "key": "run:cambell-s-canyon",
+   "id": "cambell-s-canyon",
+   "name": "Cambell's Canyon",
+   "difficulty": "Green",
+   "lift": "Mile 1 Express",
+   "osmIds": [
+    48836242
+   ]
+  },
+  {
+   "key": "run:2-toby",
+   "id": "2-toby",
+   "name": "2 Toby",
+   "difficulty": "Blue",
+   "lift": "Mile 1 Express",
+   "osmIds": [
+    777349948
+   ]
+  },
+  {
+   "key": "run:outback-ridge",
+   "id": "outback-ridge",
+   "name": "Outback Ridge",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349962
+   ]
+  },
+  {
+   "key": "run:spectre",
+   "id": "spectre",
+   "name": "Spectre",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349973
+   ]
+  },
+  {
+   "key": "run:wild-thing",
+   "id": "wild-thing",
+   "name": "Wild Thing",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349974
+   ]
+  },
+  {
+   "key": "run:the-monster",
+   "id": "the-monster",
+   "name": "The Monster",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349971
+   ]
+  },
+  {
+   "key": "run:stash",
+   "id": "stash",
+   "name": "Stash",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349972
+   ]
+  },
+  {
+   "key": "run:jekyll-hyde",
+   "id": "jekyll-hyde",
+   "name": "Jekyll & Hyde",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349970
+   ]
+  },
+  {
+   "key": "run:get-out",
+   "id": "get-out",
+   "name": "Get Out",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349975
+   ]
+  },
+  {
+   "key": "run:b-1st",
+   "id": "b-1st",
+   "name": "B-1st",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349964
+   ]
+  },
+  {
+   "key": "run:donny-b-s",
+   "id": "donny-b-s",
+   "name": "Donny B's",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349965
+   ]
+  },
+  {
+   "key": "run:trigger",
+   "id": "trigger",
+   "name": "Trigger",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    1577999964
+   ]
+  },
+  {
+   "key": "run:view-of-1000-peaks",
+   "id": "view-of-1000-peaks",
+   "name": "View of 1000 Peaks",
+   "difficulty": "Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    48572343
+   ]
+  },
+  {
+   "key": "run:getmedown",
+   "id": "getmedown",
+   "name": "Getmedown",
+   "difficulty": "Blue",
+   "lift": "Summit Quad",
+   "osmIds": [
+    48572351
+   ]
+  },
+  {
+   "key": "run:gunbarrel",
+   "id": "gunbarrel",
+   "name": "Gunbarrel",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    48572347
+   ]
+  },
+  {
+   "key": "run:hlh",
+   "id": "hlh",
+   "name": "HLH",
+   "difficulty": "Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    371524914
+   ]
+  },
+  {
+   "key": "run:top-of-the-world",
+   "id": "top-of-the-world",
+   "name": "Top of the World",
+   "difficulty": "Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    371524928
+   ]
+  },
+  {
+   "key": "run:tree-time",
+   "id": "tree-time",
+   "name": "Tree Time",
+   "difficulty": "Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    48572349
+   ]
+  },
+  {
+   "key": "run:tight-spots",
+   "id": "tight-spots",
+   "name": "Tight Spots",
+   "difficulty": "Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    371524927
+   ]
+  },
+  {
+   "key": "run:zone-2",
+   "id": "zone-2",
+   "name": "Zone 2",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    1577999957
+   ]
+  },
+  {
+   "key": "run:devil-s-drop",
+   "id": "devil-s-drop",
+   "name": "Devil's Drop",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349966
+   ]
+  },
+  {
+   "key": "run:roy-s-run",
+   "id": "roy-s-run",
+   "name": "Roy's Run",
+   "difficulty": "Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    48572341
+   ]
+  },
+  {
+   "key": "run:heli-face",
+   "id": "heli-face",
+   "name": "Heli Face",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    48836237
+   ]
+  },
+  {
+   "key": "run:heli-high",
+   "id": "heli-high",
+   "name": "Heli High",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    91992735,
+    777349958
+   ]
+  },
+  {
+   "key": "run:outer-limits",
+   "id": "outer-limits",
+   "name": "Outer Limits",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    371524920
+   ]
+  },
+  {
+   "key": "run:ktunaxa",
+   "id": "ktunaxa",
+   "name": "Ktunaxa",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    91992733
+   ]
+  },
+  {
+   "key": "run:ridgeback",
+   "id": "ridgeback",
+   "name": "Ridgeback",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349976
+   ]
+  },
+  {
+   "key": "run:whitetail",
+   "id": "whitetail",
+   "name": "Whitetail",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349963
+   ]
+  },
+  {
+   "key": "run:never-never-land",
+   "id": "never-never-land",
+   "name": "Never Never Land",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349969
+   ]
+  },
+  {
+   "key": "run:c-spine",
+   "id": "c-spine",
+   "name": "C-Spine",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    48572350
+   ]
+  },
+  {
+   "key": "run:kinbasket",
+   "id": "kinbasket",
+   "name": "Kinbasket",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349968
+   ]
+  },
+  {
+   "key": "run:paranormal",
+   "id": "paranormal",
+   "name": "Paranormal",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349977
+   ]
+  },
+  {
+   "key": "run:elmo",
+   "id": "elmo",
+   "name": "Elmo",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    1577999963
+   ]
+  },
+  {
+   "key": "run:stumbock-s",
+   "id": "stumbock-s",
+   "name": "Stumbock's",
+   "difficulty": "Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    371524926
+   ]
+  },
+  {
+   "key": "run:yeti",
+   "id": "yeti",
+   "name": "Yeti",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349978
+   ]
+  },
+  {
+   "key": "run:mocha",
+   "id": "mocha",
+   "name": "Mocha",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    1577999958
+   ]
+  },
+  {
+   "key": "run:orca",
+   "id": "orca",
+   "name": "Orca",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    1577999962
+   ]
+  },
+  {
+   "key": "run:latte",
+   "id": "latte",
+   "name": "Latte",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    1577999959
+   ]
+  },
+  {
+   "key": "run:cafe",
+   "id": "cafe",
+   "name": "Cafe",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    1577999960
+   ]
+  },
+  {
+   "key": "run:last-chance",
+   "id": "last-chance",
+   "name": "Last Chance",
+   "difficulty": "Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    91992734,
+    371524918
+   ]
+  },
+  {
+   "key": "run:sidewinder-glades",
+   "id": "sidewinder-glades",
+   "name": "Sidewinder Glades",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    371524925
+   ]
+  },
+  {
+   "key": "run:champagne-surf",
+   "id": "champagne-surf",
+   "name": "Champagne Surf",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    1577999961
+   ]
+  },
+  {
+   "key": "run:cauldron",
+   "id": "cauldron",
+   "name": "Cauldron",
+   "difficulty": "Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    48836230
+   ]
+  },
+  {
+   "key": "run:star-fire-cliffs",
+   "id": "star-fire-cliffs",
+   "name": "Star Fire Cliffs",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349961
+   ]
+  },
+  {
+   "key": "run:fat-chance",
+   "id": "fat-chance",
+   "name": "Fat Chance",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    1577999965
+   ]
+  },
+  {
+   "key": "run:first-chance",
+   "id": "first-chance",
+   "name": "First Chance",
+   "difficulty": "Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    1577999953
+   ]
+  },
+  {
+   "key": "run:stinger",
+   "id": "stinger",
+   "name": "Stinger",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349967
+   ]
+  },
+  {
+   "key": "run:hideaway",
+   "id": "hideaway",
+   "name": "Hideaway",
+   "difficulty": "Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    1347243078
+   ]
+  },
+  {
+   "key": "run:dunes",
+   "id": "dunes",
+   "name": "Dunes",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    1577999955
+   ]
+  },
+  {
+   "key": "run:toadstool",
+   "id": "toadstool",
+   "name": "Toadstool",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    1577999956
+   ]
+  },
+  {
+   "key": "run:evasion",
+   "id": "evasion",
+   "name": "Evasion",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    891543192
+   ]
+  },
+  {
+   "key": "run:white-room",
+   "id": "white-room",
+   "name": "White Room",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    777349959
+   ]
+  },
+  {
+   "key": "run:tombstone",
+   "id": "tombstone",
+   "name": "Tombstone",
+   "difficulty": "Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    1347243072
+   ]
+  },
+  {
+   "key": "run:laresser-lane",
+   "id": "laresser-lane",
+   "name": "Laresser Lane",
+   "difficulty": "Blue",
+   "lift": "Summit Quad",
+   "osmIds": [
+    48836231
+   ]
+  },
+  {
+   "key": "run:messerli-s-mile",
+   "id": "messerli-s-mile",
+   "name": "Messerli's Mile",
+   "difficulty": "Blue",
+   "lift": "Summit Quad",
+   "osmIds": [
+    48572352
+   ]
+  },
+  {
+   "key": "run:turnpike-1",
+   "id": "turnpike-1",
+   "name": "Turnpike 1",
+   "difficulty": "Double Black",
+   "lift": "Summit Quad",
+   "osmIds": [
+    371524929
+   ]
+  },
+  {
+   "key": "run:landing-strip",
+   "id": "landing-strip",
+   "name": "Landing Strip",
+   "difficulty": "Blue",
+   "lift": "Summit Quad",
+   "osmIds": [
+    48836232
+   ]
+  },
+  {
+   "key": "run:taynton-trail",
+   "id": "taynton-trail",
+   "name": "Taynton Trail",
+   "difficulty": "Blue",
+   "lift": "Summit Quad",
+   "osmIds": [
+    646068189,
+    1347197772
+   ]
+  },
+  {
+   "key": "run:bell-s-landing",
+   "id": "bell-s-landing",
+   "name": "Bell's Landing",
+   "difficulty": "Blue",
+   "lift": "Summit Quad",
+   "osmIds": [
+    1347245416,
+    1347461791
+   ]
+  },
+  {
+   "key": "run:stringer",
+   "id": "stringer",
+   "name": "Stringer",
+   "difficulty": "Green",
+   "lift": "Discovery Quad",
+   "osmIds": [
+    48836243,
+    646068192
+   ]
+  },
+  {
+   "key": "run:canadian-discovery",
+   "id": "canadian-discovery",
+   "name": "Canadian Discovery",
+   "difficulty": "Green",
+   "lift": "Discovery Quad",
+   "osmIds": [
+    1347461792
+   ]
+  },
+  {
+   "key": "run:trapper-s-ridge",
+   "id": "trapper-s-ridge",
+   "name": "Trapper's Ridge",
+   "difficulty": "Blue",
+   "lift": "Discovery Quad",
+   "osmIds": [
+    646068188,
+    774866318
+   ]
+  },
+  {
+   "key": "run:trapper-s-lynx",
+   "id": "trapper-s-lynx",
+   "name": "Trapper's Lynx",
+   "difficulty": "Green",
+   "lift": "Discovery Quad",
+   "osmIds": [
+    1347197771
+   ]
+  },
+  {
+   "key": "run:highway-1",
+   "id": "highway-1",
+   "name": "Highway 1",
+   "difficulty": "Green",
+   "lift": "Red Carpet",
+   "osmIds": [
+    48572359
+   ]
+  },
+  {
+   "key": "run:beginner",
+   "id": "beginner",
+   "name": "Beginner",
+   "difficulty": "Green",
+   "lift": "Silver Platter",
+   "osmIds": [
+    774866315
+   ]
+  },
+  {
+   "key": "run:little-dipper",
+   "id": "little-dipper",
+   "name": "Little Dipper",
+   "difficulty": "Blue",
+   "lift": "Sunbird Chair",
+   "osmIds": [
+    48836227
+   ]
+  },
+  {
+   "key": "run:heaven-can-wait",
+   "id": "heaven-can-wait",
+   "name": "Heaven Can Wait",
+   "difficulty": "Blue",
+   "lift": "Sunbird Chair",
+   "osmIds": [
+    774866298
+   ]
+  },
+  {
+   "key": "run:out-rider",
+   "id": "out-rider",
+   "name": "Out Rider",
+   "difficulty": "Green",
+   "lift": "Sunbird Chair",
+   "osmIds": [
+    819989108
+   ]
+  },
+  {
+   "key": "run:fritz-s",
+   "id": "fritz-s",
+   "name": "Fritz's",
+   "difficulty": "Black",
+   "lift": "Sunbird Chair",
+   "osmIds": [
+    774866295
+   ]
+  },
+  {
+   "key": "run:secret-forest",
+   "id": "secret-forest",
+   "name": "Secret Forest",
+   "difficulty": "Blue",
+   "lift": "Sunbird Chair",
+   "osmIds": [
+    1578847006
+   ]
+  },
+  {
+   "key": "run:whiskey-jack",
+   "id": "whiskey-jack",
+   "name": "Whiskey Jack",
+   "difficulty": "Black",
+   "lift": "Sunbird Chair",
+   "osmIds": [
+    774866296
+   ]
+  },
+  {
+   "key": "run:chicken-s-choice",
+   "id": "chicken-s-choice",
+   "name": "Chicken's Choice",
+   "difficulty": "Blue",
+   "lift": "Sunbird Chair",
+   "osmIds": [
+    777349952
+   ]
+  },
+  {
+   "key": "run:boomerang",
+   "id": "boomerang",
+   "name": "Boomerang",
+   "difficulty": "Green",
+   "lift": "Sunbird Chair",
+   "osmIds": [
+    48572337
+   ]
+  },
+  {
+   "key": "run:detour",
+   "id": "detour",
+   "name": "Detour",
+   "difficulty": "Black",
+   "lift": "Sunbird Chair",
+   "osmIds": [
+    777349957
+   ]
+  },
+  {
+   "key": "run:over-easy",
+   "id": "over-easy",
+   "name": "Over Easy",
+   "difficulty": "Blue",
+   "lift": "Toby Chair",
+   "osmIds": [
+    777349951
+   ]
+  },
+  {
+   "key": "run:eagle-glide",
+   "id": "eagle-glide",
+   "name": "Eagle Glide",
+   "difficulty": "Green",
+   "lift": "Toby Chair",
+   "osmIds": [
+    48836460,
+    48836461,
+    48836462,
+    777349949
+   ]
+  },
+  {
+   "key": "run:hoggsflats",
+   "id": "hoggsflats",
+   "name": "Hoggsflats",
+   "difficulty": "Green",
+   "lift": "Toby Chair",
+   "osmIds": [
+    48836463
+   ]
+  },
+  {
+   "key": "run:new-timer",
+   "id": "new-timer",
+   "name": "New Timer",
+   "difficulty": "Blue",
+   "lift": "Toby Chair",
+   "osmIds": [
+    777349950
+   ]
+  }
+ ],
+ "order": [
+  "lift:Champagne Express",
+  "lift:Discovery",
+  "lift:Mile 1 Express",
+  "lift:Summit Quad",
+  "lift:Sunbird",
+  "lift:Toby",
+  "run:picture-perfect",
+  "run:pi",
+  "run:rollercoaster",
+  "run:canadian-way",
+  "run:world-cup-way",
+  "run:schober-s-dream",
+  "run:chute",
+  "run:schober-s-glade",
+  "run:lower-canadian-way",
+  "run:surf",
+  "run:skyline",
+  "run:millennium",
+  "run:elkhorn",
+  "run:deck-s-cross",
+  "run:downhill",
+  "run:madson-s-mile",
+  "run:sun-bowl-trail",
+  "run:tacky",
+  "run:mcintosh-way",
+  "run:alive-glades",
+  "run:sunshine",
+  "run:solarium",
+  "run:zehnder-way",
+  "run:sunset",
+  "run:delesalle",
+  "run:stump-farm",
+  "run:sundog",
+  "run:sunburst",
+  "run:cfi",
+  "run:sunna",
+  "run:sunseeker",
+  "run:marshall",
+  "run:lower-millennium",
+  "run:ostrander-alley",
+  "run:cow-s-face",
+  "run:strobl-strasse",
+  "run:silky",
+  "run:marker-s-mark",
+  "run:sun-s-out",
+  "run:lower-bowl",
+  "run:draino",
+  "run:village-way",
+  "run:moose-trail",
+  "run:showoff",
+  "run:triple-traverse",
+  "run:old-timer",
+  "run:horseshoe",
+  "run:powder-trail",
+  "run:loose-moose",
+  "run:hay-fever",
+  "run:cliff-glades",
+  "run:cambell-s-canyon",
+  "run:2-toby",
+  "run:outback-ridge",
+  "run:spectre",
+  "run:wild-thing",
+  "run:the-monster",
+  "run:stash",
+  "run:jekyll-hyde",
+  "run:get-out",
+  "run:b-1st",
+  "run:donny-b-s",
+  "run:trigger",
+  "run:view-of-1000-peaks",
+  "run:getmedown",
+  "run:gunbarrel",
+  "run:hlh",
+  "run:top-of-the-world",
+  "run:tree-time",
+  "run:tight-spots",
+  "run:zone-2",
+  "run:devil-s-drop",
+  "run:roy-s-run",
+  "run:heli-face",
+  "run:heli-high",
+  "run:outer-limits",
+  "run:ktunaxa",
+  "run:ridgeback",
+  "run:whitetail",
+  "run:never-never-land",
+  "run:c-spine",
+  "run:kinbasket",
+  "run:paranormal",
+  "run:elmo",
+  "run:stumbock-s",
+  "run:yeti",
+  "run:mocha",
+  "run:orca",
+  "run:latte",
+  "run:cafe",
+  "run:last-chance",
+  "run:sidewinder-glades",
+  "run:champagne-surf",
+  "run:cauldron",
+  "run:star-fire-cliffs",
+  "run:fat-chance",
+  "run:first-chance",
+  "run:stinger",
+  "run:hideaway",
+  "run:dunes",
+  "run:toadstool",
+  "run:evasion",
+  "run:white-room",
+  "run:tombstone",
+  "run:laresser-lane",
+  "run:messerli-s-mile",
+  "run:turnpike-1",
+  "run:landing-strip",
+  "run:taynton-trail",
+  "run:bell-s-landing",
+  "run:stringer",
+  "run:canadian-discovery",
+  "run:trapper-s-ridge",
+  "run:trapper-s-lynx",
+  "run:highway-1",
+  "run:beginner",
+  "run:little-dipper",
+  "run:heaven-can-wait",
+  "run:out-rider",
+  "run:fritz-s",
+  "run:secret-forest",
+  "run:whiskey-jack",
+  "run:chicken-s-choice",
+  "run:boomerang",
+  "run:detour",
+  "run:over-easy",
+  "run:eagle-glide",
+  "run:hoggsflats",
+  "run:new-timer"
+ ],
+ "suggestions": {
+  "lift:Champagne Express": [
+   "run:canadian-way",
+   "run:getmedown",
+   "run:pi",
+   "run:rollercoaster"
+  ],
+  "lift:Discovery": [
+   "run:cambell-s-canyon"
+  ],
+  "lift:Mile 1 Express": [
+   "run:downhill",
+   "run:moose-trail",
+   "run:showoff"
+  ],
+  "lift:Summit Quad": [
+   "run:getmedown",
+   "run:gunbarrel",
+   "run:hlh",
+   "run:outback-ridge",
+   "run:tight-spots",
+   "run:top-of-the-world",
+   "run:tree-time",
+   "run:trigger",
+   "run:view-of-1000-peaks",
+   "run:zone-2"
+  ],
+  "lift:Sunbird": [
+   "run:heaven-can-wait",
+   "run:little-dipper"
+  ],
+  "lift:Toby": [
+   "run:2-toby",
+   "run:eagle-glide",
+   "run:hoggsflats",
+   "run:new-timer",
+   "run:over-easy"
+  ],
+  "run:2-toby": [
+   "lift:Toby",
+   "run:eagle-glide",
+   "run:hoggsflats"
+  ],
+  "run:alive-glades": [
+   "run:schober-s-dream"
+  ],
+  "run:b-1st": [
+   "run:heli-face"
+  ],
+  "run:beginner": [],
+  "run:bell-s-landing": [
+   "run:stringer",
+   "run:trapper-s-ridge"
+  ],
+  "run:boomerang": [
+   "run:detour",
+   "run:out-rider"
+  ],
+  "run:c-spine": [
+   "run:landing-strip",
+   "run:stinger"
+  ],
+  "run:cfi": [
+   "run:sun-bowl-trail"
+  ],
+  "run:cafe": [
+   "run:first-chance"
+  ],
+  "run:cambell-s-canyon": [
+   "run:stringer"
+  ],
+  "run:canadian-discovery": [
+   "run:stringer",
+   "run:trapper-s-ridge"
+  ],
+  "run:canadian-way": [
+   "run:picture-perfect",
+   "run:schober-s-dream",
+   "run:schober-s-glade"
+  ],
+  "run:cauldron": [
+   "run:taynton-trail"
+  ],
+  "run:champagne-surf": [
+   "run:first-chance"
+  ],
+  "run:chicken-s-choice": [
+   "run:over-easy"
+  ],
+  "run:chute": [
+   "run:rollercoaster"
+  ],
+  "run:cliff-glades": [
+   "run:over-easy"
+  ],
+  "run:cow-s-face": [
+   "run:moose-trail"
+  ],
+  "run:deck-s-cross": [
+   "run:downhill",
+   "run:madson-s-mile",
+   "run:mcintosh-way",
+   "run:world-cup-way"
+  ],
+  "run:delesalle": [
+   "run:madson-s-mile",
+   "run:ostrander-alley"
+  ],
+  "run:detour": [
+   "run:boomerang"
+  ],
+  "run:devil-s-drop": [
+   "run:donny-b-s"
+  ],
+  "run:donny-b-s": [
+   "run:heli-face"
+  ],
+  "run:downhill": [
+   "lift:Mile 1 Express",
+   "run:horseshoe",
+   "run:powder-trail"
+  ],
+  "run:draino": [
+   "run:out-rider",
+   "run:schober-s-dream"
+  ],
+  "run:dunes": [
+   "run:laresser-lane"
+  ],
+  "run:eagle-glide": [
+   "run:over-easy",
+   "run:village-way"
+  ],
+  "run:elkhorn": [
+   "run:millennium"
+  ],
+  "run:elmo": [
+   "run:fat-chance",
+   "run:first-chance"
+  ],
+  "run:evasion": [
+   "run:landing-strip"
+  ],
+  "run:fat-chance": [
+   "run:dunes"
+  ],
+  "run:first-chance": [
+   "run:dunes",
+   "run:toadstool",
+   "run:world-cup-way"
+  ],
+  "run:fritz-s": [
+   "run:chicken-s-choice",
+   "run:secret-forest",
+   "run:village-way",
+   "run:whiskey-jack"
+  ],
+  "run:get-out": [
+   "run:whitetail"
+  ],
+  "run:getmedown": [
+   "lift:Champagne Express",
+   "run:canadian-way",
+   "run:hlh",
+   "run:outback-ridge",
+   "run:outer-limits",
+   "run:pi",
+   "run:picture-perfect",
+   "run:rollercoaster",
+   "run:roy-s-run",
+   "run:tight-spots"
+  ],
+  "run:gunbarrel": [
+   "run:orca"
+  ],
+  "run:hlh": [
+   "run:getmedown",
+   "run:roy-s-run"
+  ],
+  "run:hay-fever": [
+   "run:old-timer"
+  ],
+  "run:heaven-can-wait": [
+   "run:out-rider",
+   "run:village-way"
+  ],
+  "run:heli-face": [
+   "run:c-spine"
+  ],
+  "run:heli-high": [
+   "run:cauldron"
+  ],
+  "run:hideaway": [
+   "run:lower-canadian-way"
+  ],
+  "run:highway-1": [],
+  "run:hoggsflats": [
+   "run:new-timer",
+   "run:old-timer"
+  ],
+  "run:horseshoe": [
+   "run:beginner",
+   "run:cambell-s-canyon"
+  ],
+  "run:jekyll-hyde": [
+   "run:whitetail"
+  ],
+  "run:kinbasket": [
+   "run:whitetail"
+  ],
+  "run:ktunaxa": [
+   "run:c-spine"
+  ],
+  "run:landing-strip": [
+   "run:taynton-trail"
+  ],
+  "run:laresser-lane": [
+   "run:deck-s-cross",
+   "run:downhill"
+  ],
+  "run:last-chance": [
+   "run:laresser-lane"
+  ],
+  "run:latte": [
+   "run:first-chance"
+  ],
+  "run:little-dipper": [
+   "run:heaven-can-wait",
+   "run:out-rider",
+   "run:village-way"
+  ],
+  "run:loose-moose": [
+   "run:stringer"
+  ],
+  "run:lower-bowl": [
+   "run:draino"
+  ],
+  "run:lower-canadian-way": [
+   "run:sun-bowl-trail"
+  ],
+  "run:lower-millennium": [
+   "run:out-rider"
+  ],
+  "run:madson-s-mile": [
+   "run:bell-s-landing",
+   "run:delesalle",
+   "run:mcintosh-way",
+   "run:ostrander-alley",
+   "run:stringer",
+   "run:taynton-trail",
+   "run:zehnder-way"
+  ],
+  "run:marker-s-mark": [
+   "run:lower-bowl"
+  ],
+  "run:marshall": [
+   "run:draino",
+   "run:sun-bowl-trail"
+  ],
+  "run:mcintosh-way": [
+   "run:bell-s-landing",
+   "run:madson-s-mile",
+   "run:strobl-strasse",
+   "run:taynton-trail",
+   "run:zehnder-way"
+  ],
+  "run:messerli-s-mile": [
+   "run:madson-s-mile"
+  ],
+  "run:millennium": [
+   "run:elkhorn",
+   "run:lower-millennium",
+   "run:rollercoaster"
+  ],
+  "run:mocha": [
+   "run:dunes",
+   "run:first-chance"
+  ],
+  "run:moose-trail": [
+   "run:horseshoe",
+   "run:powder-trail",
+   "run:showoff"
+  ],
+  "run:never-never-land": [
+   "run:whitetail"
+  ],
+  "run:new-timer": [
+   "run:eagle-glide",
+   "run:village-way"
+  ],
+  "run:old-timer": [
+   "run:2-toby",
+   "run:hay-fever"
+  ],
+  "run:orca": [
+   "run:fat-chance",
+   "run:first-chance"
+  ],
+  "run:ostrander-alley": [
+   "lift:Discovery",
+   "run:madson-s-mile"
+  ],
+  "run:out-rider": [
+   "run:boomerang",
+   "run:village-way"
+  ],
+  "run:outback-ridge": [
+   "lift:Summit Quad",
+   "run:b-1st",
+   "run:c-spine",
+   "run:devil-s-drop",
+   "run:donny-b-s",
+   "run:getmedown",
+   "run:jekyll-hyde",
+   "run:kinbasket",
+   "run:ktunaxa",
+   "run:stash",
+   "run:the-monster",
+   "run:tight-spots",
+   "run:whitetail"
+  ],
+  "run:outer-limits": [
+   "run:getmedown",
+   "run:roy-s-run"
+  ],
+  "run:over-easy": [
+   "run:fritz-s"
+  ],
+  "run:paranormal": [
+   "run:evasion",
+   "run:yeti"
+  ],
+  "run:pi": [
+   "run:first-chance"
+  ],
+  "run:picture-perfect": [
+   "run:canadian-way",
+   "run:chute",
+   "run:getmedown",
+   "run:rollercoaster"
+  ],
+  "run:powder-trail": [
+   "run:horseshoe",
+   "run:loose-moose"
+  ],
+  "run:ridgeback": [
+   "run:whitetail"
+  ],
+  "run:rollercoaster": [
+   "run:chute",
+   "run:millennium",
+   "run:silky",
+   "run:world-cup-way"
+  ],
+  "run:roy-s-run": [
+   "run:getmedown",
+   "run:hideaway",
+   "run:schober-s-dream"
+  ],
+  "run:schober-s-dream": [
+   "run:alive-glades",
+   "run:cfi",
+   "run:draino",
+   "run:lower-canadian-way",
+   "run:marshall",
+   "run:sun-bowl-trail",
+   "run:village-way"
+  ],
+  "run:schober-s-glade": [
+   "run:schober-s-dream"
+  ],
+  "run:secret-forest": [
+   "run:hay-fever"
+  ],
+  "run:showoff": [],
+  "run:sidewinder-glades": [
+   "run:stumbock-s",
+   "run:turnpike-1",
+   "run:view-of-1000-peaks"
+  ],
+  "run:silky": [
+   "run:out-rider"
+  ],
+  "run:skyline": [
+   "run:cow-s-face",
+   "run:deck-s-cross",
+   "run:tacky"
+  ],
+  "run:solarium": [
+   "run:stump-farm",
+   "run:sun-bowl-trail",
+   "run:sunna"
+  ],
+  "run:spectre": [
+   "run:the-monster"
+  ],
+  "run:star-fire-cliffs": [
+   "run:cauldron"
+  ],
+  "run:stash": [
+   "run:jekyll-hyde"
+  ],
+  "run:stinger": [
+   "run:whitetail"
+  ],
+  "run:stringer": [
+   "run:beginner",
+   "run:canadian-discovery",
+   "run:horseshoe"
+  ],
+  "run:strobl-strasse": [
+   "run:madson-s-mile",
+   "run:mcintosh-way"
+  ],
+  "run:stumbock-s": [
+   "run:sidewinder-glades",
+   "run:turnpike-1",
+   "run:white-room"
+  ],
+  "run:stump-farm": [
+   "run:sun-bowl-trail",
+   "run:sun-s-out",
+   "run:sunburst",
+   "run:sundog",
+   "run:sunna",
+   "run:sunseeker"
+  ],
+  "run:sun-bowl-trail": [
+   "run:draino",
+   "run:lower-bowl",
+   "run:schober-s-dream",
+   "run:solarium",
+   "run:stump-farm",
+   "run:sunburst",
+   "run:sundog",
+   "run:sunset",
+   "run:sunshine",
+   "run:village-way"
+  ],
+  "run:sun-s-out": [
+   "run:sun-bowl-trail"
+  ],
+  "run:sunburst": [
+   "run:sun-bowl-trail",
+   "run:sunna"
+  ],
+  "run:sundog": [
+   "run:sun-bowl-trail"
+  ],
+  "run:sunna": [
+   "run:marker-s-mark",
+   "run:sun-bowl-trail"
+  ],
+  "run:sunseeker": [
+   "run:lower-bowl",
+   "run:stump-farm",
+   "run:sun-bowl-trail"
+  ],
+  "run:sunset": [
+   "run:stump-farm",
+   "run:sun-bowl-trail"
+  ],
+  "run:sunshine": [
+   "run:stump-farm",
+   "run:sun-bowl-trail",
+   "run:sunseeker"
+  ],
+  "run:surf": [
+   "run:laresser-lane"
+  ],
+  "run:tacky": [],
+  "run:taynton-trail": [
+   "run:bell-s-landing",
+   "run:madson-s-mile"
+  ],
+  "run:the-monster": [
+   "run:jekyll-hyde"
+  ],
+  "run:tight-spots": [
+   "run:getmedown"
+  ],
+  "run:toadstool": [
+   "run:dunes"
+  ],
+  "run:tombstone": [
+   "run:laresser-lane"
+  ],
+  "run:top-of-the-world": [
+   "run:getmedown",
+   "run:picture-perfect",
+   "run:zone-2"
+  ],
+  "run:trapper-s-lynx": [
+   "run:beginner"
+  ],
+  "run:trapper-s-ridge": [
+   "run:beginner",
+   "run:bell-s-landing",
+   "run:trapper-s-lynx"
+  ],
+  "run:tree-time": [
+   "run:canadian-way"
+  ],
+  "run:trigger": [
+   "run:elmo"
+  ],
+  "run:triple-traverse": [
+   "run:little-dipper"
+  ],
+  "run:turnpike-1": [
+   "run:taynton-trail"
+  ],
+  "run:view-of-1000-peaks": [
+   "run:elmo",
+   "run:heli-face",
+   "run:heli-high",
+   "run:laresser-lane",
+   "run:last-chance",
+   "run:messerli-s-mile",
+   "run:stumbock-s",
+   "run:tombstone",
+   "run:trigger"
+  ],
+  "run:village-way": [
+   "run:eagle-glide",
+   "run:fritz-s",
+   "run:heaven-can-wait",
+   "run:little-dipper",
+   "run:new-timer",
+   "run:old-timer",
+   "run:out-rider",
+   "run:whiskey-jack"
+  ],
+  "run:whiskey-jack": [
+   "run:chicken-s-choice",
+   "run:fritz-s",
+   "run:village-way"
+  ],
+  "run:white-room": [
+   "run:stumbock-s"
+  ],
+  "run:whitetail": [
+   "run:landing-strip"
+  ],
+  "run:wild-thing": [
+   "run:evasion",
+   "run:get-out",
+   "run:paranormal",
+   "run:ridgeback",
+   "run:taynton-trail"
+  ],
+  "run:world-cup-way": [
+   "run:deck-s-cross",
+   "run:downhill",
+   "run:skyline",
+   "run:surf"
+  ],
+  "run:yeti": [
+   "run:evasion"
+  ],
+  "run:zehnder-way": [
+   "run:madson-s-mile",
+   "run:ostrander-alley",
+   "run:stringer"
+  ],
+  "run:zone-2": [
+   "run:cafe",
+   "run:champagne-surf",
+   "run:latte",
+   "run:mocha"
+  ]
+ }
+}

@@ -16,7 +16,7 @@ const SubNavTabs = ({ items }) => {
   return (
     <div
       style={{
-        borderBottom: `1px solid ${colors.borderLight}`,
+        borderTop: `1px solid ${colors.borderLight}`,
         padding: `${spacing.sm} 0`,
         background: 'rgba(30, 41, 59, 0.5)'
       }}>

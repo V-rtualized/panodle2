@@ -1,122 +1,63 @@
 const express = require('express')
+const { runListForDate, isValidDate } = require('../runLists')
+const { getMountainDate } = require('../utils/mountainDate')
+
 const router = express.Router()
-const pool = require('../db/pool')
+const SEARCH_LIMIT = 10
 
 /**
- * GET /api/runs
- * Get all ski runs
+ * Every route takes ?date=YYYY-MM-DD (default: today in Mountain Time)
+ * to choose the run list that day's puzzle uses.
  */
-router.get('/', async (req, res) => {
-  try {
-    const result = await pool.query('SELECT * FROM runs ORDER BY name ASC')
-    res.json({
-      success: true,
-      count: result.rows.length,
-      data: result.rows
-    })
-  } catch (error) {
-    console.error('Error fetching runs:', error)
-    res.status(500).json({
-      success: false,
-      error: 'Failed to fetch runs'
-    })
+const withRunList = (handler) => async (req, res) => {
+  const date = req.query.date || getMountainDate()
+  if (!isValidDate(date)) {
+    return res
+      .status(400)
+      .json({ success: false, error: 'Date must be YYYY-MM-DD' })
   }
-})
-
-/**
- * GET /api/runs/random
- * Get a random ski run
- */
-router.get('/random', async (req, res) => {
   try {
-    const result = await pool.query(
-      'SELECT * FROM runs ORDER BY RANDOM() LIMIT 1'
-    )
-
-    if (result.rows.length === 0) {
-      return res.status(404).json({
-        success: false,
-        error: 'No runs found'
-      })
-    }
-
-    res.json({
-      success: true,
-      data: result.rows[0]
-    })
+    await handler(req, res, runListForDate(date))
   } catch (error) {
-    console.error('Error fetching random run:', error)
-    res.status(500).json({
-      success: false,
-      error: 'Failed to fetch random run'
-    })
+    console.error(`Error in ${req.method} ${req.originalUrl}:`, error)
+    res.status(500).json({ success: false, error: 'Failed to fetch runs' })
   }
-})
+}
 
-/**
- * GET /api/runs/search?q=name
- * Search runs by name (autocomplete)
- */
-router.get('/search', async (req, res) => {
-  try {
+/** GET /api/runs - every run in the list */
+router.get(
+  '/',
+  withRunList(async (req, res, runList) => {
+    const runs = await runList.all()
+    res.json({ success: true, count: runs.length, data: runs })
+  })
+)
+
+/** GET /api/runs/search?q=text - runs whose name contains the text */
+router.get(
+  '/search',
+  withRunList(async (req, res, runList) => {
     const { q } = req.query
-
     if (!q) {
-      return res.status(400).json({
-        success: false,
-        error: 'Query parameter "q" is required'
-      })
+      return res
+        .status(400)
+        .json({ success: false, error: 'Query parameter "q" is required' })
     }
+    const runs = await runList.search(q, SEARCH_LIMIT)
+    res.json({ success: true, count: runs.length, data: runs })
+  })
+)
 
-    const result = await pool.query(
-      'SELECT name, lift, zone, difficulty FROM runs WHERE name ILIKE $1 ORDER BY name ASC LIMIT 10',
-      [`%${q}%`]
-    )
-
-    res.json({
-      success: true,
-      count: result.rows.length,
-      data: result.rows
-    })
-  } catch (error) {
-    console.error('Error searching runs:', error)
-    res.status(500).json({
-      success: false,
-      error: 'Failed to search runs'
-    })
-  }
-})
-
-/**
- * GET /api/runs/:name
- * Get a specific ski run by name
- */
-router.get('/:name', async (req, res) => {
-  try {
-    const { name } = req.params
-
-    const result = await pool.query('SELECT * FROM runs WHERE name = $1', [
-      name
-    ])
-
-    if (result.rows.length === 0) {
-      return res.status(404).json({
-        success: false,
-        error: 'Run not found'
-      })
+/** GET /api/runs/:id - one run */
+router.get(
+  '/:id',
+  withRunList(async (req, res, runList) => {
+    const run = await runList.findById(req.params.id)
+    if (!run) {
+      return res.status(404).json({ success: false, error: 'Run not found' })
     }
-
-    res.json({
-      success: true,
-      data: result.rows[0]
-    })
-  } catch (error) {
-    console.error('Error fetching run:', error)
-    res.status(500).json({
-      success: false,
-      error: 'Failed to fetch run'
-    })
-  }
-})
+    res.json({ success: true, data: run })
+  })
+)
 
 module.exports = router

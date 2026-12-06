@@ -1,19 +1,35 @@
 import React from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  useLocation
+} from 'react-router-dom'
 import ErrorBoundary from './components/ErrorBoundary'
 import Navigation from './components/Navigation'
-import Classic from './pages/Classic'
+import Game from './pages/Game'
 import Trails from './pages/Trails'
 import Stats from './pages/Stats'
 import './App.css'
+
+// The game used to live under /classic; old links still work.
+const ClassicRedirect = () => {
+  const { pathname, search } = useLocation()
+  return (
+    <Navigate to={pathname.replace(/^\/classic/, '/game') + search} replace />
+  )
+}
 
 const App = () => (
   <ErrorBoundary>
     <BrowserRouter>
       <Navigation />
       <Routes>
-        <Route path="/" element={<Navigate to="/classic" replace />} />
-        <Route path="/classic/*" element={<Classic />} />
+        <Route path="/" element={<Navigate to="/game" replace />} />
+        <Route path="/game/*" element={<Game />} />
+        <Route path="/classic/*" element={<ClassicRedirect />} />
+        {/* No tab: kept for the run map editor (?edit=connections). */}
         <Route path="/trails" element={<Trails />} />
         <Route path="/stats" element={<Stats />} />
       </Routes>

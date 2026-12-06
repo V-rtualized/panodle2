@@ -1,0 +1,116 @@
+{
+  "source": "Copernicus GLO-30 DEM (ESA, 30 m)",
+  "columns": 360,
+  "rows": 288,
+  "unitsPerMetre": 10,
+  "bounds": {
+    "west": -116.29,
+    "south": 50.4,
+    "east": -116.14,
+    "north": 50.48
+  },
+  "widthMetres": 10635,
+  "depthMetres": 8906,
+  "minElevation": 1085,
+  "maxElevation": 2650,
+  "mask": {
+    "file": "panorama-mask.bin",
+    "peaks": 2,
+    "valleyFloorMetres": 1140,
+    "minElevation": 1140,
+    "maxElevation": 2452
+  },
+  "zones": {
+    "file": "panorama-zones.bin",
+    "zones": [
+      {
+        "name": "Beginner Zone",
+        "color": "#e6194b",
+        "label": [
+          -116.234847,
+          50.458258
+        ]
+      },
+      {
+        "name": "Champagne",
+        "color": "#f58231",
+        "label": [
+          -116.225655,
+          50.439861
+        ]
+      },
+      {
+        "name": "Discovery Zone",
+        "color": "#911eb4",
+        "label": [
+          -116.228579,
+          50.459373
+        ]
+      },
+      {
+        "name": "Extreme Dream Zone",
+        "color": "#46f0f0",
+        "label": [
+          -116.210195,
+          50.435401
+        ]
+      },
+      {
+        "name": "Founder's Ridge",
+        "color": "#f032e6",
+        "label": [
+          -116.218134,
+          50.447666
+        ]
+      },
+      {
+        "name": "Mile 1",
+        "color": "#bcf60c",
+        "label": [
+          -116.234429,
+          50.450453
+        ]
+      },
+      {
+        "name": "Summit",
+        "color": "#fabebe",
+        "label": [
+          -116.203928,
+          50.441533
+        ]
+      },
+      {
+        "name": "Sun Bowl",
+        "color": "#008080",
+        "label": [
+          -116.233175,
+          50.430662
+        ]
+      },
+      {
+        "name": "Sunbird",
+        "color": "#e6beff",
+        "label": [
+          -116.243203,
+          50.445436
+        ]
+      },
+      {
+        "name": "Taynton Bowl",
+        "color": "#9a6324",
+        "label": [
+          -116.18805,
+          50.432613
+        ]
+      },
+      {
+        "name": "Toby",
+        "color": "#800000",
+        "label": [
+          -116.241114,
+          50.455749
+        ]
+      }
+    ]
+  }
+}

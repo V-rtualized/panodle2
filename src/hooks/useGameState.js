@@ -23,18 +23,17 @@ export const useGameState = (maxGuesses, date, onGameComplete) => {
       setHasLoadedInitial(false)
       const saved = loadGameState(date)
 
-      if (saved && saved.guessNames && saved.guessNames.length > 0) {
+      if (saved && saved.guessIds.length > 0) {
         setIsRecalculating(true)
         setGameOver(saved.gameOver || false)
         setWon(saved.won || false)
 
         try {
           // Recalculate all guesses by making API calls
-          // guessNames is stored newest first, so iterate forward to maintain order
+          // guessIds is stored newest first, so iterate forward to maintain order
           const recalculatedGuesses = []
-          for (let i = 0; i < saved.guessNames.length; i++) {
-            const guessName = saved.guessNames[i]
-            const response = await api.checkGuess(guessName, date)
+          for (let i = 0; i < saved.guessIds.length; i++) {
+            const response = await api.checkGuess(saved.guessIds[i], date)
 
             if (response.success) {
               recalculatedGuesses.push({

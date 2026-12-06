@@ -6,6 +6,7 @@ import InfoBox from '../../components/InfoBox'
 import StatCard from './StatCard'
 import GuessDistribution from './GuessDistribution'
 import { useStats } from '../../hooks/useStats'
+import LeaderboardSetting from './LeaderboardSetting'
 import { clearAllData } from '../../services/storage'
 import {
   containers,
@@ -38,7 +39,7 @@ const Stats = () => {
       style={{
         maxWidth: containers.lg,
         margin: `${spacing['4xl']} auto`,
-        padding: `0 ${spacing.xl} 140px`
+        padding: `0 ${spacing.xl} 40px`
       }}>
       <PageHeader
         icon={BarChart3}
@@ -101,8 +102,9 @@ const Stats = () => {
           }}>
           <p style={{ margin: 0 }}>
             <strong style={{ color: colors.textPrimary }}>Privacy Note:</strong>{' '}
-            All your game data and stats are saved only on your device (in your
-            browser). We don't store or have access to any of your information.
+            Your game data and stats are saved only on your device (in your
+            browser). Only if you join the leaderboard, your name and round
+            results are sent to the server.
           </p>
         </InfoBox>
 
@@ -198,6 +200,8 @@ const Stats = () => {
           </div>
         )}
       </Card>
+
+      <LeaderboardSetting />
     </div>
   )
 }

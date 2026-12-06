@@ -1,31 +1,25 @@
-import { Mountain, Route, Sun, Calendar, BarChart3 } from 'lucide-react'
+import { Mountain, Sun, Calendar, BarChart3 } from 'lucide-react'
 
 export const navigationConfig = {
-  classic: {
-    id: 'classic',
-    path: '/classic',
-    label: 'Classic',
+  game: {
+    id: 'game',
+    path: '/game',
+    label: 'Game',
     icon: Mountain,
     subNav: [
       {
-        id: 'classic-daily',
-        path: '/classic/daily',
+        id: 'game-daily',
+        path: '/game/daily',
         label: 'Daily',
         icon: Sun
       },
       {
-        id: 'classic-archive',
-        path: '/classic/archive',
+        id: 'game-archive',
+        path: '/game/archive',
         label: 'Archive',
         icon: Calendar
       }
     ]
-  },
-  trails: {
-    id: 'trails',
-    path: '/trails',
-    label: 'Trails',
-    icon: Route
   },
   stats: {
     id: 'stats',
@@ -41,8 +35,7 @@ export const getSubNavItems = (sectionId) =>
   navigationConfig[sectionId]?.subNav || []
 
 export const getActiveSection = (pathname) => {
-  if (pathname.startsWith('/classic')) return 'classic'
-  if (pathname.startsWith('/trails')) return 'trails'
+  if (pathname.startsWith('/game')) return 'game'
   if (pathname.startsWith('/stats')) return 'stats'
   return null
 }

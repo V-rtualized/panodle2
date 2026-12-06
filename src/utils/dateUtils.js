@@ -1,4 +1,11 @@
-import { OLDEST_ARCHIVE_DATE } from '../constants/gameConfig'
+import {
+  OLDEST_ARCHIVE_DATE,
+  REMOVED_ARCHIVE_DAYS
+} from '../constants/gameConfig'
+
+export const isInArchive = (date) =>
+  date >= OLDEST_ARCHIVE_DATE &&
+  !(date >= REMOVED_ARCHIVE_DAYS.first && date <= REMOVED_ARCHIVE_DAYS.last)
 
 export const getTodayMST = () => {
   const now = new Date()
@@ -29,7 +36,7 @@ export const getArchiveDates = () => {
 
     if (dateStr < OLDEST_ARCHIVE_DATE) break
 
-    dates.push(dateStr)
+    if (isInArchive(dateStr)) dates.push(dateStr)
     current.setDate(current.getDate() - 1)
   }
 

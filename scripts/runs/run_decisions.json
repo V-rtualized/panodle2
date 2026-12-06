@@ -1,0 +1,172 @@
+{
+  "renames": {
+    "Roller Coaster": "Rollercoaster",
+    "Zone 4": "Zone 2",
+    "Lower Village Way": "Village Way",
+    "Mcintosh Way": "McIntosh Way"
+  },
+  "difficulty": {
+    "Schober's Dream": "Blue",
+    "Showoff": "Green",
+    "Heli High": "Double Black",
+    "World Cup Way": "Blue"
+  },
+  "oldDataNames": {
+    "B-1st": "B 1st",
+    "C-Spine": "C Spine",
+    "Cambell's Canyon": "Campbell's Canyon",
+    "Get Out": "Get Out!",
+    "Gunbarrel": "Gun Barrel"
+  },
+  "liftAndZone": {
+    "Evasion": {
+      "lift": "Summit Quad",
+      "zone": "Taynton Bowl"
+    },
+    "Paranormal": {
+      "lift": "Summit Quad",
+      "zone": "Taynton Bowl"
+    },
+    "Stash": {
+      "lift": "Summit Quad",
+      "zone": "Taynton Bowl"
+    },
+    "Wild Thing": {
+      "lift": "Summit Quad",
+      "zone": "Taynton Bowl"
+    },
+    "Yeti": {
+      "lift": "Summit Quad",
+      "zone": "Taynton Bowl"
+    },
+    "Tombstone": {
+      "lift": "Summit Quad",
+      "zone": "Summit"
+    },
+    "Lower Canadian Way": {
+      "lift": "Champagne Express",
+      "zone": "Sun Bowl"
+    },
+    "Lower Millennium": {
+      "lift": "Champagne Express",
+      "zone": "Champagne"
+    },
+    "Marker's Mark": {
+      "lift": "Champagne Express",
+      "zone": "Sun Bowl"
+    },
+    "Solarium": {
+      "lift": "Champagne Express",
+      "zone": "Sun Bowl"
+    },
+    "Sun's Out": {
+      "lift": "Champagne Express",
+      "zone": "Sun Bowl"
+    }
+  },
+  "terrain": {
+    "cafe": "Outback",
+    "champagne-surf": "Outback",
+    "dunes": "Outback",
+    "elmo": "Outback",
+    "fat-chance": "Outback",
+    "first-chance": "Outback",
+    "latte": "Outback",
+    "mocha": "Outback",
+    "orca": "Outback",
+    "pi": "Outback",
+    "toadstool": "Outback",
+    "b-1st": "Outback",
+    "cauldron": "Outback",
+    "devil-s-drop": "Outback",
+    "donny-b-s": "Outback",
+    "evasion": "Outback",
+    "get-out": "Outback",
+    "heli-face": "Outback",
+    "jekyll-hyde": "Outback",
+    "kinbasket": "Outback",
+    "ktunaxa": "Outback",
+    "never-never-land": "Outback",
+    "outback-ridge": "Outback",
+    "paranormal": "Outback",
+    "ridgeback": "Outback",
+    "spectre": "Outback",
+    "star-fire-cliffs": "Outback",
+    "stash": "Outback",
+    "stinger": "Outback",
+    "the-monster": "Outback",
+    "whitetail": "Outback",
+    "wild-thing": "Outback",
+    "yeti": "Outback",
+    "beginner": "Groomed",
+    "chute": "Groomed",
+    "deck-s-cross": "Cat Track",
+    "elkhorn": "Glades",
+    "picture-perfect": "Ungroomed",
+    "rollercoaster": "Groomed",
+    "surf": "Outback",
+    "tacky": "Ungroomed",
+    "bell-s-landing": "Ungroomed",
+    "canadian-discovery": "Ungroomed",
+    "stringer": "Groomed",
+    "trapper-s-ridge": "Cat Track",
+    "delesalle": "Ungroomed",
+    "madson-s-mile": "Cat Track",
+    "mcintosh-way": "Ungroomed",
+    "ostrander-alley": "Groomed",
+    "strobl-strasse": "Groomed",
+    "zehnder-way": "Ungroomed",
+    "2-toby": "Cat Track",
+    "cliff-glades": "Glades",
+    "hay-fever": "Groomed",
+    "horseshoe": "Groomed",
+    "loose-moose": "Glades",
+    "old-timer": "Groomed",
+    "hlh": "Ungroomed",
+    "hideaway": "Glades",
+    "last-chance": "Ungroomed",
+    "stumbock-s": "Groomed",
+    "tombstone": "Ungroomed",
+    "top-of-the-world": "Ungroomed",
+    "trigger": "Glades",
+    "turnpike-1": "Outback",
+    "white-room": "Outback",
+    "zone-2": "Glades",
+    "alive-glades": "Glades",
+    "cfi": "Glades",
+    "canadian-way": "Cat Track",
+    "draino": "Ungroomed",
+    "lower-bowl": "Ungroomed",
+    "lower-canadian-way": "Cat Track",
+    "marker-s-mark": "Ungroomed",
+    "marshall": "Glades",
+    "schober-s-glade": "Glades",
+    "solarium": "Groomed",
+    "stump-farm": "Groomed",
+    "sun-bowl-trail": "Cat Track",
+    "sun-s-out": "Groomed",
+    "sunburst": "Groomed",
+    "sunna": "Groomed",
+    "sunseeker": "Groomed",
+    "sunset": "Groomed",
+    "sunshine": "Groomed",
+    "chicken-s-choice": "Cat Track",
+    "detour": "Ungroomed",
+    "fritz-s": "Groomed",
+    "heaven-can-wait": "Ungroomed",
+    "over-easy": "Cat Track",
+    "secret-forest": "Glades",
+    "whiskey-jack": "Ungroomed",
+    "eagle-glide": "Groomed",
+    "new-timer": "Groomed",
+    "schober-s-dream": "Groomed",
+    "world-cup-way": "Groomed",
+    "heli-high": "Outback",
+    "sundog": "Groomed",
+    "downhill": "Ungroomed",
+    "moose-trail": "Cat Track"
+  },
+  "excluded": {
+    "Sunbird": "OpenStreetMap has only the lower 450 m of the run (old list: 1100 m from 1593 m)"
+  }
+}

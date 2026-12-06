@@ -35,3 +35,6 @@ yarn-error.log*
 
 # Docker
 postgres_data
+
+# Python
+__pycache__

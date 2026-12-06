@@ -1,15 +1,19 @@
 // LocalStorage keys
 const GAME_STATE_PREFIX = 'panodle_game_'
+// Mountain game progress: round stages and times, and round 2 guesses.
+// The leaderboard choice (panodle.leaderboard) is kept: it holds the
+// secret that owns the player's name.
+const ROUND_PREFIXES = ['panodle.flow.', 'panodle.round2.']
 const STATS_KEY = 'panodle_stats'
 
 /**
  * Save game state for a specific date
- * Only saves guess names, not comparison data
+ * Only saves guess run ids, not comparison data
  */
 export const saveGameState = (date, gameState) => {
   try {
     const data = {
-      guessNames: gameState.guesses.map((g) => g.guess.name),
+      guessIds: gameState.guesses.map((g) => g.guess.id),
       gameOver: gameState.gameOver,
       won: gameState.won,
       completedAt: gameState.gameOver ? Date.now() : null
@@ -22,12 +26,15 @@ export const saveGameState = (date, gameState) => {
 
 /**
  * Load game state for a specific date
+ * Games saved before run ids existed stored run names. In the original run
+ * list a run's id is its name, so those load as ids.
  */
 export const loadGameState = (date) => {
   try {
     const data = localStorage.getItem(`${GAME_STATE_PREFIX}${date}`)
     if (!data) return null
-    return JSON.parse(data)
+    const { guessNames, guessIds, ...rest } = JSON.parse(data)
+    return { ...rest, guessIds: guessIds ?? guessNames ?? [] }
   } catch (err) {
     console.error('Failed to load game state:', err)
     return null
@@ -113,7 +120,10 @@ export const clearAllGameData = () => {
     const keys = []
     for (let i = 0; i < localStorage.length; i++) {
       const key = localStorage.key(i)
-      if (key && key.startsWith(GAME_STATE_PREFIX)) {
+      const isGameKey = [GAME_STATE_PREFIX, ...ROUND_PREFIXES].some((prefix) =>
+        key?.startsWith(prefix)
+      )
+      if (isGameKey) {
         keys.push(key)
       }
     }
