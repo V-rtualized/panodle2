@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronDown, ChevronUp } from 'lucide-react'
+import { ArrowRight, ChevronDown, ChevronUp } from 'lucide-react'
 import TerrainViewer from '../Trails/TerrainViewer'
 import GameCompleteModal from '../../components/GameCompleteModal'
 import ModalWrapper from '../../components/ModalWrapper'
@@ -13,7 +13,10 @@ import { api } from '../../services/api'
 import { useLeaderboardChoice } from '../../services/leaderboardChoice'
 import { MAX_GUESSES } from '../../constants/gameConfig'
 import { formatDate, getTodayMST } from '../../utils/dateUtils'
-import { generateShareText } from '../../utils/shareUtils'
+import {
+  generateMountainShareText,
+  round2ShareLines
+} from '../../utils/shareUtils'
 import { useMountainData } from './useMountainData'
 import { roundStartTime, useRoundFlow } from './useRoundFlow'
 import { useRound2 } from './useRound2'
@@ -190,6 +193,55 @@ const RoundHeading = ({ round, subtitle, extra }) => (
     <div style={{ fontSize: 15, fontWeight: 700, color: '#e2e8f0' }}>
       {subtitle}
     </div>
+  </div>
+)
+
+/**
+ * The big "Round 2" button, in the middle of the part of the map the panel
+ * does not cover. Only the button takes clicks; the map around it still
+ * moves.
+ */
+const NextRoundButton = ({ inset, onClick }) => (
+  <div
+    style={{
+      position: 'absolute',
+      zIndex: 6,
+      top: 0,
+      right: 0,
+      left: inset?.left ?? 0,
+      bottom: inset?.bottom ?? 0,
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      pointerEvents: 'none'
+    }}>
+    <style>
+      {
+        '@keyframes next-round-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7), 0 10px 30px rgba(0, 0, 0, 0.5) } 50% { box-shadow: 0 0 0 14px rgba(59, 130, 246, 0), 0 10px 30px rgba(0, 0, 0, 0.5) } }'
+      }
+    </style>
+    <button
+      type="button"
+      onClick={onClick}
+      style={{
+        pointerEvents: 'auto',
+        display: 'flex',
+        alignItems: 'center',
+        gap: 10,
+        padding: '16px 30px',
+        border: '2px solid rgba(255, 255, 255, 0.85)',
+        borderRadius: 999,
+        background: 'linear-gradient(135deg, #2563eb, #7c3aed)',
+        color: '#ffffff',
+        fontFamily: '"Outfit", sans-serif',
+        fontSize: 22,
+        fontWeight: 800,
+        cursor: 'pointer',
+        animation: 'next-round-pulse 1.8s ease-in-out infinite'
+      }}>
+      Continue to Round 2
+      <ArrowRight size={24} strokeWidth={3} />
+    </button>
   </div>
 )
 
@@ -372,22 +424,24 @@ const MountainDaily = ({ date, puzzle }) => {
     [data, mapState, focus, hoverId, isBabyRound]
   )
 
-  const round2Line =
-    game2 && round2.isOver
-      ? [`Round 2: ${round2Summary(game2, round2.state)}`]
-      : []
-  const shareText = generateShareText(
-    won,
-    guesses.length,
-    MAX_GUESSES,
-    guesses,
-    date,
-    false,
-    HINT_COLUMNS.map((column) => column.key),
-    round2Line
-  )
+  // Sharing waits for the end of the day's last round.
+  const canShare = stage === 'board2' || (stage === 'board1' && !game2)
+  const shareText = canShare
+    ? generateMountainShareText({
+        won,
+        guesses,
+        maxGuesses: MAX_GUESSES,
+        date,
+        hintKeys: HINT_COLUMNS.map((column) => column.key),
+        round2:
+          game2 && round2.isOver
+            ? round2ShareLines(game2, round2.state, round2.guesses)
+            : ''
+      })
+    : null
   const [copied, setCopied] = useState(false)
   const share = () =>
+    shareText &&
     navigator.clipboard?.writeText(shareText).then(() => {
       setCopied(true)
       setTimeout(() => setCopied(false), 1500)
@@ -445,17 +499,11 @@ const MountainDaily = ({ date, puzzle }) => {
       )}
       <Leaderboard date={date} round={boardShown} refreshKey={boardVersion} />
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-        {stage === 'board1' && game2 && (
-          <button
-            type="button"
-            style={buttonStyle(true)}
-            onClick={() => flow.setStage('intro2')}>
-            Next: Round 2
+        {canShare && (
+          <button type="button" style={buttonStyle(true)} onClick={share}>
+            {copied ? 'Copied!' : 'Share'}
           </button>
         )}
-        <button type="button" style={buttonStyle(false)} onClick={share}>
-          {copied ? 'Copied!' : 'Share'}
-        </button>
         {isToday && (
           <button
             type="button"
@@ -606,6 +654,12 @@ const MountainDaily = ({ date, puzzle }) => {
             </div>
           )}
         </div>
+      )}
+      {data && stage === 'board1' && game2 && (
+        <NextRoundButton
+          inset={inset}
+          onClick={() => flow.setStage('intro2')}
+        />
       )}
       {data && needsChoice && (
         <ModalWrapper

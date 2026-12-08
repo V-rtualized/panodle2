@@ -113,37 +113,39 @@ const ActionButtons = ({ shareText, onViewStats }) => {
           gap: spacing.md,
           flexDirection: 'column'
         }}>
-        {/* Share Button */}
-        <button
-          onClick={handleShare}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: spacing.sm,
-            padding: `${spacing.lg} ${spacing['2xl']}`,
-            fontSize: typography.fontSize.lg,
-            fontWeight: typography.fontWeight.bold,
-            color: colors.textWhite,
-            background: gradients.primary,
-            border: 'none',
-            borderRadius: borderRadius.md,
-            cursor: 'pointer',
-            boxShadow: shadows.md,
-            fontFamily: typography.fontFamily.sans,
-            transition: transition.all
-          }}
-          onMouseEnter={(e) => {
-            e.currentTarget.style.transform = 'translateY(-2px)'
-            e.currentTarget.style.boxShadow = shadows.lg
-          }}
-          onMouseLeave={(e) => {
-            e.currentTarget.style.transform = 'translateY(0)'
-            e.currentTarget.style.boxShadow = shadows.md
-          }}>
-          <Share2 size={20} />
-          {copied ? 'Copied!' : 'Share'}
-        </button>
+        {/* Share Button: only when there is something to share */}
+        {shareText && (
+          <button
+            onClick={handleShare}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: spacing.sm,
+              padding: `${spacing.lg} ${spacing['2xl']}`,
+              fontSize: typography.fontSize.lg,
+              fontWeight: typography.fontWeight.bold,
+              color: colors.textWhite,
+              background: gradients.primary,
+              border: 'none',
+              borderRadius: borderRadius.md,
+              cursor: 'pointer',
+              boxShadow: shadows.md,
+              fontFamily: typography.fontFamily.sans,
+              transition: transition.all
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.transform = 'translateY(-2px)'
+              e.currentTarget.style.boxShadow = shadows.lg
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.transform = 'translateY(0)'
+              e.currentTarget.style.boxShadow = shadows.md
+            }}>
+            <Share2 size={20} />
+            {copied ? 'Copied!' : 'Share'}
+          </button>
+        )}
 
         {/* View Stats Button */}
         <button

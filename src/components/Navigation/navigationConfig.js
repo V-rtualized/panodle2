@@ -1,4 +1,4 @@
-import { Mountain, Sun, Calendar, BarChart3 } from 'lucide-react'
+import { Mountain, Sun, Calendar, BarChart3, Trophy } from 'lucide-react'
 
 export const navigationConfig = {
   game: {
@@ -21,6 +21,12 @@ export const navigationConfig = {
       }
     ]
   },
+  leaderboard: {
+    id: 'leaderboard',
+    path: '/leaderboard',
+    label: 'Leaderboard',
+    icon: Trophy
+  },
   stats: {
     id: 'stats',
     path: '/stats',
@@ -36,6 +42,7 @@ export const getSubNavItems = (sectionId) =>
 
 export const getActiveSection = (pathname) => {
   if (pathname.startsWith('/game')) return 'game'
+  if (pathname.startsWith('/leaderboard')) return 'leaderboard'
   if (pathname.startsWith('/stats')) return 'stats'
   return null
 }

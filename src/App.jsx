@@ -11,6 +11,7 @@ import Navigation from './components/Navigation'
 import Game from './pages/Game'
 import Trails from './pages/Trails'
 import Stats from './pages/Stats'
+import LeaderboardPage from './pages/Leaderboard'
 import './App.css'
 
 // The game used to live under /classic; old links still work.
@@ -31,6 +32,7 @@ const App = () => (
         <Route path="/classic/*" element={<ClassicRedirect />} />
         {/* No tab: kept for the run map editor (?edit=connections). */}
         <Route path="/trails" element={<Trails />} />
+        <Route path="/leaderboard" element={<LeaderboardPage />} />
         <Route path="/stats" element={<Stats />} />
       </Routes>
     </BrowserRouter>
