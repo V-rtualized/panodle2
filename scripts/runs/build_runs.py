@@ -116,16 +116,21 @@ def group_pieces(pieces, renames, difficulty_overrides):
 
 
 def run_terrain(run_id, pieces, decisions):
-    """(terrain, question). One of the two is None."""
+    """(terrain, question). One of the two is None.
+
+    A decision wins over the OpenStreetMap grooming tag: the tag is
+    sometimes wrong (cat tracks tagged as groomed pistes). A decision that
+    only repeats the tag is an error, so stale decisions do not pile up.
+    """
     tagged = {piece['terrain'] for piece in pieces}
     from_osm = next(iter(tagged)) if len(tagged) == 1 and None not in tagged else None
     decided = decisions.get(run_id)
-    if from_osm and decided:
+    if from_osm and decided == from_osm:
         raise ValueError(f'{run_id}: OpenStreetMap already gives {from_osm}; remove the decision')
     if decided and decided not in TERRAIN_VALUES:
         raise ValueError(f'{run_id}: unknown terrain {decided!r}')
     if from_osm or decided:
-        return from_osm or decided, None
+        return decided or from_osm, None
     grooming = sorted({piece['grooming'] or 'no tag' for piece in pieces})
     return None, ', '.join(grooming)
 

@@ -164,7 +164,14 @@
     "heli-high": "Outback",
     "sundog": "Groomed",
     "downhill": "Ungroomed",
-    "moose-trail": "Cat Track"
+    "moose-trail": "Cat Track",
+    "roy-s-run": "Ungroomed",
+    "taynton-trail": "Cat Track",
+    "getmedown": "Cat Track",
+    "triple-traverse": "Cat Track",
+    "village-way": "Cat Track",
+    "boomerang": "Cat Track",
+    "laresser-lane": "Cat Track"
   },
   "excluded": {
     "Sunbird": "OpenStreetMap has only the lower 450 m of the run (old list: 1100 m from 1593 m)"
