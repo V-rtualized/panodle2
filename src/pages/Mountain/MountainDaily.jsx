@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowRight, ChevronDown, ChevronUp } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
+import { useSearchParams } from 'react-router-dom'
 import TerrainViewer from '../Trails/TerrainViewer'
 import GameCompleteModal from '../../components/GameCompleteModal'
 import ModalWrapper from '../../components/ModalWrapper'
@@ -24,8 +25,7 @@ import GuessGrid, { HINT_COLUMNS } from './GuessGrid'
 import Round1, { Round1Result } from './Round1'
 import Round2 from './Round2'
 import RoundIntro from './RoundIntro'
-import BabyModeButton from './BabyModeButton'
-import BabyTag from '../../components/Leaderboard/BabyTag'
+import BabyModeButton, { BabyOn } from './BabyModeButton'
 import { useIsPhone } from './useIsPhone'
 
 const ROUND1_SUBTITLE = 'Guess the run from the clues'
@@ -87,35 +87,6 @@ const useGameArea = () => {
 }
 
 /**
- * The part of the map the panel covers: its height on phones, else its
- * width. hasPanel tells when the panel is on the page.
- */
-const usePanelInset = (panelRef, isPhone, hasPanel) => {
-  const [inset, setInset] = useState(null)
-  useEffect(() => {
-    const panel = panelRef.current
-    if (!panel) {
-      setInset(null)
-      return undefined
-    }
-    const measure = () => {
-      const next = isPhone
-        ? { bottom: panel.offsetHeight }
-        : { left: panel.offsetLeft + panel.offsetWidth }
-      setInset((previous) =>
-        previous?.bottom === next.bottom && previous?.left === next.left
-          ? previous
-          : next
-      )
-    }
-    const observer = new window.ResizeObserver(measure)
-    observer.observe(panel)
-    return () => observer.disconnect()
-  }, [panelRef, isPhone, hasPanel])
-  return inset
-}
-
-/**
  * Keeps a scroll box at its bottom when it or its content changes size, so
  * the guess box at the bottom of the phone panel stays in view after a
  * guess and when the keyboard opens.
@@ -136,22 +107,128 @@ const useStayAtBottom = (scrollRef, contentRef, enabled, stage) => {
   }, [scrollRef, contentRef, enabled, stage])
 }
 
-const panelStyle = (isPhone, isCollapsed) =>
+// Game types with no map: the game fills the page (no map half, and the
+// phone's Map tab is off); the content keeps a readable width.
+const FULL_PAGE_TYPES = new Set(['order', 'groups', 'crossword'])
+const FULL_PAGE_CONTENT_WIDTH = 640
+// Side padding of the panel's heading and content.
+const PANEL_SIDE_PADDING = 14
+// Wide screens: the game on the left, the map on the right.
+const GAME_COLUMN_WIDTH = 'clamp(420px, 40%, 600px)'
+// Phones: the Game and Map tabs above the game area.
+const PHONE_TABS_HEIGHT = 40
+
+/** Where the game panel sits: the page, the phone area or the left column. */
+const panelStyle = (isPhone, isFullPage) =>
   isPhone
-    ? {
-        left: 0,
-        right: 0,
-        bottom: 0,
-        maxHeight: isCollapsed ? 'none' : '58%',
-        borderRadius: '16px 16px 0 0'
-      }
-    : {
-        top: 12,
-        left: 12,
-        width: 480,
-        maxHeight: 'calc(100% - 24px)',
-        borderRadius: 16
-      }
+    ? { top: PHONE_TABS_HEIGHT, left: 0, right: 0, bottom: 0 }
+    : isFullPage
+      ? { top: 0, left: 0, right: 0, bottom: 0 }
+      : {
+          top: 0,
+          left: 0,
+          bottom: 0,
+          width: GAME_COLUMN_WIDTH,
+          borderRight: '1px solid rgba(148, 163, 184, 0.2)'
+        }
+
+/** The map's part of the game area: right of the game, or (phone) all of it. */
+const mapAreaStyle = (isPhone) =>
+  isPhone
+    ? { top: PHONE_TABS_HEIGHT, left: 0, right: 0, bottom: 0 }
+    : { top: 0, left: GAME_COLUMN_WIDTH, right: 0, bottom: 0 }
+
+/**
+ * Phones: one of the game and the map fills the screen. Map is off for
+ * games with no map.
+ */
+const PhoneTabs = ({ view, onChange, hasMap }) => (
+  <div
+    role="tablist"
+    style={{
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      height: PHONE_TABS_HEIGHT,
+      zIndex: 7,
+      display: 'flex',
+      gap: 6,
+      padding: '5px 10px',
+      boxSizing: 'border-box',
+      background: 'rgba(30, 41, 59, 0.95)',
+      borderBottom: '1px solid rgba(148, 163, 184, 0.2)'
+    }}>
+    {[
+      { id: 'game', label: 'Game', enabled: true },
+      { id: 'map', label: 'Map', enabled: hasMap }
+    ].map((tab) => {
+      const isActive = tab.enabled && (view === tab.id || !hasMap)
+      return (
+        <button
+          key={tab.id}
+          type="button"
+          role="tab"
+          aria-selected={isActive}
+          disabled={!tab.enabled}
+          title={tab.enabled ? undefined : 'This game has no map'}
+          onClick={() => onChange(tab.id)}
+          style={{
+            flex: 1,
+            border: 'none',
+            borderRadius: 8,
+            font: 'inherit',
+            fontSize: 14,
+            fontWeight: 700,
+            cursor: tab.enabled ? 'pointer' : 'default',
+            background: isActive ? '#2563eb' : 'transparent',
+            color: isActive ? '#ffffff' : '#94a3b8',
+            opacity: tab.enabled ? 1 : 0.4
+          }}>
+          {tab.label}
+        </button>
+      )
+    })}
+  </div>
+)
+
+/** Phones, Map tab, "Find it": the run to find and the Confirm button. */
+const FindItBar = ({ run, canConfirm, onConfirm }) => (
+  <div
+    style={{
+      position: 'absolute',
+      left: 10,
+      right: 10,
+      bottom: 12,
+      zIndex: 6,
+      display: 'flex',
+      alignItems: 'center',
+      gap: 10,
+      padding: '10px 12px',
+      borderRadius: 14,
+      background: 'rgba(15, 23, 42, 0.92)',
+      border: '1px solid rgba(148, 163, 184, 0.25)',
+      color: '#e2e8f0'
+    }}>
+    <div style={{ flex: 1, fontSize: 14 }}>
+      Find <b>{run.name}</b>
+      <div style={{ fontSize: 12, color: '#94a3b8' }}>
+        {canConfirm ? 'Run selected.' : 'Select the run on the map.'}
+      </div>
+    </div>
+    <button
+      type="button"
+      disabled={!canConfirm}
+      onClick={onConfirm}
+      style={{
+        ...buttonStyle(true),
+        opacity: canConfirm ? 1 : 0.45,
+        cursor: canConfirm ? 'pointer' : 'default'
+      }}>
+      Confirm
+    </button>
+  </div>
+)
 
 const Message = ({ children }) => (
   <div
@@ -197,19 +274,15 @@ const RoundHeading = ({ round, subtitle, extra }) => (
 )
 
 /**
- * The big "Round 2" button, in the middle of the part of the map the panel
- * does not cover. Only the button takes clicks; the map around it still
+ * The big "Round 2" button, in the middle of the map. Only the button takes clicks; the map around it still
  * moves.
  */
-const NextRoundButton = ({ inset, onClick }) => (
+const NextRoundButton = ({ onClick }) => (
   <div
     style={{
       position: 'absolute',
       zIndex: 6,
-      top: 0,
-      right: 0,
-      left: inset?.left ?? 0,
-      bottom: inset?.bottom ?? 0,
+      inset: 0,
       display: 'flex',
       alignItems: 'center',
       justifyContent: 'center',
@@ -245,15 +318,136 @@ const NextRoundButton = ({ inset, onClick }) => (
   </div>
 )
 
-/** One line about a finished round 2, for the board and the share text. */
+const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`
+const metresText = (metres) => `${metres.toLocaleString('en-US')} m`
+
+/** One line about a finished round 2, for the board. */
 const round2Summary = (game, state) => {
   if (!state) return ''
-  if (game.type === 'trail') {
-    if (!state.done) return ''
-    const guesses = state.guessCount === 1 ? 'guess' : 'guesses'
-    return `${state.guessCount} ${guesses} (best ${state.par})`
+  switch (game.type) {
+    case 'trail':
+      return state.done
+        ? `${plural(state.guessCount, 'guess', 'guesses')} (best ${state.par})`
+        : ''
+    case 'nameAll':
+      return `${state.found.length}/${game.total} runs`
+    case 'findIt':
+      return `${metresText(state.metres)} off`
+    case 'mysteryTrail':
+      return state.done
+        ? plural(state.guessCount, 'guess', 'guesses')
+        : `${state.found.length}/${game.count} runs, ${plural(state.guessCount, 'guess', 'guesses')}`
+    case 'buildTrail':
+      if (state.gaveUp) return 'gave up'
+      return state.complete
+        ? `${metresText(state.metres)} (best ${metresText(state.best.metres)})`
+        : ''
+    case 'order':
+      return state.done ? `${state.score}/${state.total} in order` : ''
+    case 'groups':
+      if (!state.done) return ''
+      return state.won
+        ? `all groups, ${plural(state.mistakes, 'mistake', 'mistakes')}`
+        : `${state.scoredFound}/${game.groupCount} groups`
+    case 'crossword':
+      if (!state.done) return ''
+      return state.won
+        ? 'crossword solved'
+        : `gave up, ${state.wordsRight}/${state.total} words`
+    default:
+      return ''
   }
-  return `${state.found.length}/${game.total} runs`
+}
+
+/**
+ * What the map shows in round 2, by game type: lit runs (colour and
+ * name), marked runs (green), runs lit without a name, and whether no run
+ * shows a name at all.
+ */
+const round2MapState = (game, guesses, state) => {
+  const keys = (ids) => ids.map((id) => `run:${id}`)
+  switch (game.type) {
+    case 'trail': {
+      const ends = [game.from.id, game.to.id]
+      const yourTrail = (state?.trail ?? []).map((run) => run.id)
+      return {
+        lit: keys([...ends, ...guesses]),
+        marked: keys([...ends, ...yourTrail])
+      }
+    }
+    case 'nameAll': {
+      const answers = (state?.answers ?? []).map((run) => run.id)
+      return {
+        lit: keys([...(state?.found ?? []), ...answers]),
+        marked: keys(state?.found ?? [])
+      }
+    }
+    case 'findIt': {
+      const results = state?.results ?? []
+      const answers = results.map((result) => result.run.id)
+      const picks = results.map((result) => result.picked.id)
+      return {
+        lit: keys([...answers, ...picks]),
+        marked: keys(answers),
+        hideRunNames: !state?.done
+      }
+    }
+    case 'mysteryTrail': {
+      const found = new Set(state?.found ?? [])
+      // The names show once the trail is done or the time is up.
+      const hidden = state?.trail ? [] : game.lit.filter((id) => !found.has(id))
+      return {
+        lit: keys(game.lit),
+        marked: keys([...found]),
+        nameless: keys(hidden)
+      }
+    }
+    case 'buildTrail': {
+      const trail = (state?.trail ?? []).map((run) => run.id)
+      const best = (state?.best?.trail ?? []).map((run) => run.id)
+      return { lit: keys([...trail, ...best]), marked: keys(trail) }
+    }
+    case 'order':
+      // Shown on the whole page, with no map.
+      return { lit: [], marked: [] }
+    default:
+      return { lit: [], marked: [] }
+  }
+}
+
+/** The run the map moves to after a round 2 guess, by game type. */
+const round2NewestRun = (game, guesses, state) => {
+  switch (game?.type) {
+    case 'nameAll':
+    case 'mysteryTrail':
+      // Only found runs are lit, so only they move the map.
+      return state?.found.at(-1) ?? null
+    case 'findIt':
+    case 'order':
+    case 'groups':
+    case 'crossword':
+      // The player keeps their own view while looking around the map.
+      return null
+    default:
+      return guesses.at(-1) ?? null
+  }
+}
+
+/** Where the map starts in round 2, by game type. */
+const round2StartFocus = (game) => {
+  switch (game.type) {
+    case 'trail':
+      return `run:${game.from.id}`
+    case 'nameAll':
+      // A list of zones has no one place to start.
+      return typeof game.rule.zone === 'string'
+        ? `zone:${game.rule.zone}`
+        : null
+    case 'mysteryTrail':
+      return `run:${game.lit[0]}`
+    default:
+      return null
+  }
 }
 
 /**
@@ -303,14 +497,14 @@ const MountainDaily = ({ date, puzzle }) => {
   const panelScrollRef = useRef(null)
   const panelContentRef = useRef(null)
   const gameArea = useGameArea()
-  const [isCollapsed, setIsCollapsed] = useState(false)
+  // Phones show one of 'game' and 'map'.
+  const [phoneView, setPhoneView] = useState('game')
   const [showStatsModal, setShowStatsModal] = useState(false)
   const [hoverId, setHoverId] = useState(null)
   const [focus, setFocus] = useState(null)
   const [boardVersion, setBoardVersion] = useState(0)
   const [boardRound, setBoardRound] = useState(null)
   const isToday = date === getTodayMST()
-  const panelRef = useRef(null)
 
   const onComplete = useCallback(
     (won, guessCount) => (won ? recordWin(guessCount, date) : recordLoss(date)),
@@ -325,15 +519,26 @@ const MountainDaily = ({ date, puzzle }) => {
     (round) => (round === 1 ? gameOver : round2.isOver),
     [gameOver, round2.isOver]
   )
-  const flow = useRoundFlow(date, isRoundOver)
+  // An archive round 2 card opens the game at round 2 (?round=2).
+  const [params] = useSearchParams()
+  const startAtRound2 =
+    !isToday && params.get('round') === '2' && Boolean(game2)
+  const flow = useRoundFlow(date, isRoundOver, startAtRound2)
   const { stage } = flow
   const round = stage.endsWith('2') ? 2 : 1
   const isIntro = stage.startsWith('intro')
   const isBoard = stage.startsWith('board')
+  // A crossword has no guess box at the bottom; its grid is at the top.
+  const isCrossword = round === 2 && game2?.type === 'crossword'
   useStayAtBottom(
     panelScrollRef,
     panelContentRef,
-    isPhone && Boolean(data) && !isIntro && !isBoard && !isCollapsed,
+    isPhone &&
+      Boolean(data) &&
+      !isIntro &&
+      !isBoard &&
+      !isCrossword &&
+      phoneView === 'game',
     stage
   )
   const needsChoice = choice === null
@@ -343,6 +548,10 @@ const MountainDaily = ({ date, puzzle }) => {
     setBoardRound(null)
   }, [date])
   useEffect(() => setBoardRound(null), [stage])
+  // A new round starts on the phone's Game tab, where its clues are.
+  useEffect(() => {
+    if (isIntro) setPhoneView('game')
+  }, [isIntro])
 
   const refreshBoards = useCallback(() => setBoardVersion((n) => n + 1), [])
   const round1Ids = useMemo(
@@ -358,6 +567,15 @@ const MountainDaily = ({ date, puzzle }) => {
     baby: flow.isBaby(1),
     refresh: refreshBoards
   })
+  // In groups, the score is fixed when the mistakes run out; the time
+  // stops there too, even if the player keeps going.
+  const isScoreFixed =
+    game2?.type === 'groups' && Boolean(round2.state?.outOfMistakes)
+  const { markEnd } = flow
+  useEffect(() => {
+    if (isScoreFixed) markEnd(2)
+  }, [isScoreFixed, markEnd])
+
   useSubmitResult({
     date,
     round: 2,
@@ -371,19 +589,34 @@ const MountainDaily = ({ date, puzzle }) => {
   // Map focus: a round's start point, then each new guess.
   const focusOn = useCallback((key) => setFocus(key ? { key } : null), [])
   const focusRun = useCallback((id) => focusOn(id && `run:${id}`), [focusOn])
-  // In a "name all" game only found runs are lit, so only they move the map.
-  const round2Newest =
-    game2?.type === 'nameAll'
-      ? round2.state?.found.at(-1)
-      : round2.guesses.at(-1)
   const newestId =
-    round === 1 ? (guesses[0]?.guess.id ?? null) : (round2Newest ?? null)
+    round === 1
+      ? (guesses[0]?.guess.id ?? null)
+      : round2NewestRun(game2, round2.guesses, round2.state)
   useEffect(() => focusRun(newestId), [newestId, focusRun])
   useEffect(() => {
     if (stage !== 'intro2' || !game2) return
-    if (game2.type === 'trail') focusOn(`run:${game2.from.id}`)
-    else focusOn(game2.rule.zone ? `zone:${game2.rule.zone}` : null)
+    focusOn(round2StartFocus(game2))
   }, [stage, game2, focusOn])
+
+  // "Find it": the run the player selected but has not sent yet.
+  const [pendingRun, setPendingRun] = useState(null)
+  useEffect(() => setPendingRun(null), [date, stage])
+  const isFindingIt =
+    stage === 'round2' && game2?.type === 'findIt' && !round2.isOver
+  const selectRun = useCallback(
+    (key) => setPendingRun(key.startsWith('run:') ? key.slice(4) : null),
+    []
+  )
+  const confirmRun = useCallback(() => {
+    if (!pendingRun) return
+    round2.guess(pendingRun)
+    setPendingRun(null)
+  }, [pendingRun, round2])
+  const findIt = useMemo(
+    () => ({ pending: pendingRun, confirm: confirmRun }),
+    [pendingRun, confirmRun]
+  )
 
   const mapState = useMemo(() => {
     const keys = (ids) => ids.map((id) => `run:${id}`)
@@ -394,22 +627,25 @@ const MountainDaily = ({ date, puzzle }) => {
         marked: answerId ? keys([answerId]) : []
       }
     }
-    if (game2.type === 'trail') {
-      const ends = [game2.from.id, game2.to.id]
-      const yourTrail = (round2.state?.trail ?? []).map((run) => run.id)
-      return {
-        lit: keys([...ends, ...round2.guesses]),
-        marked: keys([...ends, ...yourTrail])
-      }
-    }
-    const answers = (round2.state?.answers ?? []).map((run) => run.id)
-    return {
-      lit: keys([...(round2.state?.found ?? []), ...answers]),
-      marked: keys(round2.state?.found ?? [])
-    }
+    return round2MapState(game2, round2.guesses, round2.state)
   }, [round, game2, won, guesses, round2.guesses, round2.state])
 
-  const inset = usePanelInset(panelRef, isPhone, Boolean(data) && !isIntro)
+  // Round 2 games that need no map show on the whole page.
+  const isFullPage = round === 2 && FULL_PAGE_TYPES.has(game2?.type)
+  const hasMap = !isFullPage
+  const isMapShown = hasMap && (!isPhone || phoneView === 'map')
+  const isPanelShown = !isPhone || !isMapShown
+  const findTarget = isFindingIt
+    ? game2.runs[round2.state?.results?.length ?? 0]
+    : null
+  const fullPageColumn = isFullPage
+    ? {
+        width: '100%',
+        maxWidth: FULL_PAGE_CONTENT_WIDTH,
+        margin: '0 auto',
+        boxSizing: 'border-box'
+      }
+    : undefined
   const isBabyRound = flow.isBaby(round)
   const game = useMemo(
     () =>
@@ -419,9 +655,22 @@ const MountainDaily = ({ date, puzzle }) => {
         markedKeys: mapState.marked,
         focus,
         hoverKey: hoverId ? `run:${hoverId}` : null,
-        babyMode: isBabyRound
+        selectedKey: pendingRun ? `run:${pendingRun}` : null,
+        babyMode: isBabyRound,
+        hideRunNames: Boolean(mapState.hideRunNames),
+        namelessKeys: mapState.nameless ?? [],
+        onSelectRun: isFindingIt ? selectRun : null
       },
-    [data, mapState, focus, hoverId, isBabyRound]
+    [
+      data,
+      mapState,
+      focus,
+      hoverId,
+      pendingRun,
+      isBabyRound,
+      isFindingIt,
+      selectRun
+    ]
   )
 
   // Sharing waits for the end of the day's last round.
@@ -435,7 +684,12 @@ const MountainDaily = ({ date, puzzle }) => {
         hintKeys: HINT_COLUMNS.map((column) => column.key),
         round2:
           game2 && round2.isOver
-            ? round2ShareLines(game2, round2.state, round2.guesses)
+            ? round2ShareLines(
+                game2,
+                round2.state,
+                round2.guesses,
+                flow.secondsOf(2)
+              )
             : ''
       })
     : null
@@ -462,11 +716,13 @@ const MountainDaily = ({ date, puzzle }) => {
   )
   const round2Panel = game2 && (
     <Round2
+      date={date}
       game={game2}
       round2={round2}
       runs={data?.runs ?? []}
       showSuggestions={game2.suggestions}
       inputAtBottom={isPhone}
+      findIt={findIt}
     />
   )
 
@@ -476,7 +732,16 @@ const MountainDaily = ({ date, puzzle }) => {
       {round === 1 ? (
         <Round1Result won={won} guessCount={guesses.length} />
       ) : (
-        <div style={{ fontWeight: 800, fontSize: 17, color: '#34d399' }}>
+        <div
+          style={{
+            fontWeight: 800,
+            fontSize: 17,
+            color:
+              round2.state?.gaveUp ||
+              (game2?.type === 'groups' && round2.state?.won === false)
+                ? '#fca5a5'
+                : '#34d399'
+          }}>
           Round 2: {round2Summary(game2, round2.state)}
         </div>
       )}
@@ -513,6 +778,14 @@ const MountainDaily = ({ date, puzzle }) => {
           </button>
         )}
       </div>
+      {stage === 'board1' && game2 && isPhone && (
+        <button
+          type="button"
+          style={{ ...buttonStyle(true), alignSelf: 'flex-start' }}
+          onClick={() => flow.setStage('intro2')}>
+          Continue to Round 2
+        </button>
+      )}
       {stage === 'board1' && !game2 && (
         <div style={{ fontSize: 13, color: '#94a3b8' }}>
           There is no round 2 today. Come back tomorrow!
@@ -556,8 +829,29 @@ const MountainDaily = ({ date, puzzle }) => {
       }}>
       {error && <Message>{error}</Message>}
       {!error && !data && <Message>Loading mountain...</Message>}
-      {data && (
-        <TerrainViewer terrain={data.terrain} game={game} inset={inset} />
+      {data && isPhone && !isIntro && (
+        <PhoneTabs view={phoneView} onChange={setPhoneView} hasMap={hasMap} />
+      )}
+      {data && hasMap && (
+        <div
+          style={{
+            position: 'absolute',
+            ...mapAreaStyle(isPhone),
+            // Hidden, not removed, so the map keeps its view.
+            visibility: isMapShown ? 'visible' : 'hidden'
+          }}>
+          <TerrainViewer terrain={data.terrain} game={game} />
+          {stage === 'board1' && game2 && (
+            <NextRoundButton onClick={() => flow.setStage('intro2')} />
+          )}
+          {isPhone && findTarget && (
+            <FindItBar
+              run={findTarget}
+              canConfirm={Boolean(pendingRun)}
+              onConfirm={confirmRun}
+            />
+          )}
+        </div>
       )}
       {data && !needsChoice && isIntro && (
         <RoundIntro
@@ -567,32 +861,29 @@ const MountainDaily = ({ date, puzzle }) => {
           onDone={() => flow.startRound(round)}
         />
       )}
-      {data && !isIntro && (
+      {data && !isIntro && isPanelShown && (
         <div
-          ref={panelRef}
           style={{
             position: 'absolute',
             zIndex: 5,
             display: 'flex',
             flexDirection: 'column',
-            background: 'rgba(15, 23, 42, 0.88)',
-            backdropFilter: 'blur(8px)',
-            boxShadow: '0 8px 30px rgba(0, 0, 0, 0.45)',
+            background: '#0f172a',
             color: '#e2e8f0',
-            animation: 'mountain-panel-in 400ms ease-out',
-            ...panelStyle(isPhone, isCollapsed)
+            ...panelStyle(isPhone, isFullPage)
           }}>
-          <style>
-            {
-              '@keyframes mountain-panel-in { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }'
-            }
-          </style>
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
               gap: 8,
-              padding: '10px 14px 8px'
+              padding: '10px 14px 8px',
+              // The heading has its own side padding, so its column is that
+              // much wider to line its text up with the content below.
+              ...(fullPageColumn && {
+                ...fullPageColumn,
+                maxWidth: FULL_PAGE_CONTENT_WIDTH + 2 * PANEL_SIDE_PADDING
+              })
             }}>
             <div style={{ flex: 1 }}>
               <div
@@ -608,58 +899,30 @@ const MountainDaily = ({ date, puzzle }) => {
                 {isToday ? '' : ' (archive)'}
               </div>
             </div>
-            {isPhone && (
-              <button
-                type="button"
-                aria-label={isCollapsed ? 'Show the game' : 'Show the map'}
-                onClick={() => setIsCollapsed((collapsed) => !collapsed)}
-                style={{
-                  display: 'flex',
-                  padding: 6,
-                  border: 'none',
-                  borderRadius: 8,
-                  background: 'transparent',
-                  color: '#cbd5e1',
-                  cursor: 'pointer'
-                }}>
-                {isCollapsed ? (
-                  <ChevronUp size={20} />
-                ) : (
-                  <ChevronDown size={20} />
-                )}
-              </button>
-            )}
           </div>
-          {!isCollapsed && (
-            <div
-              ref={panelScrollRef}
-              style={{ overflowY: 'auto', padding: '0 14px 14px' }}>
-              <div ref={panelContentRef}>
-                <RoundHeading
-                  round={round}
-                  subtitle={subtitle}
-                  extra={
-                    isBoard ? (
-                      flow.isBaby(round) && <BabyTag />
-                    ) : (
-                      <BabyModeButton
-                        isOn={flow.isBaby(round)}
-                        onTurnOn={() => flow.turnOnBaby(round)}
-                      />
-                    )
-                  }
-                />
-                {isBoard ? boardBody : round === 1 ? round1Panel : round2Panel}
-              </div>
+          <div
+            ref={panelScrollRef}
+            style={{ flex: 1, overflowY: 'auto', padding: '0 14px 14px' }}>
+            <div ref={panelContentRef} style={fullPageColumn}>
+              <RoundHeading
+                round={round}
+                subtitle={subtitle}
+                extra={
+                  // No map, so no baby mode.
+                  isFullPage ? null : isBoard ? (
+                    flow.isBaby(round) && <BabyOn />
+                  ) : (
+                    <BabyModeButton
+                      isOn={flow.isBaby(round)}
+                      onTurnOn={() => flow.turnOnBaby(round)}
+                    />
+                  )
+                }
+              />
+              {isBoard ? boardBody : round === 1 ? round1Panel : round2Panel}
             </div>
-          )}
+          </div>
         </div>
-      )}
-      {data && stage === 'board1' && game2 && (
-        <NextRoundButton
-          inset={inset}
-          onClick={() => flow.setStage('intro2')}
-        />
       )}
       {data && needsChoice && (
         <ModalWrapper

@@ -9,13 +9,24 @@ export const formatSeconds = (seconds) =>
 
 /** The result text for one entry, by round type. */
 export const formatResult = (result) => {
-  if ('won' in result) {
-    if (!result.won) return 'X'
+  if ('solved' in result) {
+    return result.solved ? 'Solved' : `Gave up, ${result.words}/${result.total}`
+  }
+  if (result.gaveUp) return 'Gave up'
+  if ('won' in result && !result.won) return 'X'
+  if ('runs' in result && result.found < result.runs) {
+    return `${result.found}/${result.runs} found`
+  }
+  if ('guesses' in result) {
     return `${result.guesses} ${result.guesses === 1 ? 'guess' : 'guesses'}`
   }
-  if ('par' in result) {
-    return `${result.guesses} ${result.guesses === 1 ? 'guess' : 'guesses'}`
+  if ('mistakes' in result) {
+    const mistakes = `${result.mistakes} ${result.mistakes === 1 ? 'mistake' : 'mistakes'}`
+    return result.found === result.total
+      ? `${result.total}/${result.total}, ${mistakes}`
+      : `${result.found}/${result.total} groups`
   }
+  if ('metres' in result) return `${result.metres.toLocaleString('en-US')} m`
   return `${result.found}/${result.total}`
 }
 

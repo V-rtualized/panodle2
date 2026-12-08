@@ -4,7 +4,7 @@ import { COLORS } from '../../constants/theme'
 import { DifficultyIcon } from '../../utils/difficultyUtils'
 
 /**
- * The six hints, in order. `key` is the field in the run and the comparison.
+ * The eight hints, in order (two rows of four). `key` is the field in the run and the comparison.
  * A no-break space keeps a number and its unit on one line.
  */
 export const HINT_COLUMNS = [
@@ -13,20 +13,28 @@ export const HINT_COLUMNS = [
   { key: 'difficulty', label: 'Difficulty' },
   { key: 'terrain', label: 'Terrain' },
   { key: 'length', label: 'Length', unit: '\u00a0m' },
-  { key: 'max_slope', label: 'Max Slope', unit: '°' }
+  { key: 'max_slope', label: 'Max Slope', unit: '°' },
+  { key: 'starting_elevation', label: 'Start Altitude', unit: '\u00a0m' },
+  // The year the run opened; null when nobody knows.
+  { key: 'year', label: 'Year', unknown: 'Unknown' }
 ]
 
+// Two rows of four hints per guess; the header has the same two rows.
 const GRID = {
   display: 'grid',
-  gridTemplateColumns: 'repeat(6, minmax(0, 1fr))',
+  gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
   gap: 4
 }
 
 // Higher and lower share one colour: the arrow gives the direction.
 const NUMBER_HINT_COLOR = { from: '#d97706', to: '#f59e0b', border: '#b45309' }
 
+// A run's data with no guess to compare it to (the /map page).
+const PLAIN_COLOR = { from: '#334155', to: '#475569', border: '#1e293b' }
+
 /** Cell colours for a hint status in the mountain game. */
 export const statusColor = (status) => {
+  if (status === 'plain') return PLAIN_COLOR
   if (status === 'higher' || status === 'lower') return NUMBER_HINT_COLOR
   return COLORS[status] ?? COLORS.incorrect
 }
@@ -97,7 +105,11 @@ const HintCell = ({ column, run, status }) => {
         <DifficultyIcon difficulty={value} size={14} />
       ) : (
         <span>
-          {value ?? '?'}
+          {value != null
+            ? value
+            : value === null && column.unknown
+              ? column.unknown
+              : '?'}
           {value != null && column.unit}
         </span>
       )}
@@ -135,7 +147,7 @@ export const HintHeader = () => (
 )
 
 /**
- * One guess: the run's name, then its six hints. Pointing at the row marks
+ * One guess: the run's name, then its hints in two rows. Pointing at the row marks
  * the run on the map; a click moves the map to it.
  */
 const GuessRow = ({ guess, onHover, onFocus }) => (
@@ -167,6 +179,15 @@ const GuessRow = ({ guess, onHover, onFocus }) => (
         />
       ))}
     </div>
+  </div>
+)
+
+/** A run's hints, with no comparison colours. */
+export const RunDataRow = ({ run }) => (
+  <div style={GRID}>
+    {HINT_COLUMNS.map((column) => (
+      <HintCell key={column.key} column={column} run={run} status="plain" />
+    ))}
   </div>
 )
 

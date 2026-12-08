@@ -10,6 +10,15 @@ const compareNumbers = (guessed, answer) => {
   return guessed < answer ? 'higher' : 'lower'
 }
 
+// A number that may be unknown (null): two unknowns match; one unknown
+// gives no arrow.
+const compareMaybeNumbers = (guessed, answer) =>
+  guessed == null || answer == null
+    ? guessed == answer
+      ? 'correct'
+      : 'incorrect'
+    : compareNumbers(guessed, answer)
+
 const compareSets = (guessed, answer) => {
   const answerSet = new Set(answer)
   const shared = guessed.filter((value) => answerSet.has(value))
@@ -45,7 +54,12 @@ const compareMountainRuns = (guessed, answer) => ({
   difficulty: compareValues(guessed.difficulty, answer.difficulty),
   terrain: compareValues(guessed.terrain, answer.terrain),
   length: compareNumbers(guessed.length, answer.length),
-  max_slope: compareNumbers(guessed.max_slope, answer.max_slope)
+  max_slope: compareNumbers(guessed.max_slope, answer.max_slope),
+  starting_elevation: compareNumbers(
+    guessed.starting_elevation,
+    answer.starting_elevation
+  ),
+  year: compareMaybeNumbers(guessed.year, answer.year)
 })
 
 module.exports = { compareRuns, compareMountainRuns }

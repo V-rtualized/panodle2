@@ -1,4 +1,4 @@
-const { findTrail } = require('./trailRoute')
+const { bestTrailOf, findTrail, isDownhillTrail } = require('./trailRoute')
 
 // A small mountain. Heights in metres; each link says where you leave the
 // first run and where you join the next.
@@ -44,4 +44,37 @@ test('a small height error does not block a link', () => {
     ['r', new Map()]
   ])
   expect(findTrail(flat, () => 1100, 'p', 'r')).toEqual(['p', 'q', 'r'])
+})
+
+test('a run list is a trail only when each link goes downhill', () => {
+  expect(isDownhillTrail(graph, topOf, ['a', 'b', 'e'])).toBe(true)
+  expect(isDownhillTrail(graph, topOf, ['x', 'b', 'c', 'e'])).toBe(true)
+  // a joins b at 1200; b -> c leaves b at 1350.
+  expect(isDownhillTrail(graph, topOf, ['a', 'b', 'c'])).toBe(false)
+  // No link d -> b.
+  expect(isDownhillTrail(graph, topOf, ['d', 'b'])).toBe(false)
+  expect(isDownhillTrail(graph, topOf, ['c'])).toBe(true)
+})
+
+test('finds the best trail with a set number of runs', () => {
+  const lengths = { a: 500, b: 300, c: 100, d: 900, e: 200, x: 50 }
+  const total = (ids) => ids.reduce((sum, id) => sum + lengths[id], 0)
+  const longest = bestTrailOf(graph, topOf, {
+    runs: 3,
+    score: (ids) => total(ids)
+  })
+  expect(longest).toEqual({ trail: ['a', 'd', 'e'], score: 1600 })
+  const shortest = bestTrailOf(graph, topOf, {
+    runs: 3,
+    score: (ids) => -total(ids)
+  })
+  expect(shortest.trail).toEqual(['x', 'b', 'c'])
+  // A trail must hold a run that passes the rule.
+  const withC = bestTrailOf(graph, topOf, {
+    runs: 3,
+    score: (ids) => total(ids),
+    accept: (ids) => ids.includes('c')
+  })
+  expect(withC.trail).toEqual(['b', 'c', 'e'])
+  expect(bestTrailOf(graph, topOf, { runs: 6, score: total })).toBeNull()
 })

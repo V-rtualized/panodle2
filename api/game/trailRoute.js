@@ -42,4 +42,54 @@ const findTrail = (graph, topOf, from, to, allowed = () => true) => {
   return null
 }
 
-module.exports = { findTrail, HEIGHT_TOLERANCE_METRES }
+/**
+ * True when the runs, in this order, make one downhill trail: each run
+ * links to the next, and each link leaves at or below the height where the
+ * trail joined the run.
+ */
+const isDownhillTrail = (graph, topOf, ids) => {
+  if (ids.length === 0 || !graph.has(ids[0])) return false
+  let height = topOf(ids[0])
+  for (let index = 1; index < ids.length; index += 1) {
+    const link = graph.get(ids[index - 1])?.get(ids[index])
+    if (!link || link.leave > height + HEIGHT_TOLERANCE_METRES) return false
+    height = link.join
+  }
+  return new Set(ids).size === ids.length
+}
+
+/**
+ * The downhill trail of exactly `runs` runs (no run twice) with the
+ * highest score(ids), among the trails accept(ids) takes. Returns
+ * { trail, score }, or null when there is no such trail.
+ */
+const bestTrailOf = (graph, topOf, { runs, score, accept = () => true }) => {
+  let best = null
+  const extend = (trail, height) => {
+    if (trail.length === runs) {
+      if (!accept(trail)) return
+      const value = score(trail)
+      if (!best || value > best.score)
+        best = { trail: [...trail], score: value }
+      return
+    }
+    const links = graph.get(trail.at(-1)) ?? new Map()
+    links.forEach(({ leave, join }, next) => {
+      if (leave > height + HEIGHT_TOLERANCE_METRES || trail.includes(next)) {
+        return
+      }
+      trail.push(next)
+      extend(trail, join)
+      trail.pop()
+    })
+  }
+  graph.forEach((_, first) => extend([first], topOf(first)))
+  return best
+}
+
+module.exports = {
+  bestTrailOf,
+  findTrail,
+  isDownhillTrail,
+  HEIGHT_TOLERANCE_METRES
+}

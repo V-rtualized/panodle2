@@ -1,11 +1,6 @@
 import React from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import {
-  colors,
-  spacing,
-  borderRadius,
-  typography
-} from '../../constants/theme'
+import { colors, borderRadius, typography } from '../../constants/theme'
 import { transition } from '../../constants/animations'
 import { getActiveSection } from './navigationConfig'
 
@@ -14,13 +9,13 @@ const MainNavTabs = ({ items }) => {
   const activeSection = getActiveSection(location.pathname)
 
   return (
-    <div style={{ padding: `${spacing.md} 0` }}>
+    <div style={{ padding: '4px 6px' }}>
       <div
         style={{
           maxWidth: '600px',
           margin: '0 auto',
           display: 'flex',
-          justifyContent: 'space-around',
+          gap: 4,
           alignItems: 'center'
         }}>
         {items.map((item) => {
@@ -32,25 +27,25 @@ const MainNavTabs = ({ items }) => {
               key={item.id}
               to={item.path}
               style={{
+                flex: 1,
                 display: 'flex',
-                flexDirection: 'column',
                 alignItems: 'center',
-                gap: spacing.xs,
-                padding: `${spacing.sm} ${spacing['2xl']}`,
+                justifyContent: 'center',
+                gap: 5,
+                padding: '6px 4px',
                 borderRadius: borderRadius.md,
                 textDecoration: 'none',
                 color: isActive ? colors.primaryLight : colors.textMuted,
                 background: isActive
                   ? 'rgba(59, 130, 246, 0.1)'
                   : 'transparent',
-                transition: transition.all,
-                minWidth: '100px'
+                transition: transition.all
               }}
               aria-current={isActive ? 'page' : undefined}>
-              <Icon size={24} style={{ strokeWidth: isActive ? 2.5 : 2 }} />
+              <Icon size={15} style={{ strokeWidth: isActive ? 2.5 : 2 }} />
               <span
                 style={{
-                  fontSize: typography.fontSize.base,
+                  fontSize: typography.fontSize.sm,
                   fontWeight: isActive
                     ? typography.fontWeight.bold
                     : typography.fontWeight.semibold

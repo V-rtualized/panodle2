@@ -82,30 +82,111 @@ const squareLines = (squares) => {
   return lines.join('\n')
 }
 
+// "Find it" squares: how close each pin was to its run.
+const CLOSE_METRES = 100
+const NEAR_METRES = 300
+
+const metresText = (metres) => `${metres.toLocaleString('en-US')} m`
+const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`
+
 /**
  * The round 2 part of the share text: a result line and a row of squares.
- * "Name all": one green square for each run found, one black square for
- * each run missed. Trail: one square for each guess, in guess order,
- * green when the run is on the finished trail, black when it is not.
+ *   nameAll: green for each run found, black for each run missed.
+ *   trail: one square for each guess, in guess order, green when the run is
+ *     on the finished trail, black when it is not.
+ *   mysteryTrail: one square for each guess, green when the run is on the
+ *     trail, black when it is not (also when the time ran out).
+ *   findIt: one square for each run: green within 100 m, yellow within
+ *     300 m, black further.
+ *   order: one square for each place, green when the run is right.
+ *   buildTrail: the length only, no squares.
+ *   crossword: the time when solved (seconds), else the words right; no
+ *     squares.
+ * Empty while the round is not over.
  */
-export const round2ShareLines = (game, state, guesses) => {
+// Group squares by difficulty: Green, Blue, Black, Double Black.
+const GROUP_SQUARES = ['🟩', '🟦', '⬛', '🟪']
+
+const clockText = (seconds) =>
+  `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+
+export const round2ShareLines = (game, state, guesses, seconds = 0) => {
   if (!game || !state) return ''
-  if (game.type === 'trail') {
-    if (!state.done) return ''
-    const onTrail = new Set(state.trail.map((run) => run.id))
-    const named = guesses.filter(
-      (id) => id !== game.from.id && id !== game.to.id
-    )
-    const squares = named.map((id) => (onTrail.has(id) ? '🟩' : '⬛'))
-    const word = state.guessCount === 1 ? 'guess' : 'guesses'
-    return `Round 2: ${state.guessCount} ${word} (best ${state.par})\n${squareLines(squares)}`
+  const lines = (title, squares = []) =>
+    squares.length > 0 ? `${title}\n${squareLines(squares)}` : title
+  switch (game.type) {
+    case 'trail': {
+      if (!state.done) return ''
+      const onTrail = new Set(state.trail.map((run) => run.id))
+      const named = guesses.filter(
+        (id) => id !== game.from.id && id !== game.to.id
+      )
+      return lines(
+        `Round 2: ${plural(state.guessCount, 'guess', 'guesses')} (best ${state.par})`,
+        named.map((id) => (onTrail.has(id) ? '🟩' : '⬛'))
+      )
+    }
+    case 'nameAll': {
+      const found = state.found.length
+      return lines(`Round 2: ${found}/${game.total} runs`, [
+        ...Array(found).fill('🟩'),
+        ...Array(Math.max(0, game.total - found)).fill('⬛')
+      ])
+    }
+    case 'mysteryTrail': {
+      const onTrail = new Set(game.lit)
+      const title = state.done
+        ? `Round 2: ${plural(state.guessCount, 'guess', 'guesses')} for ${game.count} runs`
+        : `Round 2: ${state.found.length}/${game.count} runs, ${plural(state.guessCount, 'guess', 'guesses')}`
+      return lines(
+        title,
+        guesses.map((id) => (onTrail.has(id) ? '🟩' : '⬛'))
+      )
+    }
+    case 'findIt': {
+      if (!state.done) return ''
+      return lines(
+        `Round 2: ${metresText(state.metres)} off`,
+        state.results.map(({ metres }) =>
+          metres <= CLOSE_METRES ? '🟩' : metres <= NEAR_METRES ? '🟨' : '⬛'
+        )
+      )
+    }
+    case 'order': {
+      if (!state.done) return ''
+      // One row of squares for each part.
+      return [
+        `Round 2: ${state.score}/${state.total} in order`,
+        ...state.parts.map((part) =>
+          part.placed.map((entry) => (entry.right ? '🟩' : '⬛')).join('')
+        )
+      ].join('\n')
+    }
+    case 'groups': {
+      if (!state.done) return ''
+      const mistakes = plural(state.mistakes, 'mistake', 'mistakes')
+      const title = state.won
+        ? `Round 2: all ${game.groupCount} groups, ${mistakes}`
+        : `Round 2: ${state.scoredFound}/${game.groupCount} groups`
+      // One row for each try, a square for each run's group.
+      const rows = state.tries.map((groups) =>
+        groups.map((group) => GROUP_SQUARES[group]).join('')
+      )
+      return [title, ...rows].join('\n')
+    }
+    case 'crossword':
+      if (!state.done) return ''
+      return state.won
+        ? `Round 2: crossword in ${clockText(seconds)}`
+        : `Round 2: gave up, ${state.wordsRight}/${state.total} words`
+    case 'buildTrail': {
+      if (state.gaveUp) return 'Round 2: gave up'
+      if (!state.complete) return ''
+      return `Round 2: ${metresText(state.metres)} (best ${metresText(state.best.metres)})`
+    }
+    default:
+      return ''
   }
-  const found = state.found.length
-  const squares = [
-    ...Array(found).fill('🟩'),
-    ...Array(Math.max(0, game.total - found)).fill('⬛')
-  ]
-  return `Round 2: ${found}/${game.total} runs\n${squareLines(squares)}`
 }
 
 /**

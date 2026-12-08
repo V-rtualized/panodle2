@@ -14,6 +14,269 @@
       "type": "nameAll",
       "zone": "Founder's Ridge",
       "seconds": 180
+    },
+    "2026-12-09": {
+      "type": "groups",
+      "groups": [
+        {
+          "label": "Roads",
+          "runs": ["turnpike-1", "highway-1", "detour", "laresser-lane"]
+        },
+        {
+          "label": "Body parts",
+          "runs": ["cow-s-face", "heli-face", "c-spine", "ridgeback"]
+        },
+        {
+          "label": "Things you do on skis",
+          "runs": ["triple-traverse", "eagle-glide", "surf", "showoff"]
+        },
+        {
+          "label": "Has a number",
+          "runs": ["pi", "b-1st", "view-of-1000-peaks", "2-toby"]
+        }
+      ]
+    },
+    "2026-12-10": {
+      "type": "nameAll",
+      "difficulty": "Green",
+      "seconds": 180
+    },
+    "2026-12-11": {
+      "type": "mysteryTrail",
+      "runs": [
+        "top-of-the-world",
+        "getmedown",
+        "world-cup-way",
+        "skyline",
+        "cow-s-face",
+        "powder-trail",
+        "horseshoe"
+      ],
+      "seconds": 240
+    },
+    "2026-12-12": {
+      "type": "trail",
+      "from": "roy-s-run",
+      "to": "secret-forest"
+    },
+    "2026-12-13": {
+      "type": "crossword",
+      "words": [
+        {
+          "word": "BOOMERANG",
+          "x": 1,
+          "y": 0,
+          "dir": "across",
+          "clue": "It comes back to you"
+        },
+        {
+          "word": "LITTLEDIPPER",
+          "x": 0,
+          "y": 2,
+          "dir": "across",
+          "clue": "Ursa Minor, informally"
+        },
+        {
+          "word": "SECRETFOREST",
+          "x": 6,
+          "y": 4,
+          "dir": "across",
+          "clue": "Hidden woods"
+        },
+        {
+          "word": "HEAVEN",
+          "x": 1,
+          "y": 6,
+          "dir": "across",
+          "clue": "\"Stairway to ___\" (Led Zeppelin)"
+        },
+        {
+          "word": "WHISKEY",
+          "x": 8,
+          "y": 6,
+          "dir": "across",
+          "clue": "W, in the NATO alphabet"
+        },
+        {
+          "word": "CHICKEN",
+          "x": 4,
+          "y": 8,
+          "dir": "across",
+          "clue": "Coward bird"
+        },
+        {
+          "word": "DETOUR",
+          "x": 6,
+          "y": 10,
+          "dir": "across",
+          "clue": "Way around a closed road"
+        },
+        {
+          "word": "OUTRIDER",
+          "x": 2,
+          "y": 0,
+          "dir": "down",
+          "clue": "Escort on horseback beside a coach; Elise says it should be a blue"
+        },
+        {
+          "word": "FRITZS",
+          "x": 11,
+          "y": 1,
+          "dir": "down",
+          "clue": "Elise's first black diamond"
+        },
+        {
+          "word": "SUNBIRD",
+          "x": 6,
+          "y": 4,
+          "dir": "down",
+          "clue": "A lift",
+          "star": true
+        }
+      ]
+    },
+    "2026-12-14": {
+      "type": "trail",
+      "from": "top-of-the-world",
+      "to": "trapper-s-lynx"
+    },
+    "2026-12-15": {
+      "type": "groups",
+      "groups": [
+        {
+          "label": "Cat Tracks",
+          "runs": [
+            "triple-traverse",
+            "laresser-lane",
+            "chicken-s-choice",
+            "cambell-s-canyon"
+          ]
+        },
+        {
+          "label": "Whose Run? ('s)",
+          "runs": [
+            "devil-s-drop",
+            "marker-s-mark",
+            "bell-s-landing",
+            "roy-s-run"
+          ]
+        },
+        {
+          "label": "Zone in the name",
+          "runs": [
+            "taynton-trail",
+            "madson-s-mile",
+            "canadian-discovery",
+            "champagne-surf"
+          ]
+        },
+        {
+          "label": "Alliteration",
+          "runs": [
+            "picture-perfect",
+            "strobl-strasse",
+            "tree-time",
+            "heli-high"
+          ]
+        }
+      ]
+    },
+    "2026-12-16": {
+      "type": "mysteryTrail",
+      "runs": ["orca", "fat-chance", "dunes", "laresser-lane", "downhill"],
+      "seconds": 180
+    },
+    "2026-12-17": {
+      "type": "buildTrail",
+      "runs": 4,
+      "goal": "longest"
+    },
+    "2026-12-18": {
+      "type": "nameAll",
+      "difficulty": ["Black", "Double Black"],
+      "exceptZones": ["Summit", "Taynton Bowl", "Extreme Dream Zone"],
+      "seconds": 240
+    },
+    "2026-12-19": {
+      "type": "findIt",
+      "runs": ["the-monster", "heli-high", "turnpike-1"]
+    },
+    "2026-12-21": {
+      "type": "mysteryTrail",
+      "runs": [
+        "picture-perfect",
+        "chute",
+        "rollercoaster",
+        "millennium",
+        "lower-millennium",
+        "out-rider"
+      ],
+      "seconds": 180
+    },
+    "2026-12-22": {
+      "type": "groups",
+      "groups": [
+        {
+          "label": "Warnings",
+          "runs": ["get-out", "last-chance", "fat-chance", "tight-spots"]
+        },
+        {
+          "label": "Monsters",
+          "runs": ["the-monster", "jekyll-hyde", "devil-s-drop", "spectre"]
+        },
+        {
+          "label": "Hiding places",
+          "runs": ["stash", "hideaway", "secret-forest", "never-never-land"]
+        },
+        {
+          "label": "New in 2020",
+          "runs": ["evasion", "yeti", "paranormal", "wild-thing"]
+        }
+      ]
+    },
+    "2026-12-23": {
+      "type": "order",
+      "runs": ["cafe", "orca", "elmo", "trigger"],
+      "by": ["steepness", "length"]
+    },
+    "2026-12-24": {
+      "type": "trail",
+      "from": "picture-perfect",
+      "to": "ostrander-alley"
+    },
+    "2026-12-25": {
+      "type": "nameAll",
+      "terrain": "Cat Track",
+      "seconds": 240
+    },
+    "2026-12-26": {
+      "type": "findIt",
+      "runs": ["loose-moose", "secret-forest", "alive-glades"]
+    },
+    "2026-12-27": {
+      "type": "order",
+      "runs": [
+        "showoff",
+        "skyline",
+        "whiskey-jack",
+        "top-of-the-world",
+        "heli-high"
+      ],
+      "by": ["year", "top"]
+    },
+    "2026-12-28": {
+      "type": "mysteryTrail",
+      "runs": ["heli-high", "cauldron", "taynton-trail", "bell-s-landing"],
+      "seconds": 180
+    },
+    "2026-12-30": {
+      "type": "order",
+      "runs": ["showoff", "skyline", "old-timer", "horseshoe", "powder-trail"],
+      "by": ["length", "drop"]
+    },
+    "2026-12-31": {
+      "type": "findIt",
+      "runs": ["roy-s-run", "gunbarrel", "dunes", "stump-farm", "detour"]
     }
   }
 }

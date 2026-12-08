@@ -190,11 +190,14 @@ export const styleGameLines = (linesByKey, itemsByKey, isLit, colourAll) =>
       item.kind === 'lift' ? TRAIL_STYLES.lift : TRAIL_STYLES[item.difficulty]
     if (colourAll && item.kind !== 'lift' && !isLit(key)) {
       line.material.color.set(style.color)
+      line.material.dashed = Boolean(style.dashed)
       line.material.opacity = BABY_UNLIT_OPACITY
       line.material.linewidth = style.width
       return
     }
     const lit = item.kind === 'lift' || isLit(key)
+    // Only a coloured line shows its difficulty's dashes; grey lines are solid.
+    line.material.dashed = lit && Boolean(style.dashed)
     line.material.color.set(lit ? style.color : UNLIT_COLOR)
     line.material.opacity = lit ? 1 : UNLIT_OPACITY
     line.material.linewidth = lit ? style.width : 1.25

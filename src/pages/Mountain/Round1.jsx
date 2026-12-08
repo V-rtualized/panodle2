@@ -61,7 +61,7 @@ export const Round1Result = ({ won, guessCount }) => (
 )
 
 /**
- * Round 1: find the day's run in MAX_GUESSES guesses from the six hints.
+ * Round 1: find the day's run in MAX_GUESSES guesses from the eight hints.
  * gameState comes from useGameState; the map reads the same guesses.
  * With inputAtBottom (phones) the guess box is last, under the guesses,
  * and the newest guess is next to it.
@@ -112,7 +112,7 @@ const Round1 = ({
           alignItems: 'baseline'
         }}>
         <div style={{ fontSize: 13, color: '#cbd5e1' }}>
-          Each guess gives six hints.
+          Each guess gives eight hints.
         </div>
         <div style={{ fontSize: 13, fontWeight: 700, color: '#e2e8f0' }}>
           {guesses.length}/{MAX_GUESSES}

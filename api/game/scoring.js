@@ -7,7 +7,7 @@
  *   { rankPrimary, result }  (lower rankPrimary is better)
  */
 const { runListForDate } = require('../runLists')
-const { checkRound2, cleanGuesses, round2ForDate } = require('./round2')
+const { cleanGuesses, scoreRound2 } = require('./round2')
 const { MAX_GUESSES } = require('./gameRules')
 
 // Losses rank below every win.
@@ -26,23 +26,6 @@ const scoreRound1 = async (date, guessIds) => {
   return {
     rankPrimary: won ? guesses.length : LOSS_RANK,
     result: { won, guesses: guesses.length }
-  }
-}
-
-const scoreRound2 = (date, guessIds) => {
-  const game = round2ForDate(date)
-  if (!game) return null
-  const state = checkRound2(date, guessIds, true)
-  if (game.type === 'trail') {
-    if (!state.done) return null
-    return {
-      rankPrimary: state.guessCount,
-      result: { guesses: state.guessCount, par: state.par }
-    }
-  }
-  return {
-    rankPrimary: -state.score,
-    result: { found: state.score, total: game.total }
   }
 }
 

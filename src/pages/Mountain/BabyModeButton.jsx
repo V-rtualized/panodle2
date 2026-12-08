@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { Baby } from 'lucide-react'
-import BabyTag from '../../components/Leaderboard/BabyTag'
 
 const pill = (background, color) => ({
   display: 'inline-flex',
@@ -17,6 +16,16 @@ const pill = (background, color) => ({
   color
 })
 
+/** In place of the button once baby mode is on. */
+export const BabyOn = () => (
+  <span
+    title="Baby mode is on for this round"
+    style={{ ...pill('#f9a8d4', '#831843'), cursor: 'default' }}>
+    <Baby size={14} strokeWidth={2.5} />
+    Baby
+  </span>
+)
+
 /**
  * Turns on baby mode for one round: every run shows its colour and its name
  * on hover. It asks first, because it stays on for the rest of the round
@@ -24,7 +33,7 @@ const pill = (background, color) => ({
  */
 const BabyModeButton = ({ isOn, onTurnOn }) => {
   const [isAsking, setIsAsking] = useState(false)
-  if (isOn) return <BabyTag />
+  if (isOn) return <BabyOn />
   if (!isAsking) {
     return (
       <button
@@ -32,7 +41,7 @@ const BabyModeButton = ({ isOn, onTurnOn }) => {
         style={pill('#334155', '#f9a8d4')}
         onClick={() => setIsAsking(true)}>
         <Baby size={14} strokeWidth={2.5} />
-        Baby mode
+        Enable Baby Mode
       </button>
     )
   }

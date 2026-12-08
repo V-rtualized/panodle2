@@ -19,6 +19,9 @@ Rules:
     the decisions file for runs the old list does not have.
   - Names in the decisions file's "excluded" list are left out of the
     game, with the reason. The game says that some runs are missing.
+    They are written apart, under "nameOnlyRuns": an id and a name, every
+    other value blank. Only a round 2 groups game may use them; they are
+    never a daily answer, a guess, or a name the guess box fills in.
   - Terrain comes from OpenStreetMap only when every piece of the run has
     the same tag value. Every other run needs an answer in the decisions
     file. Runs with no answer are listed and the build fails.
@@ -45,6 +48,9 @@ GRID_METADATA_FILE = ROOT / 'public' / 'terrain' / 'panorama.json'
 GRID_FILE = ROOT / 'public' / 'terrain' / 'panorama.bin'
 OLD_RUNS_FILE = ROOT / 'db' / 'data' / 'runs.csv'
 DECISIONS_FILE = Path(__file__).resolve().parent / 'run_decisions.json'
+# The year each run opened (null: not known), from dated trail maps and
+# Panorama news. A run known only to be on a map by a year gets that year.
+YEARS_FILE = Path(__file__).resolve().parent / 'run_years.json'
 OUTPUT_FILE = ROOT / 'api' / 'data' / 'osm-runs.json'
 PROFILE_FILE = Path(__file__).resolve().parent / 'data' / PROFILE_FILE_NAME
 
@@ -181,14 +187,36 @@ def build(decisions):
         if question:
             questions.append((run, question))
     slopes = max_slopes(PROFILE_FILE, runs, trails['runs'])
+    years = json.loads(YEARS_FILE.read_text())
     for run in runs:
         run['max_slope'] = slopes.get(run['id'])
+        run['year'] = years.get(run['id'])
+    problems += [f"{run['id']}: not in run_years.json" for run in runs if run['id'] not in years]
     problems += [f"{run['id']}: no slope data" for run in runs if run['max_slope'] is None]
     unused = set(decisions['terrain']) - {run['id'] for run in runs}
     problems += [f'{run_id}: terrain decision for a run that does not exist' for run_id in sorted(unused)]
     ids = [run['id'] for run in runs]
     problems += [f'{run_id}: two runs have this id' for run_id in sorted({i for i in ids if ids.count(i) > 1})]
     return runs, questions, problems
+
+
+def name_only_runs(decisions):
+    """The excluded runs, with an id and a name and every other value blank."""
+    return [
+        {
+            'id': slug(name),
+            'name': name,
+            'lift': None,
+            'zone': None,
+            'difficulty': None,
+            'terrain': None,
+            'length': None,
+            'max_slope': None,
+            'year': None,
+            'osmIds': []
+        }
+        for name in sorted(decisions['excluded'])
+    ]
 
 
 def main():
@@ -205,7 +233,8 @@ def main():
         sys.exit(1)
     OUTPUT_FILE.write_text(json.dumps({
         'source': 'OpenStreetMap contributors (ODbL); elevation Copernicus GLO-30',
-        'runs': runs
+        'runs': runs,
+        'nameOnlyRuns': name_only_runs(decisions)
     }, indent=2) + '\n')
     print(f'{len(runs)} runs written to {OUTPUT_FILE.relative_to(ROOT)}')
 

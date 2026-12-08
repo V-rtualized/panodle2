@@ -1,84 +1,24 @@
 import React from 'react'
-import { Check, X } from 'lucide-react'
-import { DifficultyIcon } from '../../utils/difficultyUtils'
-import { formatSeconds } from '../../components/Leaderboard/Leaderboard'
 import GuessInput from './GuessInput'
-
-// Tag looks: good (found, or on your trail), wrong (not a match), missed
-// (an answer you did not find), end (a trail's first or last run), and
-// plain (a trail guess: trail guesses are never right or wrong).
-const TAG_BACKGROUNDS = {
-  good: 'rgba(16, 185, 129, 0.85)',
-  end: 'rgba(37, 99, 235, 0.85)',
-  missed: 'transparent'
-}
-
-const RunTag = ({ run, status }) => (
-  <span
-    style={{
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: 5,
-      padding: '4px 9px',
-      borderRadius: 999,
-      fontSize: 13,
-      fontWeight: 700,
-      background: TAG_BACKGROUNDS[status] ?? 'rgba(71, 85, 105, 0.7)',
-      border:
-        status === 'missed' ? '1px dashed #64748b' : '1px solid transparent',
-      color: status === 'missed' ? '#94a3b8' : '#ffffff'
-    }}>
-    {status === 'good' && <Check size={13} strokeWidth={3} />}
-    {status === 'wrong' && <X size={13} strokeWidth={3} />}
-    <DifficultyIcon difficulty={run.difficulty} size={11} />
-    {run.name}
-  </span>
-)
-
-const Tags = ({ children }) => (
-  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>{children}</div>
-)
-
-const Stat = ({ label, value }) => (
-  <div style={{ textAlign: 'center' }}>
-    <div style={{ fontSize: 22, fontWeight: 800, color: '#ffffff' }}>
-      {value}
-    </div>
-    <div
-      style={{
-        fontSize: 11,
-        color: '#94a3b8',
-        textTransform: 'uppercase',
-        letterSpacing: 0.5
-      }}>
-      {label}
-    </div>
-  </div>
-)
-
-const Stats = ({ children }) => (
-  <div
-    style={{
-      display: 'flex',
-      justifyContent: 'space-around',
-      padding: '8px 0',
-      borderRadius: 12,
-      background: 'rgba(51, 65, 85, 0.5)'
-    }}>
-    {children}
-  </div>
-)
-
-/**
- * Guessed runs in the order to show: newest first, or oldest first when the
- * guess box is under them, so the newest is next to the box.
- */
-const inShowOrder = (ids, inputAtBottom) =>
-  inputAtBottom ? ids : [...ids].reverse()
-
-const trailText = (runs) => runs.map((run) => run.name).join(' -> ')
-
-const countOf = (count, one, many) => `${count} ${count === 1 ? one : many}`
+import {
+  RunTag,
+  Tags,
+  Stat,
+  Stats,
+  SmallButton,
+  Timer,
+  inShowOrder,
+  trailText,
+  countOf
+} from './Round2Parts'
+import {
+  BuildTrailRound,
+  FindItRound,
+  MysteryTrailRound,
+  OrderRound
+} from './Round2Games'
+import GroupsRound from './GroupsRound'
+import CrosswordRound from './CrosswordRound'
 
 /**
  * Ski from one run to another: name runs, in any order, until they make a
@@ -162,32 +102,14 @@ const NameAllRound = ({
   ) : (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
       {input}
-      <button
-        type="button"
-        onClick={round2.stop}
-        style={{
-          alignSelf: 'flex-end',
-          padding: '4px 12px',
-          border: '1px solid #475569',
-          borderRadius: 999,
-          background: 'transparent',
-          color: '#94a3b8',
-          font: 'inherit',
-          fontSize: 12,
-          cursor: 'pointer'
-        }}>
-        Stop now
-      </button>
+      <SmallButton onClick={round2.stop}>Stop now</SmallButton>
     </div>
   )
   return (
     <>
       <Stats>
         <Stat label="Found" value={`${found.length}/${game.total}`} />
-        <Stat
-          label="Time left"
-          value={formatSeconds(round2.secondsLeft ?? game.seconds)}
-        />
+        <Timer seconds={round2.secondsLeft ?? game.seconds} />
       </Stats>
       {!inputAtBottom && entry}
       <Tags>
@@ -213,22 +135,52 @@ const NameAllRound = ({
   )
 }
 
-/**
- * Round 2, by game type. Lifts cannot be guessed; only runs.
- * showSuggestions comes from the game's schedule entry. With inputAtBottom
- * (phones) the guess box is last, under the guessed runs.
- */
-const Round2 = ({ game, round2, runs, showSuggestions, inputAtBottom }) => {
-  const runsById = new Map(runs.map((run) => [run.id, run]))
+const GAMES = {
+  trail: TrailRound,
+  nameAll: NameAllRound,
+  findIt: FindItRound,
+  mysteryTrail: MysteryTrailRound,
+  buildTrail: BuildTrailRound,
+  order: OrderRound,
+  groups: GroupsRound,
+  crossword: CrosswordRound
+}
+
+/** Runs the guess box does not offer, by game type. */
+const excludedIds = (game, round2) => {
+  if (game.type === 'buildTrail') {
+    return new Set((round2.state?.trail ?? []).map((run) => run.id))
+  }
   const excluded = new Set(round2.guesses)
   if (game.type === 'trail') {
     excluded.add(game.from.id)
     excluded.add(game.to.id)
   }
+  return excluded
+}
+
+/**
+ * Round 2, by game type. Lifts cannot be guessed; only runs.
+ * showSuggestions comes from the game's schedule entry. With inputAtBottom
+ * (phones) the guess box is last, under the guessed runs.
+ * findIt: { pending, confirm } for "find it": the run the player
+ * selected on the map, and a function that sends it as the answer.
+ * date: the game's date, for a crossword's saved letters.
+ */
+const Round2 = ({
+  date,
+  game,
+  round2,
+  runs,
+  showSuggestions,
+  inputAtBottom,
+  findIt
+}) => {
+  const runsById = new Map(runs.map((run) => [run.id, run]))
   const input = (
     <GuessInput
       runs={runs}
-      excludedIds={excluded}
+      excludedIds={excludedIds(game, round2)}
       onGuess={round2.guess}
       showSuggestions={showSuggestions}
       // A list of names would give away the runs with the text in them.
@@ -238,7 +190,7 @@ const Round2 = ({ game, round2, runs, showSuggestions, inputAtBottom }) => {
       }
     />
   )
-  const Game = game.type === 'trail' ? TrailRound : NameAllRound
+  const Game = GAMES[game.type]
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       <Game
@@ -248,6 +200,8 @@ const Round2 = ({ game, round2, runs, showSuggestions, inputAtBottom }) => {
         input={input}
         isOver={round2.isOver}
         inputAtBottom={inputAtBottom}
+        findIt={findIt}
+        date={date}
       />
     </div>
   )

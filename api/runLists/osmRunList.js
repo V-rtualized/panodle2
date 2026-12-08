@@ -11,6 +11,9 @@ const toRun = (run) => ({
   terrain: run.terrain,
   length: run.length,
   max_slope: run.max_slope,
+  starting_elevation: run.starting_elevation,
+  // The year the run opened, or null when it is not known.
+  year: run.year,
   // OpenStreetMap ways of the run, to draw it on the 3D map.
   osmIds: run.osmIds
 })

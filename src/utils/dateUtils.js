@@ -1,10 +1,12 @@
 import {
+  LAST_GAME_DATE,
   OLDEST_ARCHIVE_DATE,
   REMOVED_ARCHIVE_DAYS
 } from '../constants/gameConfig'
 
 export const isInArchive = (date) =>
   date >= OLDEST_ARCHIVE_DATE &&
+  date <= LAST_GAME_DATE &&
   !(date >= REMOVED_ARCHIVE_DAYS.first && date <= REMOVED_ARCHIVE_DAYS.last)
 
 export const getTodayMST = () => {
@@ -22,11 +24,16 @@ export const getTodayMST = () => {
   return `${year}-${month}-${day}`
 }
 
+/** True after the season's last day, until next December. */
+export const isClosed = () => getTodayMST() > LAST_GAME_DATE
+
 export const getArchiveDates = () => {
   const todayStr = getTodayMST()
   const dates = []
 
-  const current = new Date(todayStr + 'T00:00:00')
+  // Panodle is closed after the last day, so the archive ends there.
+  const newest = todayStr < LAST_GAME_DATE ? todayStr : LAST_GAME_DATE
+  const current = new Date(newest + 'T00:00:00')
 
   while (true) {
     const year = current.getFullYear()
@@ -42,6 +49,19 @@ export const getArchiveDates = () => {
 
   return dates
 }
+
+/**
+ * Dates (YYYY-MM-DD) grouped by year, in the order given:
+ * [{ year, items }].
+ */
+export const groupByYear = (items, dateOf = (item) => item) =>
+  items.reduce((groups, item) => {
+    const year = dateOf(item).slice(0, 4)
+    const last = groups.at(-1)
+    if (last?.year === year) last.items.push(item)
+    else groups.push({ year, items: [item] })
+    return groups
+  }, [])
 
 export const formatDate = (dateString) => {
   const date = new Date(dateString + 'T00:00:00')

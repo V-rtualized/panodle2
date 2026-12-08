@@ -24,16 +24,33 @@ const read = (date, name) => window.localStorage.getItem(storageKey(date, name))
 const write = (date, name, value) =>
   window.localStorage.setItem(storageKey(date, name), String(value))
 
+/** The stage this browser saved for the date, or null. */
+export const savedStage = (date) => read(date, 'stage')
+
 /** When a round started in this browser (ms), or null. */
 export const roundStartTime = (date, round) =>
   Number(read(date, `start${round}`)) || null
 
 const roundOfStage = (stage) => (stage.endsWith('2') ? 2 : 1)
 
-export const useRoundFlow = (date, isRoundOver) => {
-  const [stage, setStageState] = useState(() => read(date, 'stage') ?? 'intro1')
+const ROUND1_STAGES = ['intro1', 'round1', 'board1']
 
-  useEffect(() => setStageState(read(date, 'stage') ?? 'intro1'), [date])
+/**
+ * The saved stage, or the start. With startAtRound2 (a round 2 card in the
+ * archive), a stage in round 1 moves on to round 2's intro.
+ */
+const firstStage = (date, startAtRound2) => {
+  const saved = read(date, 'stage') ?? 'intro1'
+  return startAtRound2 && ROUND1_STAGES.includes(saved) ? 'intro2' : saved
+}
+
+export const useRoundFlow = (date, isRoundOver, startAtRound2 = false) => {
+  const [stage, setStageState] = useState(() => firstStage(date, startAtRound2))
+
+  useEffect(
+    () => setStageState(firstStage(date, startAtRound2)),
+    [date, startAtRound2]
+  )
 
   const setStage = useCallback(
     (next) => {
@@ -57,6 +74,14 @@ export const useRoundFlow = (date, isRoundOver) => {
       const start = Number(read(date, `start${round}`))
       const end = Number(read(date, `end${round}`)) || Date.now()
       return start ? Math.round((end - start) / 1000) : 0
+    },
+    [date]
+  )
+
+  /** Stops a round's clock early (its score is fixed, play goes on). */
+  const markEnd = useCallback(
+    (round) => {
+      if (!read(date, `end${round}`)) write(date, `end${round}`, Date.now())
     },
     [date]
   )
@@ -85,5 +110,13 @@ export const useRoundFlow = (date, isRoundOver) => {
     [date]
   )
 
-  return { stage, setStage, startRound, secondsOf, isBaby, turnOnBaby }
+  return {
+    stage,
+    setStage,
+    startRound,
+    secondsOf,
+    markEnd,
+    isBaby,
+    turnOnBaby
+  }
 }

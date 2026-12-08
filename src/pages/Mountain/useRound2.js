@@ -16,9 +16,10 @@ const readSaved = (date) => {
  * first) are kept in this browser; the server works out the state again
  * on each load, so the answers never live in the browser.
  *
- * A "name all" game ends when every run is found, when its time runs out,
- * or when the player stops (`stop`). A trail game ends when the guesses
- * make a downhill trail.
+ * A guess is a run id. The server says when the game is done. A timed
+ * game ("name all", mystery trail) also ends when its time runs out, and any game ends when the player stops (`stop`:
+ * "Stop now", or "Give up" in a trail you build).
+ * In a trail you build, a run that did not fit may be named again later.
  */
 export const useRound2 = (date, game, startedAt) => {
   const [guesses, setGuesses] = useState([])
@@ -33,10 +34,16 @@ export const useRound2 = (date, game, startedAt) => {
     setState(null)
   }, [date])
 
-  const isTimed = game?.type === 'nameAll'
+  const isTimed = typeof game?.seconds === 'number'
   const deadline = isTimed && startedAt ? startedAt + game.seconds * 1000 : null
   const isTimeUp = deadline !== null && now >= deadline
-  const isFinished = isTimed && (stopped || isTimeUp)
+  const isFinished = stopped || isTimeUp
+  // A trail run that did not fit may be named again later, and "find it"
+  // may select the same run for two names. A crossword's guess is the
+  // whole grid, which may come back to an earlier one.
+  const allowRepeats = ['buildTrail', 'findIt', 'crossword'].includes(
+    game?.type
+  )
 
   // The clock for a "name all" game.
   useEffect(() => {
@@ -67,14 +74,14 @@ export const useRound2 = (date, game, startedAt) => {
   )
 
   const guess = useCallback(
-    (runId) =>
+    (value) =>
       setGuesses((previous) => {
-        if (previous.includes(runId)) return previous
-        const next = [...previous, runId]
+        if (!allowRepeats && previous.includes(value)) return previous
+        const next = [...previous, value]
         save({ guesses: next })
         return next
       }),
-    [save]
+    [save, allowRepeats]
   )
 
   const stop = useCallback(() => {

@@ -107,6 +107,9 @@ const createScene = (terrain, comparison, gameRuns, showZones) => {
     gameRuns && !showZones ? CURRENT_COLOR : ANSWER_COLOR
   )
   scene.add(currentHighlight.line)
+  // The run the player selected in the game, before confirming it.
+  const selection = createHighlightLine(CURRENT_COLOR)
+  scene.add(selection.line)
 
   scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 1.1))
   const sun = new THREE.DirectionalLight(0xfff4e0, 2.2)
@@ -129,10 +132,12 @@ const createScene = (terrain, comparison, gameRuns, showZones) => {
     lineMaterials: [
       ...trailLines.lines.map((line) => line.material),
       highlight.material,
-      currentHighlight.material
+      currentHighlight.material,
+      selection.material
     ],
     highlight,
     currentHighlight,
+    selection,
     itemLines,
     labelItems: items,
     groundHeightAt: projection.groundHeightAt,
@@ -145,10 +150,12 @@ const createScene = (terrain, comparison, gameRuns, showZones) => {
         line.geometry.dispose()
         line.material.dispose()
       })
-      ;[highlight, currentHighlight].forEach(({ line, material }) => {
-        line.geometry.dispose()
-        material.dispose()
-      })
+      ;[highlight, currentHighlight, selection].forEach(
+        ({ line, material }) => {
+          line.geometry.dispose()
+          material.dispose()
+        }
+      )
     }
   }
 }
@@ -159,8 +166,15 @@ const createScene = (terrain, comparison, gameRuns, showZones) => {
  * labelled; a click on any line calls onToggle with its key.
  *
  * game (optional): { gameRuns, litKeys, markedKeys, focus, hoverKey,
- *   babyMode }. babyMode colours every run and lets every run be hovered;
- *   only lit runs get labels.
+ *   babyMode, hideRunNames, namelessKeys, onSelectRun }.
+ *   babyMode colours every run and lets every run be hovered; only lit
+ *   runs get labels.
+ *   hideRunNames: no run gets a label or hover (lifts and zones still do).
+ *   namelessKeys: these runs get no label and no hover, even when lit.
+ *   Baby mode still lets every run be hovered.
+ *   onSelectRun(key): every run can be hovered (highlight only, no name
+ *   unless the run shows a name), and a click on a run calls it.
+ *   selectedKey: the selected run, marked in pink.
  * Lifts and lit runs show in colour with labels and can be hovered; other
  * runs are see-through grey. Zones are tinted. markedKeys (the answer, a
  * route) get a
@@ -185,6 +199,8 @@ const TerrainViewer = ({
   editorRef.current = editor
   const insetRef = useRef(inset)
   insetRef.current = inset
+  const gameRef = useRef(game)
+  gameRef.current = game
   const gameRuns = editor?.gameRuns ?? game?.gameRuns ?? null
   const showZones = Boolean(game)
 
@@ -199,6 +215,7 @@ const TerrainViewer = ({
       lineMaterials,
       highlight,
       currentHighlight,
+      selection,
       itemLines,
       labelItems,
       groundHeightAt,
@@ -274,8 +291,9 @@ const TerrainViewer = ({
         Math.hypot(event.clientX - pressedAt[0], event.clientY - pressedAt[1]) <
           (isTouch(event) ? TOUCH_TAP_PIXELS : MOUSE_TAP_PIXELS)
       if (!isTap) return
+      const onSelectRun = gameRef.current?.onSelectRun
       const currentEditor = editorRef.current
-      if (event.button !== 0 || !currentEditor) {
+      if (event.button !== 0 || !(currentEditor || onSelectRun)) {
         pointAtEvent(event)
         return
       }
@@ -288,7 +306,8 @@ const TerrainViewer = ({
         box.height,
         pickPixelsFor(event)
       )
-      if (item) currentEditor.onToggle(item.key)
+      if (item && currentEditor) currentEditor.onToggle(item.key)
+      if (item && onSelectRun) onSelectRun(item.key)
     }
     // A finger "leaves" as soon as it lifts, which would clear the run it
     // just tapped; only a mouse that leaves the map clears the mark.
@@ -332,7 +351,9 @@ const TerrainViewer = ({
       itemLines,
       highlight,
       currentHighlight,
-      itemsByKey: new Map(labelItems.map((item) => [item.key, item]))
+      selection,
+      itemsByKey: new Map(labelItems.map((item) => [item.key, item])),
+      canvas
     }
 
     controls.minDistance = focusSize * 0.25
@@ -404,13 +425,21 @@ const TerrainViewer = ({
   const hoverKey = game?.hoverKey ?? null
   const isGame = Boolean(game)
   const babyMode = Boolean(game?.babyMode)
+  const hideRunNames = Boolean(game?.hideRunNames)
+  const namelessList = (game?.namelessKeys ?? []).join()
+  const canSelectRun = Boolean(game?.onSelectRun)
+  const selectedKey = game?.selectedKey ?? null
 
   useEffect(() => {
     const parts = sceneRef.current
     const labelLayer = labelLayerRef.current
     if (!isGame || !parts || !labelLayer) return
     const lit = new Set(litKeys ?? [])
-    const isShown = (item) => item.kind !== 'run' || lit.has(item.key)
+    const nameless = new Set(namelessList.split(','))
+    const isNameless = (item) =>
+      item.kind === 'run' && (hideRunNames || nameless.has(item.key))
+    const isShown = (item) =>
+      (item.kind !== 'run' || lit.has(item.key)) && !isNameless(item)
     styleGameLines(
       parts.itemLines,
       parts.itemsByKey,
@@ -418,10 +447,35 @@ const TerrainViewer = ({
       babyMode
     )
     labelLayer.setLabelFilter(isShown)
-    labelLayer.setPickFilter(
-      (item) => item.kind !== 'zone' && (babyMode || isShown(item))
-    )
-  }, [isGame, litKeys, babyMode, terrain, gameRuns])
+    labelLayer.setPickFilter((item) => {
+      if (item.kind === 'zone') return false
+      if (canSelectRun) return item.kind === 'run'
+      if (babyMode) return true
+      return (item.kind === 'lift' || lit.has(item.key)) && !isNameless(item)
+    })
+    labelLayer.setHoverNameFilter(babyMode ? null : (item) => !isNameless(item))
+  }, [
+    isGame,
+    litKeys,
+    babyMode,
+    hideRunNames,
+    namelessList,
+    canSelectRun,
+    terrain,
+    gameRuns
+  ])
+
+  useEffect(() => {
+    const parts = sceneRef.current
+    if (!parts) return
+    parts.canvas.style.cursor = canSelectRun ? 'pointer' : ''
+  }, [canSelectRun, terrain, gameRuns])
+
+  useEffect(() => {
+    const parts = sceneRef.current
+    if (!parts) return
+    parts.selection.show(parts.itemsByKey.get(selectedKey)?.lines ?? null)
+  }, [selectedKey, terrain, gameRuns])
 
   useEffect(() => {
     const parts = sceneRef.current

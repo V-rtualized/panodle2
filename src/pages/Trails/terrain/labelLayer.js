@@ -119,6 +119,8 @@ export const createLabelLayer = ({
   let labelFilter = null
   // When set, only items it accepts can be hovered or picked.
   let pickFilter = null
+  // When set, a hovered item shows its name only if this accepts it.
+  let hoverNameFilter = null
   let hovered = null
   let pointer = null
   let hoverOffset = HOVER_OFFSET_PIXELS
@@ -221,7 +223,8 @@ export const createLabelLayer = ({
 
     const placed = []
     labels.forEach((label) => {
-      if (label.item === hovered && pointer) {
+      const showsHoverName = !hoverNameFilter || hoverNameFilter(label.item)
+      if (label.item === hovered && pointer && showsHoverName) {
         return show(label, pointer[0], pointer[1] - hoverOffset, '-100%')
       }
       const isAccepted = !labelFilter || labelFilter(label.item)
@@ -244,6 +247,15 @@ export const createLabelLayer = ({
   /** Limits pills to the items `filter` accepts; null shows every item. */
   const setLabelFilter = (filter) => {
     labelFilter = filter
+    labelVersion += 1
+  }
+
+  /**
+   * Limits the names shown on hover to the items `filter` accepts; others
+   * still get the hover highlight. null shows every hovered name.
+   */
+  const setHoverNameFilter = (filter) => {
+    hoverNameFilter = filter
     labelVersion += 1
   }
 
@@ -313,6 +325,7 @@ export const createLabelLayer = ({
     setShowLabels,
     setLabelFilter,
     setPickFilter,
+    setHoverNameFilter,
     update,
     pointAt,
     itemAt,

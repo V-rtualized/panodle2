@@ -7,7 +7,7 @@ import { loadTerrain } from './terrain/loadTerrain'
 import { NAME_COMPARISONS } from './nameComparison'
 import { colors, typography } from '../../constants/theme'
 
-const NAVIGATION_HEIGHT = 90
+const NAVIGATION_HEIGHT = 41
 
 const StatusMessage = ({ children }) => (
   <div

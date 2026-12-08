@@ -126,7 +126,7 @@ router.get(
 /**
  * POST /api/leaderboard
  * Header X-Player-Token. Body: { date, round, guesses: run ids oldest
- * first, seconds, baby }. Takes results only on the board's own day, and one
+ * first (for a groups game, tries of four run ids), seconds, baby }. Takes results only on the board's own day, and one
  * result per player and round.
  */
 router.post(

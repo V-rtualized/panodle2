@@ -8,11 +8,19 @@ const getMountainDate = () =>
   }).format(new Date())
 
 /**
- * True when a date's puzzle is out: today or earlier in Mountain Time.
- * A future puzzle would give its answers away early. For testing only,
- * ALLOW_FUTURE_DATES=true opens future dates too.
+ * The season's last day. Panodle closes after it, until next December:
+ * later dates have no puzzle. Keep src/constants/gameConfig.js the same.
+ */
+const LAST_GAME_DATE = '2026-12-31'
+
+/**
+ * True when a date's puzzle is out: today or earlier in Mountain Time, and
+ * not after the season's last day. A future puzzle would give its answers
+ * away early. For testing only, ALLOW_FUTURE_DATES=true opens future dates
+ * too (still not after the last day).
  */
 const isOutYet = (date, today = getMountainDate()) =>
-  date <= today || process.env.ALLOW_FUTURE_DATES === 'true'
+  date <= LAST_GAME_DATE &&
+  (date <= today || process.env.ALLOW_FUTURE_DATES === 'true')
 
-module.exports = { getMountainDate, isOutYet }
+module.exports = { getMountainDate, isOutYet, LAST_GAME_DATE }

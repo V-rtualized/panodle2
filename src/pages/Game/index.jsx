@@ -2,9 +2,11 @@ import React from 'react'
 import { Routes, Route, Navigate, useParams } from 'react-router-dom'
 import Daily from './Daily'
 import Archive from './Archive'
-import { getTodayMST, isInArchive } from '../../utils/dateUtils'
+import ClosedForTheYear from './ClosedForTheYear'
+import { getTodayMST, isClosed, isInArchive } from '../../utils/dateUtils'
 
-const DailyWrapper = () => <Daily date={getTodayMST()} />
+const DailyWrapper = () =>
+  isClosed() ? <ClosedForTheYear /> : <Daily date={getTodayMST()} />
 
 const ArchiveWrapper = () => {
   const { date } = useParams()

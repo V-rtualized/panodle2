@@ -12,7 +12,8 @@
       "starting_elevation": 1327,
       "ending_elevation": 1286,
       "osmIds": [777349948],
-      "max_slope": 16
+      "max_slope": 16,
+      "year": 1997
     },
     {
       "id": "alive-glades",
@@ -25,7 +26,8 @@
       "starting_elevation": 1835,
       "ending_elevation": 1741,
       "osmIds": [774866288],
-      "max_slope": 17
+      "max_slope": 17,
+      "year": 1997
     },
     {
       "id": "b-1st",
@@ -38,7 +40,8 @@
       "starting_elevation": 2370,
       "ending_elevation": 2113,
       "osmIds": [777349964],
-      "max_slope": 36
+      "max_slope": 36,
+      "year": 2001
     },
     {
       "id": "beginner",
@@ -51,7 +54,8 @@
       "starting_elevation": 1227,
       "ending_elevation": 1171,
       "osmIds": [774866315],
-      "max_slope": 10
+      "max_slope": 10,
+      "year": 1978
     },
     {
       "id": "bell-s-landing",
@@ -64,7 +68,8 @@
       "starting_elevation": 1374,
       "ending_elevation": 1295,
       "osmIds": [1347245416, 1347461791],
-      "max_slope": 22
+      "max_slope": 22,
+      "year": 1997
     },
     {
       "id": "boomerang",
@@ -77,7 +82,8 @@
       "starting_elevation": 1247,
       "ending_elevation": 1185,
       "osmIds": [48572337],
-      "max_slope": 16
+      "max_slope": 16,
+      "year": 1990
     },
     {
       "id": "c-spine",
@@ -90,7 +96,8 @@
       "starting_elevation": 2324,
       "ending_elevation": 1873,
       "osmIds": [48572350],
-      "max_slope": 34
+      "max_slope": 34,
+      "year": 2001
     },
     {
       "id": "cfi",
@@ -103,7 +110,8 @@
       "starting_elevation": 1723,
       "ending_elevation": 1555,
       "osmIds": [777349946],
-      "max_slope": 29
+      "max_slope": 29,
+      "year": 1997
     },
     {
       "id": "cafe",
@@ -116,7 +124,8 @@
       "starting_elevation": 2246,
       "ending_elevation": 2136,
       "osmIds": [1577999960],
-      "max_slope": 38
+      "max_slope": 38,
+      "year": 1995
     },
     {
       "id": "cambell-s-canyon",
@@ -124,12 +133,13 @@
       "lift": "Mile 1 Express",
       "zone": "Discovery Zone",
       "difficulty": "Green",
-      "terrain": "Groomed",
+      "terrain": "Cat Track",
       "length": 672,
       "starting_elevation": 1408,
       "ending_elevation": 1349,
       "osmIds": [48836242],
-      "max_slope": 20
+      "max_slope": 20,
+      "year": 1997
     },
     {
       "id": "canadian-discovery",
@@ -142,7 +152,8 @@
       "starting_elevation": 1337,
       "ending_elevation": 1259,
       "osmIds": [1347461792],
-      "max_slope": 20
+      "max_slope": 20,
+      "year": 2014
     },
     {
       "id": "canadian-way",
@@ -155,7 +166,8 @@
       "starting_elevation": 2162,
       "ending_elevation": 2090,
       "osmIds": [48572344],
-      "max_slope": 13
+      "max_slope": 13,
+      "year": 2003
     },
     {
       "id": "cauldron",
@@ -168,7 +180,8 @@
       "starting_elevation": 2225,
       "ending_elevation": 1739,
       "osmIds": [48836230],
-      "max_slope": 37
+      "max_slope": 37,
+      "year": 2001
     },
     {
       "id": "champagne-surf",
@@ -181,7 +194,8 @@
       "starting_elevation": 2236,
       "ending_elevation": 2133,
       "osmIds": [1577999961],
-      "max_slope": 32
+      "max_slope": 32,
+      "year": 1995
     },
     {
       "id": "chicken-s-choice",
@@ -194,7 +208,8 @@
       "starting_elevation": 1292,
       "ending_elevation": 1250,
       "osmIds": [777349952],
-      "max_slope": 15
+      "max_slope": 15,
+      "year": 1997
     },
     {
       "id": "chute",
@@ -207,7 +222,8 @@
       "starting_elevation": 2097,
       "ending_elevation": 2019,
       "osmIds": [774866305],
-      "max_slope": 22
+      "max_slope": 22,
+      "year": 1990
     },
     {
       "id": "cliff-glades",
@@ -220,7 +236,8 @@
       "starting_elevation": 1472,
       "ending_elevation": 1286,
       "osmIds": [777349954, 777349955],
-      "max_slope": 36
+      "max_slope": 36,
+      "year": 1997
     },
     {
       "id": "cow-s-face",
@@ -233,7 +250,8 @@
       "starting_elevation": 1652,
       "ending_elevation": 1546,
       "osmIds": [48836234],
-      "max_slope": 21
+      "max_slope": 21,
+      "year": 1997
     },
     {
       "id": "deck-s-cross",
@@ -246,7 +264,8 @@
       "starting_elevation": 1934,
       "ending_elevation": 1838,
       "osmIds": [774866307],
-      "max_slope": 14
+      "max_slope": 14,
+      "year": 1997
     },
     {
       "id": "delesalle",
@@ -259,7 +278,8 @@
       "starting_elevation": 1765,
       "ending_elevation": 1386,
       "osmIds": [774866313],
-      "max_slope": 28
+      "max_slope": 28,
+      "year": 2003
     },
     {
       "id": "detour",
@@ -272,7 +292,8 @@
       "starting_elevation": 1244,
       "ending_elevation": 1202,
       "osmIds": [777349957],
-      "max_slope": 27
+      "max_slope": 27,
+      "year": 1990
     },
     {
       "id": "devil-s-drop",
@@ -285,7 +306,8 @@
       "starting_elevation": 2360,
       "ending_elevation": 2208,
       "osmIds": [777349966],
-      "max_slope": 46
+      "max_slope": 46,
+      "year": 2001
     },
     {
       "id": "donny-b-s",
@@ -298,7 +320,8 @@
       "starting_elevation": 2367,
       "ending_elevation": 2032,
       "osmIds": [777349965],
-      "max_slope": 35
+      "max_slope": 35,
+      "year": 2017
     },
     {
       "id": "downhill",
@@ -311,7 +334,8 @@
       "starting_elevation": 1901,
       "ending_elevation": 1525,
       "osmIds": [48572346, 1347243074],
-      "max_slope": 26
+      "max_slope": 26,
+      "year": 1978
     },
     {
       "id": "draino",
@@ -324,7 +348,8 @@
       "starting_elevation": 1546,
       "ending_elevation": 1380,
       "osmIds": [86069440, 455423308],
-      "max_slope": 19
+      "max_slope": 19,
+      "year": 1997
     },
     {
       "id": "dunes",
@@ -337,7 +362,8 @@
       "starting_elevation": 2145,
       "ending_elevation": 1980,
       "osmIds": [1577999955],
-      "max_slope": 30
+      "max_slope": 30,
+      "year": 1995
     },
     {
       "id": "eagle-glide",
@@ -350,7 +376,8 @@
       "starting_elevation": 1288,
       "ending_elevation": 1156,
       "osmIds": [48836460, 48836461, 48836462, 777349949],
-      "max_slope": 19
+      "max_slope": 19,
+      "year": 1978
     },
     {
       "id": "elkhorn",
@@ -363,7 +390,8 @@
       "starting_elevation": 2002,
       "ending_elevation": 1821,
       "osmIds": [777349944],
-      "max_slope": 32
+      "max_slope": 32,
+      "year": null
     },
     {
       "id": "elmo",
@@ -376,7 +404,8 @@
       "starting_elevation": 2278,
       "ending_elevation": 2184,
       "osmIds": [1577999963],
-      "max_slope": 42
+      "max_slope": 42,
+      "year": 1995
     },
     {
       "id": "evasion",
@@ -389,7 +418,8 @@
       "starting_elevation": 2111,
       "ending_elevation": 1838,
       "osmIds": [891543192],
-      "max_slope": 37
+      "max_slope": 37,
+      "year": 2020
     },
     {
       "id": "fat-chance",
@@ -402,7 +432,8 @@
       "starting_elevation": 2184,
       "ending_elevation": 2026,
       "osmIds": [1577999965],
-      "max_slope": 25
+      "max_slope": 25,
+      "year": 1995
     },
     {
       "id": "first-chance",
@@ -415,7 +446,8 @@
       "starting_elevation": 2184,
       "ending_elevation": 2085,
       "osmIds": [1577999953],
-      "max_slope": 21
+      "max_slope": 21,
+      "year": 1995
     },
     {
       "id": "fritz-s",
@@ -428,7 +460,8 @@
       "starting_elevation": 1554,
       "ending_elevation": 1185,
       "osmIds": [774866295],
-      "max_slope": 28
+      "max_slope": 28,
+      "year": 1980
     },
     {
       "id": "get-out",
@@ -441,7 +474,8 @@
       "starting_elevation": 2373,
       "ending_elevation": 2030,
       "osmIds": [777349975],
-      "max_slope": 40
+      "max_slope": 40,
+      "year": 2017
     },
     {
       "id": "getmedown",
@@ -454,7 +488,8 @@
       "starting_elevation": 2366,
       "ending_elevation": 2162,
       "osmIds": [48572351],
-      "max_slope": 18
+      "max_slope": 18,
+      "year": 2003
     },
     {
       "id": "gunbarrel",
@@ -467,7 +502,8 @@
       "starting_elevation": 2366,
       "ending_elevation": 2264,
       "osmIds": [48572347],
-      "max_slope": 34
+      "max_slope": 34,
+      "year": 1997
     },
     {
       "id": "hlh",
@@ -480,7 +516,8 @@
       "starting_elevation": 2365,
       "ending_elevation": 2175,
       "osmIds": [371524914],
-      "max_slope": 30
+      "max_slope": 30,
+      "year": 2009
     },
     {
       "id": "hay-fever",
@@ -493,7 +530,8 @@
       "starting_elevation": 1510,
       "ending_elevation": 1313,
       "osmIds": [777349953],
-      "max_slope": 33
+      "max_slope": 33,
+      "year": 1980
     },
     {
       "id": "heaven-can-wait",
@@ -506,7 +544,8 @@
       "starting_elevation": 1600,
       "ending_elevation": 1230,
       "osmIds": [774866298],
-      "max_slope": 24
+      "max_slope": 24,
+      "year": 1980
     },
     {
       "id": "heli-face",
@@ -519,7 +558,8 @@
       "starting_elevation": 2348,
       "ending_elevation": 2024,
       "osmIds": [48836237],
-      "max_slope": 35
+      "max_slope": 35,
+      "year": 2001
     },
     {
       "id": "heli-high",
@@ -532,7 +572,8 @@
       "starting_elevation": 2348,
       "ending_elevation": 1982,
       "osmIds": [91992735, 777349958],
-      "max_slope": 36
+      "max_slope": 36,
+      "year": 2001
     },
     {
       "id": "hideaway",
@@ -545,7 +586,8 @@
       "starting_elevation": 2167,
       "ending_elevation": 2028,
       "osmIds": [1347243078],
-      "max_slope": 29
+      "max_slope": 29,
+      "year": 1997
     },
     {
       "id": "highway-1",
@@ -558,7 +600,8 @@
       "starting_elevation": 1219,
       "ending_elevation": 1190,
       "osmIds": [48572359],
-      "max_slope": 15
+      "max_slope": 15,
+      "year": 1990
     },
     {
       "id": "hoggsflats",
@@ -571,7 +614,8 @@
       "starting_elevation": 1287,
       "ending_elevation": 1255,
       "osmIds": [48836463],
-      "max_slope": 17
+      "max_slope": 17,
+      "year": 1980
     },
     {
       "id": "horseshoe",
@@ -584,7 +628,8 @@
       "starting_elevation": 1525,
       "ending_elevation": 1186,
       "osmIds": [48210791],
-      "max_slope": 20
+      "max_slope": 20,
+      "year": 1978
     },
     {
       "id": "jekyll-hyde",
@@ -597,7 +642,8 @@
       "starting_elevation": 2375,
       "ending_elevation": 2037,
       "osmIds": [777349970],
-      "max_slope": 38
+      "max_slope": 38,
+      "year": 2017
     },
     {
       "id": "kinbasket",
@@ -610,7 +656,8 @@
       "starting_elevation": 2323,
       "ending_elevation": 2017,
       "osmIds": [777349968],
-      "max_slope": 41
+      "max_slope": 41,
+      "year": 2001
     },
     {
       "id": "ktunaxa",
@@ -623,7 +670,8 @@
       "starting_elevation": 2344,
       "ending_elevation": 2063,
       "osmIds": [91992733],
-      "max_slope": 35
+      "max_slope": 35,
+      "year": 2001
     },
     {
       "id": "landing-strip",
@@ -636,7 +684,8 @@
       "starting_elevation": 1873,
       "ending_elevation": 1739,
       "osmIds": [48836232],
-      "max_slope": 22
+      "max_slope": 22,
+      "year": 2006
     },
     {
       "id": "laresser-lane",
@@ -649,7 +698,8 @@
       "starting_elevation": 2024,
       "ending_elevation": 1901,
       "osmIds": [48836231],
-      "max_slope": 23
+      "max_slope": 23,
+      "year": 1997
     },
     {
       "id": "last-chance",
@@ -662,7 +712,8 @@
       "starting_elevation": 2243,
       "ending_elevation": 1979,
       "osmIds": [91992734, 371524918],
-      "max_slope": 26
+      "max_slope": 26,
+      "year": 1997
     },
     {
       "id": "latte",
@@ -675,7 +726,8 @@
       "starting_elevation": 2257,
       "ending_elevation": 2139,
       "osmIds": [1577999959],
-      "max_slope": 44
+      "max_slope": 44,
+      "year": 1995
     },
     {
       "id": "little-dipper",
@@ -688,7 +740,8 @@
       "starting_elevation": 1608,
       "ending_elevation": 1260,
       "osmIds": [48836227],
-      "max_slope": 26
+      "max_slope": 26,
+      "year": 1980
     },
     {
       "id": "loose-moose",
@@ -701,7 +754,8 @@
       "starting_elevation": 1511,
       "ending_elevation": 1237,
       "osmIds": [1347243075],
-      "max_slope": 19
+      "max_slope": 19,
+      "year": 1997
     },
     {
       "id": "lower-bowl",
@@ -714,7 +768,8 @@
       "starting_elevation": 1577,
       "ending_elevation": 1455,
       "osmIds": [774866293],
-      "max_slope": 20
+      "max_slope": 20,
+      "year": 1997
     },
     {
       "id": "lower-canadian-way",
@@ -727,7 +782,8 @@
       "starting_elevation": 2093,
       "ending_elevation": 1831,
       "osmIds": [455423305],
-      "max_slope": 20
+      "max_slope": 20,
+      "year": 2018
     },
     {
       "id": "lower-millennium",
@@ -740,7 +796,8 @@
       "starting_elevation": 1685,
       "ending_elevation": 1512,
       "osmIds": [48572333],
-      "max_slope": 24
+      "max_slope": 24,
+      "year": 2003
     },
     {
       "id": "madson-s-mile",
@@ -753,7 +810,8 @@
       "starting_elevation": 1861,
       "ending_elevation": 1349,
       "osmIds": [774866308],
-      "max_slope": 27
+      "max_slope": 27,
+      "year": 2003
     },
     {
       "id": "marker-s-mark",
@@ -766,7 +824,8 @@
       "starting_elevation": 1621,
       "ending_elevation": 1459,
       "osmIds": [1347243076],
-      "max_slope": 22
+      "max_slope": 22,
+      "year": 2020
     },
     {
       "id": "marshall",
@@ -779,7 +838,8 @@
       "starting_elevation": 1701,
       "ending_elevation": 1546,
       "osmIds": [777349947],
-      "max_slope": 27
+      "max_slope": 27,
+      "year": 2003
     },
     {
       "id": "mcintosh-way",
@@ -792,7 +852,8 @@
       "starting_elevation": 1838,
       "ending_elevation": 1393,
       "osmIds": [774866310, 1359426024],
-      "max_slope": 30
+      "max_slope": 30,
+      "year": 1997
     },
     {
       "id": "messerli-s-mile",
@@ -805,7 +866,8 @@
       "starting_elevation": 2020,
       "ending_elevation": 1861,
       "osmIds": [48572352],
-      "max_slope": 22
+      "max_slope": 22,
+      "year": 1997
     },
     {
       "id": "millennium",
@@ -818,7 +880,8 @@
       "starting_elevation": 2016,
       "ending_elevation": 1685,
       "osmIds": [48572340],
-      "max_slope": 30
+      "max_slope": 30,
+      "year": 2003
     },
     {
       "id": "mocha",
@@ -831,7 +894,8 @@
       "starting_elevation": 2267,
       "ending_elevation": 2145,
       "osmIds": [1577999958],
-      "max_slope": 52
+      "max_slope": 52,
+      "year": 2009
     },
     {
       "id": "moose-trail",
@@ -844,7 +908,8 @@
       "starting_elevation": 1565,
       "ending_elevation": 1525,
       "osmIds": [-48210791],
-      "max_slope": 16
+      "max_slope": 16,
+      "year": 2005
     },
     {
       "id": "never-never-land",
@@ -857,7 +922,8 @@
       "starting_elevation": 2325,
       "ending_elevation": 2062,
       "osmIds": [777349969],
-      "max_slope": 39
+      "max_slope": 39,
+      "year": 2001
     },
     {
       "id": "new-timer",
@@ -870,7 +936,8 @@
       "starting_elevation": 1287,
       "ending_elevation": 1182,
       "osmIds": [777349950],
-      "max_slope": 22
+      "max_slope": 22,
+      "year": 1978
     },
     {
       "id": "old-timer",
@@ -883,7 +950,8 @@
       "starting_elevation": 1553,
       "ending_elevation": 1187,
       "osmIds": [48158970],
-      "max_slope": 23
+      "max_slope": 23,
+      "year": 1962
     },
     {
       "id": "orca",
@@ -896,7 +964,8 @@
       "starting_elevation": 2264,
       "ending_elevation": 2184,
       "osmIds": [1577999962],
-      "max_slope": 40
+      "max_slope": 40,
+      "year": 1995
     },
     {
       "id": "ostrander-alley",
@@ -909,7 +978,8 @@
       "starting_elevation": 1663,
       "ending_elevation": 1357,
       "osmIds": [774866312],
-      "max_slope": 24
+      "max_slope": 24,
+      "year": 1997
     },
     {
       "id": "out-rider",
@@ -922,7 +992,8 @@
       "starting_elevation": 1584,
       "ending_elevation": 1185,
       "osmIds": [819989108],
-      "max_slope": 22
+      "max_slope": 22,
+      "year": 1980
     },
     {
       "id": "outback-ridge",
@@ -930,12 +1001,13 @@
       "lift": "Summit Quad",
       "zone": "Taynton Bowl",
       "difficulty": "Double Black",
-      "terrain": "Outback",
+      "terrain": "Cat Track",
       "length": 2189,
       "starting_elevation": 2451,
       "ending_elevation": 2321,
       "osmIds": [777349962],
-      "max_slope": 17
+      "max_slope": 17,
+      "year": 2001
     },
     {
       "id": "outer-limits",
@@ -948,7 +1020,8 @@
       "starting_elevation": 2346,
       "ending_elevation": 2185,
       "osmIds": [371524920],
-      "max_slope": 31
+      "max_slope": 31,
+      "year": 1997
     },
     {
       "id": "over-easy",
@@ -961,7 +1034,8 @@
       "starting_elevation": 1291,
       "ending_elevation": 1214,
       "osmIds": [777349951],
-      "max_slope": 19
+      "max_slope": 19,
+      "year": 1990
     },
     {
       "id": "paranormal",
@@ -974,7 +1048,8 @@
       "starting_elevation": 2291,
       "ending_elevation": 1861,
       "osmIds": [777349977],
-      "max_slope": 37
+      "max_slope": 37,
+      "year": 2019
     },
     {
       "id": "pi",
@@ -987,7 +1062,8 @@
       "starting_elevation": 2166,
       "ending_elevation": 2122,
       "osmIds": [1577999954],
-      "max_slope": 25
+      "max_slope": 25,
+      "year": 2005
     },
     {
       "id": "picture-perfect",
@@ -1000,7 +1076,8 @@
       "starting_elevation": 2290,
       "ending_elevation": 2092,
       "osmIds": [371524923],
-      "max_slope": 31
+      "max_slope": 31,
+      "year": 1990
     },
     {
       "id": "powder-trail",
@@ -1013,7 +1090,8 @@
       "starting_elevation": 1525,
       "ending_elevation": 1248,
       "osmIds": [48572328],
-      "max_slope": 22
+      "max_slope": 22,
+      "year": 1978
     },
     {
       "id": "ridgeback",
@@ -1026,7 +1104,8 @@
       "starting_elevation": 2333,
       "ending_elevation": 1970,
       "osmIds": [777349976],
-      "max_slope": 38
+      "max_slope": 38,
+      "year": 2017
     },
     {
       "id": "rollercoaster",
@@ -1039,7 +1118,8 @@
       "starting_elevation": 2163,
       "ending_elevation": 1600,
       "osmIds": [48572338, 774866303],
-      "max_slope": 24
+      "max_slope": 24,
+      "year": 1975
     },
     {
       "id": "roy-s-run",
@@ -1052,7 +1132,8 @@
       "starting_elevation": 2359,
       "ending_elevation": 2090,
       "osmIds": [48572341],
-      "max_slope": 28
+      "max_slope": 28,
+      "year": 1997
     },
     {
       "id": "schober-s-dream",
@@ -1065,7 +1146,8 @@
       "starting_elevation": 2124,
       "ending_elevation": 1399,
       "osmIds": [48572334, 48572345, 774866294],
-      "max_slope": 25
+      "max_slope": 25,
+      "year": 1990
     },
     {
       "id": "schober-s-glade",
@@ -1078,7 +1160,8 @@
       "starting_elevation": 2095,
       "ending_elevation": 1812,
       "osmIds": [1360206243],
-      "max_slope": 27
+      "max_slope": 27,
+      "year": 1997
     },
     {
       "id": "secret-forest",
@@ -1091,7 +1174,8 @@
       "starting_elevation": 1522,
       "ending_elevation": 1490,
       "osmIds": [1578847006],
-      "max_slope": 18
+      "max_slope": 18,
+      "year": 2003
     },
     {
       "id": "showoff",
@@ -1104,7 +1188,8 @@
       "starting_elevation": 1561,
       "ending_elevation": 1202,
       "osmIds": [48836223, 1363783082],
-      "max_slope": 20
+      "max_slope": 20,
+      "year": 1978
     },
     {
       "id": "sidewinder-glades",
@@ -1117,7 +1202,8 @@
       "starting_elevation": 2239,
       "ending_elevation": 1955,
       "osmIds": [371524925],
-      "max_slope": 32
+      "max_slope": 32,
+      "year": 2009
     },
     {
       "id": "silky",
@@ -1130,7 +1216,8 @@
       "starting_elevation": 1637,
       "ending_elevation": 1584,
       "osmIds": [48572336],
-      "max_slope": 19
+      "max_slope": 19,
+      "year": 1990
     },
     {
       "id": "skyline",
@@ -1143,7 +1230,8 @@
       "starting_elevation": 2024,
       "ending_elevation": 1562,
       "osmIds": [48836229],
-      "max_slope": 24
+      "max_slope": 24,
+      "year": 1975
     },
     {
       "id": "solarium",
@@ -1156,7 +1244,8 @@
       "starting_elevation": 1802,
       "ending_elevation": 1720,
       "osmIds": [1578847007],
-      "max_slope": 25
+      "max_slope": 25,
+      "year": 2022
     },
     {
       "id": "spectre",
@@ -1169,7 +1258,8 @@
       "starting_elevation": 2451,
       "ending_elevation": 2067,
       "osmIds": [777349973],
-      "max_slope": 44
+      "max_slope": 44,
+      "year": 2017
     },
     {
       "id": "star-fire-cliffs",
@@ -1182,7 +1272,8 @@
       "starting_elevation": 2198,
       "ending_elevation": 2036,
       "osmIds": [777349961],
-      "max_slope": 40
+      "max_slope": 40,
+      "year": 2013
     },
     {
       "id": "stash",
@@ -1195,7 +1286,8 @@
       "starting_elevation": 2422,
       "ending_elevation": 2298,
       "osmIds": [777349972],
-      "max_slope": 32
+      "max_slope": 32,
+      "year": 2019
     },
     {
       "id": "stinger",
@@ -1208,7 +1300,8 @@
       "starting_elevation": 2176,
       "ending_elevation": 1924,
       "osmIds": [777349967],
-      "max_slope": 36
+      "max_slope": 36,
+      "year": 2013
     },
     {
       "id": "stringer",
@@ -1221,7 +1314,8 @@
       "starting_elevation": 1349,
       "ending_elevation": 1227,
       "osmIds": [48836243, 646068192],
-      "max_slope": 15
+      "max_slope": 15,
+      "year": 2003
     },
     {
       "id": "strobl-strasse",
@@ -1234,7 +1328,8 @@
       "starting_elevation": 1641,
       "ending_elevation": 1356,
       "osmIds": [48572331],
-      "max_slope": 22
+      "max_slope": 22,
+      "year": 1997
     },
     {
       "id": "stumbock-s",
@@ -1247,7 +1342,8 @@
       "starting_elevation": 2278,
       "ending_elevation": 1733,
       "osmIds": [371524926],
-      "max_slope": 27
+      "max_slope": 27,
+      "year": 2003
     },
     {
       "id": "stump-farm",
@@ -1260,7 +1356,8 @@
       "starting_elevation": 1753,
       "ending_elevation": 1572,
       "osmIds": [774866287],
-      "max_slope": 24
+      "max_slope": 24,
+      "year": 1997
     },
     {
       "id": "sun-bowl-trail",
@@ -1273,7 +1370,8 @@
       "starting_elevation": 1853,
       "ending_elevation": 1508,
       "osmIds": [48572335, 774866284],
-      "max_slope": 16
+      "max_slope": 16,
+      "year": 1997
     },
     {
       "id": "sun-s-out",
@@ -1286,7 +1384,8 @@
       "starting_elevation": 1618,
       "ending_elevation": 1546,
       "osmIds": [1347243077],
-      "max_slope": 20
+      "max_slope": 20,
+      "year": 2022
     },
     {
       "id": "sunburst",
@@ -1299,7 +1398,8 @@
       "starting_elevation": 1730,
       "ending_elevation": 1625,
       "osmIds": [774866291],
-      "max_slope": 25
+      "max_slope": 25,
+      "year": 2009
     },
     {
       "id": "sundog",
@@ -1312,7 +1412,8 @@
       "starting_elevation": 1749,
       "ending_elevation": 1625,
       "osmIds": [774866292],
-      "max_slope": 24
+      "max_slope": 24,
+      "year": 2013
     },
     {
       "id": "sunna",
@@ -1325,7 +1426,8 @@
       "starting_elevation": 1720,
       "ending_elevation": 1609,
       "osmIds": [774866290],
-      "max_slope": 24
+      "max_slope": 24,
+      "year": 2013
     },
     {
       "id": "sunseeker",
@@ -1338,7 +1440,8 @@
       "starting_elevation": 1716,
       "ending_elevation": 1577,
       "osmIds": [774866289],
-      "max_slope": 21
+      "max_slope": 21,
+      "year": 2013
     },
     {
       "id": "sunset",
@@ -1351,7 +1454,8 @@
       "starting_elevation": 1780,
       "ending_elevation": 1653,
       "osmIds": [774866283, 774866285],
-      "max_slope": 25
+      "max_slope": 25,
+      "year": 2013
     },
     {
       "id": "sunshine",
@@ -1364,7 +1468,8 @@
       "starting_elevation": 1821,
       "ending_elevation": 1693,
       "osmIds": [774866286],
-      "max_slope": 23
+      "max_slope": 23,
+      "year": 2018
     },
     {
       "id": "surf",
@@ -1377,7 +1482,8 @@
       "starting_elevation": 2047,
       "ending_elevation": 1936,
       "osmIds": [1578847005],
-      "max_slope": 29
+      "max_slope": 29,
+      "year": 1997
     },
     {
       "id": "tacky",
@@ -1390,7 +1496,8 @@
       "starting_elevation": 1851,
       "ending_elevation": 1596,
       "osmIds": [774866301],
-      "max_slope": 26
+      "max_slope": 26,
+      "year": 1980
     },
     {
       "id": "taynton-trail",
@@ -1403,7 +1510,8 @@
       "starting_elevation": 1739,
       "ending_elevation": 1369,
       "osmIds": [646068189, 1347197772],
-      "max_slope": 17
+      "max_slope": 17,
+      "year": 2003
     },
     {
       "id": "the-monster",
@@ -1416,7 +1524,8 @@
       "starting_elevation": 2445,
       "ending_elevation": 2052,
       "osmIds": [777349971],
-      "max_slope": 41
+      "max_slope": 41,
+      "year": 2017
     },
     {
       "id": "tight-spots",
@@ -1429,7 +1538,8 @@
       "starting_elevation": 2364,
       "ending_elevation": 2272,
       "osmIds": [371524927],
-      "max_slope": 28
+      "max_slope": 28,
+      "year": 1997
     },
     {
       "id": "toadstool",
@@ -1442,7 +1552,8 @@
       "starting_elevation": 2117,
       "ending_elevation": 2026,
       "osmIds": [1577999956],
-      "max_slope": 33
+      "max_slope": 33,
+      "year": 2013
     },
     {
       "id": "tombstone",
@@ -1455,7 +1566,8 @@
       "starting_elevation": 2097,
       "ending_elevation": 1984,
       "osmIds": [1347243072],
-      "max_slope": 31
+      "max_slope": 31,
+      "year": null
     },
     {
       "id": "top-of-the-world",
@@ -1468,7 +1580,8 @@
       "starting_elevation": 2365,
       "ending_elevation": 2230,
       "osmIds": [371524928],
-      "max_slope": 32
+      "max_slope": 32,
+      "year": 1990
     },
     {
       "id": "trapper-s-lynx",
@@ -1481,7 +1594,8 @@
       "starting_elevation": 1273,
       "ending_elevation": 1172,
       "osmIds": [1347197771],
-      "max_slope": 17
+      "max_slope": 17,
+      "year": 2014
     },
     {
       "id": "trapper-s-ridge",
@@ -1494,7 +1608,8 @@
       "starting_elevation": 1323,
       "ending_elevation": 1205,
       "osmIds": [646068188, 774866318],
-      "max_slope": 14
+      "max_slope": 14,
+      "year": 1997
     },
     {
       "id": "tree-time",
@@ -1507,7 +1622,8 @@
       "starting_elevation": 2365,
       "ending_elevation": 2142,
       "osmIds": [48572349],
-      "max_slope": 32
+      "max_slope": 32,
+      "year": 1997
     },
     {
       "id": "trigger",
@@ -1520,7 +1636,8 @@
       "starting_elevation": 2367,
       "ending_elevation": 2250,
       "osmIds": [1577999964],
-      "max_slope": 42
+      "max_slope": 42,
+      "year": 1997
     },
     {
       "id": "triple-traverse",
@@ -1533,7 +1650,8 @@
       "starting_elevation": 1554,
       "ending_elevation": 1527,
       "osmIds": [48836236],
-      "max_slope": 7
+      "max_slope": 7,
+      "year": 1997
     },
     {
       "id": "turnpike-1",
@@ -1546,7 +1664,8 @@
       "starting_elevation": 1955,
       "ending_elevation": 1542,
       "osmIds": [371524929],
-      "max_slope": 38
+      "max_slope": 38,
+      "year": 2009
     },
     {
       "id": "view-of-1000-peaks",
@@ -1559,7 +1678,8 @@
       "starting_elevation": 2367,
       "ending_elevation": 2020,
       "osmIds": [48572343],
-      "max_slope": 27
+      "max_slope": 27,
+      "year": 1997
     },
     {
       "id": "village-way",
@@ -1572,7 +1692,8 @@
       "starting_elevation": 1510,
       "ending_elevation": 1194,
       "osmIds": [48572329],
-      "max_slope": 19
+      "max_slope": 19,
+      "year": 2003
     },
     {
       "id": "whiskey-jack",
@@ -1585,7 +1706,8 @@
       "starting_elevation": 1491,
       "ending_elevation": 1292,
       "osmIds": [774866296],
-      "max_slope": 22
+      "max_slope": 22,
+      "year": 1978
     },
     {
       "id": "white-room",
@@ -1598,7 +1720,8 @@
       "starting_elevation": 2105,
       "ending_elevation": 1869,
       "osmIds": [777349959],
-      "max_slope": 32
+      "max_slope": 32,
+      "year": 2013
     },
     {
       "id": "whitetail",
@@ -1611,7 +1734,8 @@
       "starting_elevation": 2326,
       "ending_elevation": 1840,
       "osmIds": [777349963],
-      "max_slope": 38
+      "max_slope": 38,
+      "year": 2001
     },
     {
       "id": "wild-thing",
@@ -1624,7 +1748,8 @@
       "starting_elevation": 2451,
       "ending_elevation": 1669,
       "osmIds": [777349974],
-      "max_slope": 37
+      "max_slope": 37,
+      "year": 2019
     },
     {
       "id": "world-cup-way",
@@ -1637,7 +1762,8 @@
       "starting_elevation": 2144,
       "ending_elevation": 1816,
       "osmIds": [774866304, 774866306],
-      "max_slope": 28
+      "max_slope": 28,
+      "year": 1997
     },
     {
       "id": "yeti",
@@ -1650,7 +1776,8 @@
       "starting_elevation": 2271,
       "ending_elevation": 1948,
       "osmIds": [777349978],
-      "max_slope": 38
+      "max_slope": 38,
+      "year": 2019
     },
     {
       "id": "zehnder-way",
@@ -1663,7 +1790,8 @@
       "starting_elevation": 1784,
       "ending_elevation": 1349,
       "osmIds": [774866311],
-      "max_slope": 27
+      "max_slope": 27,
+      "year": 1997
     },
     {
       "id": "zone-2",
@@ -1676,7 +1804,22 @@
       "starting_elevation": 2361,
       "ending_elevation": 2236,
       "osmIds": [1577999957],
-      "max_slope": 37
+      "max_slope": 37,
+      "year": 1997
+    }
+  ],
+  "nameOnlyRuns": [
+    {
+      "id": "sunbird",
+      "name": "Sunbird",
+      "lift": null,
+      "zone": null,
+      "difficulty": null,
+      "terrain": null,
+      "length": null,
+      "max_slope": null,
+      "year": null,
+      "osmIds": []
     }
   ]
 }

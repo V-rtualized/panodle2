@@ -1,17 +1,15 @@
 import React from 'react'
-import ArchiveDateCard from './ArchiveDateCard'
 import { spacing } from '../../../constants/theme'
 
-const ArchiveDateGrid = ({ dates }) => (
+/** The archive's card gallery. */
+const ArchiveDateGrid = ({ children }) => (
   <div
     style={{
       display: 'grid',
-      gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))',
+      gridTemplateColumns: 'repeat(auto-fill, minmax(130px, 1fr))',
       gap: spacing.md
     }}>
-    {dates.map((date) => (
-      <ArchiveDateCard key={date} date={date} />
-    ))}
+    {children}
   </div>
 )
 

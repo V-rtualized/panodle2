@@ -49,6 +49,13 @@ export const api = {
     return response.json()
   },
 
+  // The dates with a round 2 and each game's type, newest first.
+  listRound2: async () => {
+    const response = await fetch(`${API_BASE}/round2/list`)
+    if (!response.ok) throw new Error('Failed to load the round 2 games')
+    return response.json()
+  },
+
   // guesses: run ids, oldest first. finished asks for the answers too.
   checkRound2: async (date, guesses, finished = false) => {
     const response = await fetch(`${API_BASE}/round2/check`, {

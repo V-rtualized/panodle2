@@ -1,13 +1,25 @@
 const express = require('express')
 const { runListForDate, isValidDate } = require('../runLists')
-const { getMountainDate, isOutYet } = require('../utils/mountainDate')
+const {
+  getMountainDate,
+  isOutYet,
+  LAST_GAME_DATE
+} = require('../utils/mountainDate')
 
 const router = express.Router()
 
 const badDate = (res) =>
   res.status(400).json({ success: false, error: 'Date must be YYYY-MM-DD' })
-const notOutYet = (res) =>
-  res.status(404).json({ success: false, error: 'This puzzle is not out yet' })
+const CLOSED_MESSAGE =
+  'Panodle is closed for the year. It will be back next December!'
+const notOutYet = (res, date) =>
+  date > LAST_GAME_DATE
+    ? res
+        .status(404)
+        .json({ success: false, closed: true, error: CLOSED_MESSAGE })
+    : res
+        .status(404)
+        .json({ success: false, error: 'This puzzle is not out yet' })
 
 /**
  * GET /api/daily?date=YYYY-MM-DD
@@ -19,7 +31,7 @@ const notOutYet = (res) =>
 router.get('/', async (req, res) => {
   const date = req.query.date || getMountainDate()
   if (!isValidDate(date)) return badDate(res)
-  if (!isOutYet(date)) return notOutYet(res)
+  if (!isOutYet(date)) return notOutYet(res, date)
 
   try {
     const runList = runListForDate(date)
@@ -58,7 +70,7 @@ router.post('/check', async (req, res) => {
     return res.status(400).json({ success: false, error: 'Guess is required' })
   }
   if (!isValidDate(date)) return badDate(res)
-  if (!isOutYet(date)) return notOutYet(res)
+  if (!isOutYet(date)) return notOutYet(res, date)
 
   try {
     const runList = runListForDate(date)
