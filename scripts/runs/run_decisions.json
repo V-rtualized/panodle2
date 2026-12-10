@@ -11,6 +11,9 @@
     "Heli High": "Double Black",
     "World Cup Way": "Blue"
   },
+  "displayNames": {
+    "Cambell's Canyon": "Campbell's Canyon"
+  },
   "oldDataNames": {
     "B-1st": "B 1st",
     "C-Spine": "C Spine",

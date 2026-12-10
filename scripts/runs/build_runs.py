@@ -173,7 +173,9 @@ def build(decisions):
         elevations = [e for piece in pieces for e in line_elevations(grid, piece['line'])]
         run = {
             'id': run_id,
-            'name': name,
+            # A shown-name fix keeps the id from the OpenStreetMap name, so
+            # daily answers and saved links to the run do not change.
+            'name': decisions['displayNames'].get(name, name),
             'lift': place['lift'],
             'zone': place['zone'],
             'difficulty': difficulty,
