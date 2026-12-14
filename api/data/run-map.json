@@ -245,6 +245,17 @@
       "run:horseshoe",
       "run:highway-1"
     ],
+    "run:powder-trail": [
+      "run:horseshoe",
+      "run:loose-moose",
+      "run:cambell-s-canyon"
+    ],
+    "run:top-of-the-world": [
+      "run:getmedown",
+      "run:picture-perfect",
+      "run:zone-2",
+      "run:world-cup-way"
+    ],
     "run:trapper-s-ridge": [
       "run:beginner",
       "run:trapper-s-lynx",
