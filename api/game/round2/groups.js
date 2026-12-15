@@ -8,8 +8,8 @@
  * Green (easiest), then Blue, Black, Double Black (hardest).
  * The server does not check a label; it only shows it once the group is
  * found. Score: groups found, then fewest mistakes.
- * Hints: every 2 wrong tries (scored or not) unlock a hint. A guess of
- * "hint" uses one: it shows the hint of the easiest group not yet found
+ * Hints: a hint unlocks when 4, 2 and 1 mistakes are left (only those
+ * below the game's `mistakes`), so at most 3. A guess of "hint" uses one: it shows the hint of the easiest group not yet found
  * or hinted. A group's hint is its "hint", or else its label. Hints do not
  * change the score, the leaderboard or the share text.
  * Runs may include the name-only runs (see nameOnlyRuns in
@@ -35,8 +35,8 @@ const checkRunIds = (date, ids) =>
 const GROUP_SIZE = 4
 const DIFFICULTIES = ['Green', 'Blue', 'Black', 'Double Black']
 const DEFAULT_MISTAKES = 6
-// Wrong tries for each hint.
-const MISTAKES_PER_HINT = 2
+// Mistakes left when a hint unlocks.
+const HINT_AT_MISTAKES_LEFT = [4, 2, 1]
 // The guess that uses a hint, in place of a try.
 const HINT_GUESS = 'hint'
 
@@ -115,6 +115,21 @@ const solvedGroup = (game, index) => ({
   runs: game.groups[index].runs.map(publicRun)
 })
 
+// Hints unlocked with `mistakes` made.
+const hintsUnlocked = (game, mistakes) =>
+  HINT_AT_MISTAKES_LEFT.filter(
+    (left) => left < game.mistakes && game.mistakes - mistakes <= left
+  ).length
+
+// Mistakes still to make before the next hint, or null when none is left.
+const mistakesToNextHint = (game, mistakes) => {
+  const left = game.mistakes - mistakes
+  const next = HINT_AT_MISTAKES_LEFT.find(
+    (at) => at < game.mistakes && at < left
+  )
+  return next === undefined ? null : left - next
+}
+
 const groupHint = (game, index) => ({
   difficulty: index,
   hint: game.groups[index].hint ?? game.groups[index].label
@@ -141,14 +156,13 @@ const check = (game, guesses, finished) => {
   let mistakes = 0
   let scoredFound = 0
   let oneAway = false
-  let wrongTries = 0
   const hinted = []
   const isScored = () =>
     mistakes < game.mistakes && solved.length < game.groups.length
   ;(Array.isArray(guesses) ? guesses : []).forEach((value) => {
     if (solved.length === game.groups.length) return
     if (value === HINT_GUESS) {
-      if (hinted.length >= Math.floor(wrongTries / MISTAKES_PER_HINT)) return
+      if (hinted.length >= hintsUnlocked(game, mistakes)) return
       // The easiest group not yet found or hinted (groups are in
       // difficulty order).
       const next = game.groups.findIndex(
@@ -178,14 +192,13 @@ const check = (game, guesses, finished) => {
       oneAway = false
     } else {
       if (scored) mistakes += 1
-      wrongTries += 1
       oneAway = most === GROUP_SIZE - 1
     }
   })
   const allFound = solved.length === game.groups.length
   const won = scoredFound === game.groups.length
   const done = allFound || Boolean(finished)
-  const unlocked = Math.floor(wrongTries / MISTAKES_PER_HINT)
+  const unlocked = hintsUnlocked(game, mistakes)
   // Hints to use: at most one for each group neither found nor hinted.
   const hintable = game.groups.filter(
     (group, index) => !solvedSet.has(index) && !hinted.includes(index)
@@ -201,7 +214,7 @@ const check = (game, guesses, finished) => {
     seenCount: seen.size,
     hints: hinted.map((index) => groupHint(game, index)),
     hintsToUse: done ? 0 : Math.min(unlocked - hinted.length, hintable),
-    triesToNextHint: MISTAKES_PER_HINT - (wrongTries % MISTAKES_PER_HINT),
+    mistakesToNextHint: mistakesToNextHint(game, mistakes),
     solved: solved.map(({ index, scored }) => ({
       ...solvedGroup(game, index),
       ...(scored ? {} : { unscored: true })

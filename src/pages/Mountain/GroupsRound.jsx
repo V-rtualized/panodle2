@@ -150,7 +150,7 @@ const scoreText = (state, groupCount) =>
 
 /**
  * Groups: sort the runs into groups of four.
- * Every 2 wrong tries unlock a hint; using one shows the hint of the
+ * A hint unlocks when 4, 2 and 1 mistakes are left; using one shows the hint of the
  * easiest group not found or hinted yet. With one mistake left, the
  * player is told to try a hint when they have one. Select four runs and submit;
  * a wrong try is a mistake, and three runs of one group show "One away".
@@ -342,7 +342,8 @@ const GroupsRound = ({ game, round2 }) => {
           ) : (
             hintsToUse === 0 &&
             moreHints &&
-            state && (
+            !isUnscored &&
+            state?.mistakesToNextHint != null && (
               <div
                 style={{
                   textAlign: 'center',
@@ -350,7 +351,11 @@ const GroupsRound = ({ game, round2 }) => {
                   color: '#64748b'
                 }}>
                 Next hint after{' '}
-                {plural(state.triesToNextHint, 'more mistake', 'more mistakes')}
+                {plural(
+                  state.mistakesToNextHint,
+                  'more mistake',
+                  'more mistakes'
+                )}
               </div>
             )
           )}
