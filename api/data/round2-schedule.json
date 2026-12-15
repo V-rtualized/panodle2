@@ -195,11 +195,11 @@
     },
     "2026-12-17": {
       "type": "higherLower",
-      "runs": ["tree-time", "messerli-s-mile", "yeti", "b-1st"],
+      "runs": ["highway-1", "hoggsflats", "little-dipper", "secret-forest"],
       "rounds": [
-        { "by": "top", "ask": "higher" },
-        { "by": "bottom", "ask": "lower" },
-        { "by": "steepness", "ask": "higher" }
+        { "by": "length", "ask": "higher" },
+        { "by": "year", "ask": "lower" },
+        { "by": "top", "ask": "higher" }
       ]
     },
     "2026-12-18": {
@@ -215,11 +215,11 @@
     },
     "2026-12-21": {
       "type": "higherLower",
-      "runs": ["over-easy", "hlh", "cambell-s-canyon", "first-chance"],
+      "runs": ["over-easy", "sunburst", "solarium", "downhill"],
       "rounds": [
+        { "by": "year", "ask": "higher" },
         { "by": "length", "ask": "higher" },
-        { "by": "top", "ask": "higher" },
-        { "by": "steepness", "ask": "higher" }
+        { "by": "top", "ask": "higher" }
       ]
     },
     "2026-12-22": {
@@ -284,11 +284,11 @@
     },
     "2026-12-30": {
       "type": "higherLower",
-      "runs": ["marshall", "sun-s-out", "new-timer", "stringer"],
+      "runs": ["outer-limits", "rollercoaster", "marker-s-mark", "marshall"],
       "rounds": [
-        { "by": "length", "ask": "lower" },
-        { "by": "steepness", "ask": "higher" },
-        { "by": "top", "ask": "lower" }
+        { "by": "year", "ask": "lower" },
+        { "by": "bottom", "ask": "lower" },
+        { "by": "drop", "ask": "lower" }
       ]
     },
     "2026-12-31": {

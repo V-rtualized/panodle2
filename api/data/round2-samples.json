@@ -153,11 +153,11 @@
     },
     "2026-12-16": {
       "type": "higherLower",
-      "runs": ["tree-time", "messerli-s-mile", "yeti", "b-1st"],
+      "runs": ["highway-1", "hoggsflats", "little-dipper", "secret-forest"],
       "rounds": [
-        { "by": "top", "ask": "higher" },
-        { "by": "bottom", "ask": "lower" },
-        { "by": "steepness", "ask": "higher" }
+        { "by": "length", "ask": "higher" },
+        { "by": "year", "ask": "lower" },
+        { "by": "top", "ask": "higher" }
       ]
     }
   }

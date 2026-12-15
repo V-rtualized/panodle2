@@ -6,7 +6,14 @@
  * stop instead).
  */
 const { runs } = require('./mountain')
-const { MEASURES, GAPS, gapOf, inBand } = require('./higherLower')
+const {
+  MEASURES,
+  GAPS,
+  bandFor,
+  gapIn,
+  inBand,
+  isUsable
+} = require('./higherLower')
 
 /** A small seeded random number generator (mulberry32). */
 const randomFor = (text) => {
@@ -34,25 +41,38 @@ const shuffled = (random, list) => {
 }
 
 /**
- * The game for `date`. `avoid`: run ids not to use (for example those of
+ * The game for `date`: one round is by year, round 1 or round 2; the other
+ * two use other measures. Taynton Bowl runs are never used. `avoid`: run ids not to use (for example those of
  * nearby dates). Throws when no game fits after many tries.
  */
 const makeHigherLower = (date, avoid = []) => {
   const random = randomFor(`higherLower:${date}`)
   const skip = new Set(avoid)
-  const allIds = runs.map((run) => run.id).filter((id) => !skip.has(id))
+  const allIds = runs
+    .map((run) => run.id)
+    .filter((id) => !skip.has(id) && isUsable(id))
+  const others = Object.keys(MEASURES).filter((by) => by !== 'year')
   for (let attempt = 0; attempt < 500; attempt += 1) {
-    const bys = shuffled(random, Object.keys(MEASURES)).slice(0, GAPS.length)
+    const bys = shuffled(random, others).slice(0, GAPS.length - 1)
+    bys.splice(Math.floor(random() * 2), 0, 'year')
+    // A run's top and bottom go together, so a game uses one of them.
+    if (bys.includes('top') && bys.includes('bottom')) continue
     const asks = bys.map(() => pickFrom(random, ['higher', 'lower']))
     const chosen = [pickFrom(random, allIds)]
     let carried = chosen[0]
     let ok = true
     for (let index = 0; index < GAPS.length && ok; index += 1) {
-      const { valueOf } = MEASURES[bys[index]]
+      const measure = MEASURES[bys[index]]
+      const { valueOf } = measure
       const options = allIds.filter(
         (id) =>
           !chosen.includes(id) &&
-          inBand(gapOf(valueOf(carried), valueOf(id)), GAPS[index])
+          valueOf(id) > 0 &&
+          valueOf(carried) > 0 &&
+          inBand(
+            gapIn(measure, valueOf(carried), valueOf(id)),
+            bandFor(measure, index)
+          )
       )
       if (options.length === 0) {
         ok = false

@@ -9,7 +9,7 @@ const game = {
   first: {
     number: 1,
     question: 'Which run is longer?',
-    gap: 0.2,
+    gapText: 'about 20% apart',
     runs: [run('a', 'Alpha'), run('b', 'Bravo')]
   }
 }
@@ -47,7 +47,7 @@ test('higher or lower: picked rounds show values; the score shows when done', ()
       { ...run(`a${number}`, `Alpha ${number}`), value: 1200 },
       { ...run(`b${number}`, `Bravo ${number}`), value: 30 }
     ],
-    unit: number === 2 ? '°' : 'm',
+    unit: ['m', '°', 'year'][number - 1],
     picked: `a${number}`,
     winner: number === 3 ? `b${number}` : `a${number}`,
     right: number !== 3
@@ -65,6 +65,7 @@ test('higher or lower: picked rounds show values; the score shows when done', ()
   expect(html).toContain('You got 2 of 3 right.')
   expect(html).toContain('1,200 m')
   expect(html).toContain('30°')
+  expect(html).toContain('>1200<')
   expect(html).toContain('(your pick)')
   expect(html).not.toContain('<button')
 })

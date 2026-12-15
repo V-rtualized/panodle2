@@ -7,11 +7,11 @@ const Note = ({ color = '#94a3b8', children }) => (
   <div style={{ fontSize: 13, color }}>{children}</div>
 )
 
-/** A value with its unit: 1,234 m, or 32°. */
-const valueText = (value, unit) =>
-  `${value.toLocaleString('en-US')}${unit === '°' ? '°' : ` ${unit}`}`
-
-const percent = (gap) => `${Math.round(gap * 100)}%`
+/** A value with its unit: 1,234 m, 32°, or a plain year (1997). */
+const valueText = (value, unit) => {
+  if (unit === 'year') return String(value)
+  return `${value.toLocaleString('en-US')}${unit === '°' ? '°' : ` ${unit}`}`
+}
 
 /** A run to pick, as a large button. */
 const PickButton = ({ run, disabled, onPick }) => (
@@ -131,7 +131,7 @@ const HigherLowerRound = ({ game, round2 }) => {
               {current.question}
             </div>
             <Note>
-              These two are about {percent(current.gap)} apart.
+              These two are {current.gapText}.
               {current.number > 1 &&
                 ' The right run from the last round stays.'}
             </Note>
