@@ -226,18 +226,22 @@
       "groups": [
         {
           "label": "Warnings",
+          "hint": "Signs you should've listened to",
           "runs": ["get-out", "last-chance", "fat-chance", "tight-spots"]
         },
         {
           "label": "Monsters",
+          "hint": "Check under the bed",
           "runs": ["the-monster", "jekyll-hyde", "devil-s-drop", "spectre"]
         },
         {
           "label": "Hiding places",
+          "hint": "Somewhere to keep a secret",
           "runs": ["stash", "hideaway", "secret-forest", "never-never-land"]
         },
         {
           "label": "New in 2020",
+          "hint": "Born in a pandemic year",
           "runs": ["evasion", "yeti", "paranormal", "wild-thing"]
         }
       ]
