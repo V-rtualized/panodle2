@@ -73,7 +73,8 @@ export default [
         test: 'readonly',
         expect: 'readonly',
         describe: 'readonly',
-        afterEach: 'readonly'
+        afterEach: 'readonly',
+        jest: 'readonly'
       }
     }
   }

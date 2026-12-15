@@ -44,7 +44,12 @@ const firstStage = (date, startAtRound2) => {
   return startAtRound2 && ROUND1_STAGES.includes(saved) ? 'intro2' : saved
 }
 
-export const useRoundFlow = (date, isRoundOver, startAtRound2 = false) => {
+export const useRoundFlow = (
+  date,
+  isRoundOver,
+  startAtRound2 = false,
+  canLeaveRound = () => true
+) => {
   const [stage, setStageState] = useState(() => firstStage(date, startAtRound2))
 
   useEffect(
@@ -86,15 +91,19 @@ export const useRoundFlow = (date, isRoundOver, startAtRound2 = false) => {
     [date]
   )
 
-  // A finished round shows its result for a moment, then its board.
+  // A finished round shows its result for a moment, then its board. Its
+  // clock stops when it ends; a round that shows its end with an animation
+  // (canLeaveRound false) keeps its board waiting until that is done.
   const round = roundOfStage(stage)
   const isOver = isRoundOver(round)
+  const canLeave = canLeaveRound(round)
   useEffect(() => {
     if (stage !== `round${round}` || !isOver) return undefined
     if (!read(date, `end${round}`)) write(date, `end${round}`, Date.now())
+    if (!canLeave) return undefined
     const timer = setTimeout(() => setStage(`board${round}`), RESULT_PAUSE_MS)
     return () => clearTimeout(timer)
-  }, [stage, round, isOver, date, setStage])
+  }, [stage, round, isOver, canLeave, date, setStage])
 
   const [babyRounds, setBabyRounds] = useState(() => [])
   useEffect(

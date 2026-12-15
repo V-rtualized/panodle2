@@ -25,6 +25,7 @@ import GuessGrid, { HINT_COLUMNS } from './GuessGrid'
 import Round1, { Round1Result } from './Round1'
 import { useRound1Answer } from './useRound1Answer'
 import Round2 from './Round2'
+import { HigherLowerSummary } from './HigherLowerRound'
 import RoundIntro from './RoundIntro'
 import BabyModeButton, { BabyOn } from './BabyModeButton'
 import { useIsPhone } from './useIsPhone'
@@ -521,6 +522,14 @@ const MountainDaily = ({ date, puzzle }) => {
 
   const game2 = data?.round2 ?? null
   const round2 = useRound2(date, game2, roundStartTime(date, 2))
+  // Higher or lower shows its last answer and the score before the board.
+  const [round2EndShownOn, setRound2EndShownOn] = useState(null)
+  const onRound2Finished = useCallback(() => setRound2EndShownOn(date), [date])
+  const canLeaveRound = useCallback(
+    (n) =>
+      n !== 2 || game2?.type !== 'higherLower' || round2EndShownOn === date,
+    [game2?.type, round2EndShownOn, date]
+  )
   const isRoundOver = useCallback(
     (round) => (round === 1 ? gameOver : round2.isOver),
     [gameOver, round2.isOver]
@@ -529,7 +538,7 @@ const MountainDaily = ({ date, puzzle }) => {
   const [params] = useSearchParams()
   const startAtRound2 =
     !isToday && params.get('round') === '2' && Boolean(game2)
-  const flow = useRoundFlow(date, isRoundOver, startAtRound2)
+  const flow = useRoundFlow(date, isRoundOver, startAtRound2, canLeaveRound)
   const { stage } = flow
   const round = stage.endsWith('2') ? 2 : 1
   const isIntro = stage.startsWith('intro')
@@ -730,6 +739,7 @@ const MountainDaily = ({ date, puzzle }) => {
       showSuggestions={game2.suggestions}
       inputAtBottom={isPhone}
       findIt={findIt}
+      onFinished={onRound2Finished}
     />
   )
 
@@ -755,6 +765,9 @@ const MountainDaily = ({ date, puzzle }) => {
           }}>
           Round 2: {round2Summary(game2, round2.state)}
         </div>
+      )}
+      {round === 2 && game2?.type === 'higherLower' && (
+        <HigherLowerSummary state={round2.state} />
       )}
       {stage === 'board2' && (
         <div style={{ display: 'flex', gap: 6 }}>

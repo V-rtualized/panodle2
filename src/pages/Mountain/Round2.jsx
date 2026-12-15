@@ -176,7 +176,8 @@ const Round2 = ({
   runs,
   showSuggestions,
   inputAtBottom,
-  findIt
+  findIt,
+  onFinished
 }) => {
   const runsById = new Map(runs.map((run) => [run.id, run]))
   const input = (
@@ -204,6 +205,7 @@ const Round2 = ({
         inputAtBottom={inputAtBottom}
         findIt={findIt}
         date={date}
+        onFinished={onFinished}
       />
     </div>
   )
