@@ -27,6 +27,17 @@ export const api = {
     return response.json()
   },
 
+  // guesses: run ids. The server gives the day's run only when they make a
+  // lost round; otherwise { success: false }.
+  getRound1Answer: async (date, guesses) => {
+    const response = await fetch(`${API_BASE}/daily/answer`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ date, guesses })
+    })
+    return response.json()
+  },
+
   searchRuns: async (query, date) => {
     if (!query || query.length < 1) return { success: true, data: [] }
     const params = new window.URLSearchParams({ q: query })

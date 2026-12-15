@@ -5,6 +5,7 @@ const {
   isOutYet,
   LAST_GAME_DATE
 } = require('../utils/mountainDate')
+const { round1AnswerAfterLoss } = require('../game/scoring')
 
 const router = express.Router()
 
@@ -110,6 +111,35 @@ router.post('/check', async (req, res) => {
   } catch (error) {
     console.error('Error checking guess:', error)
     res.status(500).json({ success: false, error: 'Failed to check guess' })
+  }
+})
+
+/**
+ * POST /api/daily/answer
+ * Body: { guesses: run ids, date?: YYYY-MM-DD }
+ * The day's run, once the guesses make a lost round (every guess used, none
+ * right). Answers 403 before then.
+ */
+router.post('/answer', async (req, res) => {
+  const body = req.body ?? {}
+  const date = body.date || getMountainDate()
+  if (!isValidDate(date)) return badDate(res)
+  if (!isOutYet(date)) return notOutYet(res, date)
+
+  try {
+    const answer = await round1AnswerAfterLoss(date, body.guesses)
+    if (!answer) {
+      return res.status(403).json({
+        success: false,
+        error: 'The answer shows once every guess is used'
+      })
+    }
+    res.json({ success: true, answer })
+  } catch (error) {
+    console.error('Error fetching the answer:', error)
+    res
+      .status(500)
+      .json({ success: false, error: 'Failed to fetch the answer' })
   }
 })
 

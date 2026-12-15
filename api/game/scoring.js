@@ -29,6 +29,17 @@ const scoreRound1 = async (date, guessIds) => {
   }
 }
 
+/**
+ * The day's round 1 run, for a player who has lost: MAX_GUESSES different
+ * runs, none of them the answer. null for anything else, so the answer
+ * never shows before the round is over.
+ */
+const round1AnswerAfterLoss = async (date, guessIds) => {
+  const scored = await scoreRound1(date, guessIds)
+  if (!scored || scored.result.won) return null
+  return runListForDate(date).daily(date)
+}
+
 const scoreRound = (date, round, guessIds) =>
   round === 1 ? scoreRound1(date, guessIds) : scoreRound2(date, guessIds)
 
@@ -36,4 +47,4 @@ const ONE_DAY_SECONDS = 86400
 const cleanSeconds = (seconds) =>
   Math.min(ONE_DAY_SECONDS, Math.max(0, Math.round(Number(seconds) || 0)))
 
-module.exports = { scoreRound, cleanSeconds }
+module.exports = { scoreRound, round1AnswerAfterLoss, cleanSeconds }

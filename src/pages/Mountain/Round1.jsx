@@ -37,7 +37,11 @@ const Legend = () => (
   </div>
 )
 
-export const Round1Result = ({ won, guessCount }) => (
+/**
+ * The end of round 1. After a loss it names the day's run once the server
+ * has sent it (answer is null until then).
+ */
+export const Round1Result = ({ won, guessCount, answer = null }) => (
   <div
     style={{
       display: 'flex',
@@ -55,7 +59,9 @@ export const Round1Result = ({ won, guessCount }) => (
     <span>
       {won
         ? `Found in ${guessCount} ${guessCount === 1 ? 'guess' : 'guesses'}!`
-        : 'Out of guesses.'}
+        : answer
+          ? `Out of guesses. It was ${answer.name}.`
+          : 'Out of guesses.'}
     </span>
   </div>
 )
@@ -63,6 +69,7 @@ export const Round1Result = ({ won, guessCount }) => (
 /**
  * Round 1: find the day's run in MAX_GUESSES guesses from the eight hints.
  * gameState comes from useGameState; the map reads the same guesses.
+ * answer is the day's run after a loss (from useRound1Answer), else null.
  * With inputAtBottom (phones) the guess box is last, under the guesses,
  * and the newest guess is next to it.
  */
@@ -73,7 +80,8 @@ const Round1 = ({
   notice,
   onHoverRun,
   onFocusRun,
-  inputAtBottom
+  inputAtBottom,
+  answer
 }) => {
   const { guesses, gameOver, won, addGuess, isRecalculating } = gameState
   const guessedIds = new Set(guesses.map((guess) => guess.guess.id))
@@ -92,7 +100,7 @@ const Round1 = ({
   )
 
   const entry = gameOver ? (
-    <Round1Result won={won} guessCount={guesses.length} />
+    <Round1Result won={won} guessCount={guesses.length} answer={answer} />
   ) : (
     <GuessInput
       runs={runs}

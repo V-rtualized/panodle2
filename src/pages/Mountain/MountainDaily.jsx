@@ -23,6 +23,7 @@ import { roundStartTime, useRoundFlow } from './useRoundFlow'
 import { useRound2 } from './useRound2'
 import GuessGrid, { HINT_COLUMNS } from './GuessGrid'
 import Round1, { Round1Result } from './Round1'
+import { useRound1Answer } from './useRound1Answer'
 import Round2 from './Round2'
 import RoundIntro from './RoundIntro'
 import BabyModeButton, { BabyOn } from './BabyModeButton'
@@ -512,6 +513,7 @@ const MountainDaily = ({ date, puzzle }) => {
   )
   const gameState = useGameState(MAX_GUESSES, date, onComplete)
   const { guesses, won, gameOver } = gameState
+  const round1Answer = useRound1Answer(date, gameState)
 
   const game2 = data?.round2 ?? null
   const round2 = useRound2(date, game2, roundStartTime(date, 2))
@@ -712,6 +714,7 @@ const MountainDaily = ({ date, puzzle }) => {
       onHoverRun={setHoverId}
       onFocusRun={focusRun}
       inputAtBottom={isPhone}
+      answer={round1Answer}
     />
   )
   const round2Panel = game2 && (
@@ -730,7 +733,11 @@ const MountainDaily = ({ date, puzzle }) => {
   const boardBody = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
       {round === 1 ? (
-        <Round1Result won={won} guessCount={guesses.length} />
+        <Round1Result
+          won={won}
+          guessCount={guesses.length}
+          answer={round1Answer}
+        />
       ) : (
         <div
           style={{
