@@ -11,7 +11,7 @@
  * Hints: every 2 wrong tries (scored or not) unlock a hint. A guess of
  * "hint" uses one: it shows the hint of the easiest group not yet found
  * or hinted. A group's hint is its "hint", or else its label. Hints do not
- * change the score.
+ * change the score, the leaderboard or the share text.
  * Runs may include the name-only runs (see nameOnlyRuns in
  * api/data/osm-runs.json), such as Sunbird.
  */

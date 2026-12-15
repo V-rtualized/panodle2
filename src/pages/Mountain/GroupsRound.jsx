@@ -404,6 +404,13 @@ const GroupsRound = ({ game, round2 }) => {
             </button>
             {isUnscored && showAnswersButton}
           </div>
+          {(hintsToUse > 0 || (state?.hints?.length ?? 0) > 0) && (
+            <div
+              style={{ textAlign: 'center', fontSize: 12, color: '#94a3b8' }}>
+              Hints are free to use and don't show on your score or the
+              leaderboard
+            </div>
+          )}
         </>
       )}
       {state?.done && (
