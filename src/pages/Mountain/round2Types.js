@@ -1,5 +1,6 @@
 import {
   ArrowUpDown,
+  ChevronsUpDown,
   Grid3x3,
   HelpCircle,
   LayoutGrid,
@@ -21,5 +22,6 @@ export const ROUND2_TYPES = {
   buildTrail: TRAIL_BLAZER,
   order: { name: 'Order', icon: ArrowUpDown },
   groups: { name: 'Groups', icon: LayoutGrid },
-  crossword: { name: 'Crossword', icon: Grid3x3 }
+  crossword: { name: 'Crossword', icon: Grid3x3 },
+  higherLower: { name: 'Higher or lower', icon: ChevronsUpDown }
 }

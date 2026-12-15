@@ -41,10 +41,15 @@ export const useRound2 = (date, game, startedAt) => {
   // A trail run that did not fit may be named again later, and "find it"
   // may select the same run for two names. A crossword's guess is the
   // whole grid, which may come back to an earlier one. Groups may use
-  // "hint" more than once (the server skips a repeated try).
-  const allowRepeats = ['buildTrail', 'findIt', 'crossword', 'groups'].includes(
-    game?.type
-  )
+  // "hint" more than once (the server skips a repeated try). In higher or
+  // lower, the run that goes on may be picked again in the next round.
+  const allowRepeats = [
+    'buildTrail',
+    'findIt',
+    'crossword',
+    'groups',
+    'higherLower'
+  ].includes(game?.type)
 
   // The clock for a "name all" game.
   useEffect(() => {

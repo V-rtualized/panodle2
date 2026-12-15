@@ -73,6 +73,21 @@ describe('round2ShareLines for the new games', () => {
     )
   })
 
+  test('higher or lower: a square for each round', () => {
+    const state = {
+      done: true,
+      right: 2,
+      total: 3,
+      results: [{ right: true }, { right: false }, { right: true }]
+    }
+    expect(round2ShareLines({ type: 'higherLower' }, state, [])).toBe(
+      'Round 2: 2/3 higher or lower\n🟩⬛🟩'
+    )
+    expect(
+      round2ShareLines({ type: 'higherLower' }, { ...state, done: false }, [])
+    ).toBe('')
+  })
+
   test('build trail: the length, or gave up', () => {
     const game = { type: 'buildTrail' }
     expect(

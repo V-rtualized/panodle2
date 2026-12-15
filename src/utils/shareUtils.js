@@ -99,6 +99,7 @@ const plural = (count, one, many) => `${count} ${count === 1 ? one : many}`
  *   findIt: one square for each run: green within 100 m, yellow within
  *     300 m, black further.
  *   order: one square for each place, green when the run is right.
+ *   higherLower: one square for each round, green when the pick is right.
  *   buildTrail: the length only, no squares.
  *   crossword: the time when solved (seconds), else the words right; no
  *     squares.
@@ -161,6 +162,13 @@ export const round2ShareLines = (game, state, guesses, seconds = 0) => {
           part.placed.map((entry) => (entry.right ? '🟩' : '⬛')).join('')
         )
       ].join('\n')
+    }
+    case 'higherLower': {
+      if (!state.done) return ''
+      return lines(
+        `Round 2: ${state.right}/${state.total} higher or lower`,
+        state.results.map((result) => (result.right ? '🟩' : '⬛'))
+      )
     }
     case 'groups': {
       if (!state.done) return ''

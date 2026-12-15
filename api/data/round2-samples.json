@@ -150,6 +150,15 @@
           "star": true
         }
       ]
+    },
+    "2026-12-16": {
+      "type": "higherLower",
+      "runs": ["tree-time", "messerli-s-mile", "yeti", "b-1st"],
+      "rounds": [
+        { "by": "top", "ask": "higher" },
+        { "by": "bottom", "ask": "lower" },
+        { "by": "steepness", "ask": "higher" }
+      ]
     }
   }
 }

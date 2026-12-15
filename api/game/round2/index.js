@@ -6,7 +6,7 @@
  * Schedule format: { "games": { "YYYY-MM-DD": game } }. Each game has a
  * "type"; each type's file tells its other fields:
  *   trail.js, nameAll.js, findIt.js, mysteryTrail.js, buildTrail.js,
- *   order.js, groups.js, crossword.js
+ *   order.js, groups.js, crossword.js, higherLower.js
  * Every game may add "leaderboard": false (the default is true), and
  * "suggestions": false to show no list of run names while typing (the
  * default is true; Enter still fills a close match).
@@ -26,7 +26,8 @@ const TYPES = {
   buildTrail: require('./buildTrail'),
   order: require('./order'),
   groups: require('./groups'),
-  crossword: require('./crossword')
+  crossword: require('./crossword'),
+  higherLower: require('./higherLower')
 }
 
 const ROOT = path.join(__dirname, '..', '..', '..')

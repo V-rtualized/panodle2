@@ -19,6 +19,7 @@ import {
 } from './Round2Games'
 import GroupsRound from './GroupsRound'
 import CrosswordRound from './CrosswordRound'
+import HigherLowerRound from './HigherLowerRound'
 
 /**
  * Ski from one run to another: name runs, in any order, until they make a
@@ -143,7 +144,8 @@ const GAMES = {
   buildTrail: BuildTrailRound,
   order: OrderRound,
   groups: GroupsRound,
-  crossword: CrosswordRound
+  crossword: CrosswordRound,
+  higherLower: HigherLowerRound
 }
 
 /** Runs the guess box does not offer, by game type. */

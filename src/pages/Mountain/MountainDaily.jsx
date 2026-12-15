@@ -110,7 +110,7 @@ const useStayAtBottom = (scrollRef, contentRef, enabled, stage) => {
 
 // Game types with no map: the game fills the page (no map half, and the
 // phone's Map tab is off); the content keeps a readable width.
-const FULL_PAGE_TYPES = new Set(['order', 'groups', 'crossword'])
+const FULL_PAGE_TYPES = new Set(['order', 'groups', 'crossword', 'higherLower'])
 const FULL_PAGE_CONTENT_WIDTH = 640
 // Side padding of the panel's heading and content.
 const PANEL_SIDE_PADDING = 14
@@ -350,6 +350,8 @@ const round2Summary = (game, state) => {
       return state.won
         ? `all groups, ${plural(state.mistakes, 'mistake', 'mistakes')}`
         : `${state.scoredFound}/${game.groupCount} groups`
+    case 'higherLower':
+      return state.done ? `${state.right}/${state.total} right` : ''
     case 'crossword':
       if (!state.done) return ''
       return state.won
@@ -409,6 +411,7 @@ const round2MapState = (game, guesses, state) => {
       return { lit: keys([...trail, ...best]), marked: keys(trail) }
     }
     case 'order':
+    case 'higherLower':
       // Shown on the whole page, with no map.
       return { lit: [], marked: [] }
     default:
@@ -427,6 +430,7 @@ const round2NewestRun = (game, guesses, state) => {
     case 'order':
     case 'groups':
     case 'crossword':
+    case 'higherLower':
       // The player keeps their own view while looking around the map.
       return null
     default:
