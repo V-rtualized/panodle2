@@ -20,18 +20,22 @@
       "groups": [
         {
           "label": "Roads",
+          "hint": "You'd see these on a street sign",
           "runs": ["turnpike-1", "highway-1", "detour", "laresser-lane"]
         },
         {
           "label": "Body parts",
+          "hint": "From head to toe",
           "runs": ["cow-s-face", "heli-face", "c-spine", "ridgeback"]
         },
         {
           "label": "Things you do on skis",
+          "hint": "What you're doing, not where",
           "runs": ["triple-traverse", "eagle-glide", "surf", "showoff"]
         },
         {
           "label": "Has a number",
+          "hint": "Count on these",
           "runs": ["pi", "b-1st", "view-of-1000-peaks", "2-toby"]
         }
       ]
@@ -145,6 +149,7 @@
       "groups": [
         {
           "label": "Cat Tracks",
+          "hint": "Groomer's roads; type of terrain",
           "runs": [
             "triple-traverse",
             "laresser-lane",
@@ -154,6 +159,7 @@
         },
         {
           "label": "Whose Run? ('s)",
+          "hint": "Adopt-a-Run",
           "runs": [
             "devil-s-drop",
             "marker-s-mark",
@@ -163,6 +169,7 @@
         },
         {
           "label": "Zone in the name",
+          "hint": "Named after a larger piece",
           "runs": [
             "taynton-trail",
             "madson-s-mile",
@@ -172,6 +179,7 @@
         },
         {
           "label": "Alliteration",
+          "hint": "Tongue-twister territory",
           "runs": [
             "picture-perfect",
             "strobl-strasse",
