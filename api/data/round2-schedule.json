@@ -190,9 +190,8 @@
       ]
     },
     "2026-12-16": {
-      "type": "mysteryTrail",
-      "runs": ["orca", "fat-chance", "dunes", "laresser-lane", "downhill"],
-      "seconds": 180
+      "type": "findIt",
+      "runs": ["the-monster", "heli-high", "turnpike-1"]
     },
     "2026-12-17": {
       "type": "buildTrail",
@@ -206,8 +205,9 @@
       "seconds": 240
     },
     "2026-12-19": {
-      "type": "findIt",
-      "runs": ["the-monster", "heli-high", "turnpike-1"]
+      "type": "mysteryTrail",
+      "runs": ["orca", "fat-chance", "dunes", "laresser-lane", "downhill"],
+      "seconds": 180
     },
     "2026-12-21": {
       "type": "mysteryTrail",
