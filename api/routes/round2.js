@@ -1,9 +1,23 @@
 const express = require('express')
 const { isValidDate } = require('../runLists')
 const { listRound2, round2ForDate, checkRound2 } = require('../game/round2')
-const { getMountainDate, isOutYet } = require('../utils/mountainDate')
+const {
+  getMountainDate,
+  isOutYet,
+  LAST_GAME_DATE
+} = require('../utils/mountainDate')
+const { isPreviewKey } = require('../utils/previewKey')
 
 const router = express.Router()
+
+/**
+ * A day's round 2 may be played once it is out, or before that with the
+ * preview key (X-Preview-Key header). The preview only reads: nothing is
+ * saved and no leaderboard takes it.
+ */
+const canPlay = (req, date) =>
+  isOutYet(date) ||
+  (date <= LAST_GAME_DATE && isPreviewKey(req.get('X-Preview-Key')))
 
 const notOutYet = (res) =>
   res.status(404).json({ success: false, error: 'This puzzle is not out yet' })
@@ -21,7 +35,7 @@ router.get('/', (req, res) => {
       .status(400)
       .json({ success: false, error: 'Date must be YYYY-MM-DD' })
   }
-  if (!isOutYet(date)) return notOutYet(res)
+  if (!canPlay(req, date)) return notOutYet(res)
   res.json({ success: true, date, game: round2ForDate(date) })
 })
 
@@ -40,7 +54,7 @@ router.post('/check', (req, res) => {
       .status(400)
       .json({ success: false, error: 'Need a date and a guesses list' })
   }
-  if (!isOutYet(date)) return notOutYet(res)
+  if (!canPlay(req, date)) return notOutYet(res)
   const state = checkRound2(date, guesses, Boolean(finished))
   if (!state) {
     return res

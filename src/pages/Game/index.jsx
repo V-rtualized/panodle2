@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useParams } from 'react-router-dom'
 import Daily from './Daily'
 import Archive from './Archive'
 import ClosedForTheYear from './ClosedForTheYear'
+import PreviewRound2 from './PreviewRound2'
 import { getTodayMST, isClosed, isInArchive } from '../../utils/dateUtils'
 
 const DailyWrapper = () =>
@@ -12,6 +13,11 @@ const ArchiveWrapper = () => {
   const { date } = useParams()
   if (!isInArchive(date)) return <Navigate to="/game/archive" replace />
   return <Daily date={date} />
+}
+
+const PreviewWrapper = () => {
+  const { date } = useParams()
+  return <PreviewRound2 date={date} />
 }
 
 const Game = () => (
@@ -28,6 +34,7 @@ const Game = () => (
       <Route path="daily" element={<DailyWrapper />} />
       <Route path="archive" element={<Archive />} />
       <Route path="archive/:date" element={<ArchiveWrapper />} />
+      <Route path="preview/:date" element={<PreviewWrapper />} />
     </Routes>
   </div>
 )

@@ -54,8 +54,11 @@ export const api = {
     return response.json()
   },
 
-  getRound2: async (date) => {
-    const response = await fetch(`${API_BASE}/round2?date=${date}`)
+  // previewKey opens a day that is not out yet (a private preview).
+  getRound2: async (date, previewKey) => {
+    const response = await fetch(`${API_BASE}/round2?date=${date}`, {
+      headers: previewKey ? { 'X-Preview-Key': previewKey } : {}
+    })
     if (!response.ok) throw new Error('Failed to load round 2')
     return response.json()
   },
@@ -68,10 +71,13 @@ export const api = {
   },
 
   // guesses: run ids, oldest first. finished asks for the answers too.
-  checkRound2: async (date, guesses, finished = false) => {
+  checkRound2: async (date, guesses, finished = false, previewKey) => {
     const response = await fetch(`${API_BASE}/round2/check`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(previewKey ? { 'X-Preview-Key': previewKey } : {})
+      },
       body: JSON.stringify({ date, guesses, finished })
     })
     if (!response.ok) throw new Error('Failed to check round 2')
