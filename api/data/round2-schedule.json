@@ -284,11 +284,11 @@
     },
     "2026-12-30": {
       "type": "higherLower",
-      "runs": ["latte", "mocha", "cafe", "roy-s-run"],
+      "runs": ["stumbock-s", "picture-perfect", "delesalle", "out-rider"],
       "rounds": [
-        { "by": "steepness", "ask": "higher" },
-        { "by": "drop", "ask": "lower" },
-        { "by": "top", "ask": "higher" }
+        { "by": "bottom", "ask": "higher" },
+        { "by": "steepness", "ask": "lower" },
+        { "by": "drop", "ask": "higher" }
       ]
     },
     "2026-12-31": {
