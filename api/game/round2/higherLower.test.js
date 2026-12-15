@@ -166,7 +166,7 @@ test('higher or lower: the maker gives a valid game for any date, the same each 
     expect(() => higherLower.prepare(date, game)).not.toThrow()
     expect(makeHigherLower(date)).toEqual(game)
     const bys = game.rounds.map((round) => round.by)
-    expect([0, 1]).toContain(bys.indexOf('year'))
+    expect(bys[2]).not.toBe('year')
     expect(bys.includes('top') && bys.includes('bottom')).toBe(false)
     expect(game.runs.every(higherLower.isUsable)).toBe(true)
   }
@@ -180,10 +180,15 @@ test('higher or lower: the live schedule has the three games', () => {
     .filter(([, game]) => game.type === 'higherLower')
     .map(([date]) => date)
   expect(dates).toEqual(['2026-12-17', '2026-12-21', '2026-12-30'])
+  let yearRounds = 0
   dates.forEach((date) => {
     const game = schedule.games[date]
     expect(() => higherLower.prepare(date, game)).not.toThrow()
     const bys = game.rounds.map((round) => round.by)
-    expect([0, 1]).toContain(bys.indexOf('year'))
+    expect(bys.includes('top') && bys.includes('bottom')).toBe(false)
+    expect(new Set(game.rounds.map((round) => round.ask)).size).toBe(2)
+    yearRounds += bys.filter((by) => by === 'year').length
   })
+  // One question about the year a run opened, over all three days.
+  expect(yearRounds).toBe(1)
 })

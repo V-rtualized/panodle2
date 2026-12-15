@@ -41,8 +41,9 @@ const shuffled = (random, list) => {
 }
 
 /**
- * The game for `date`: one round is by year, round 1 or round 2; the other
- * two use other measures. Taynton Bowl runs are never used. `avoid`: run ids not to use (for example those of
+ * The game for `date`. A year round, if any, is round 1 or 2. Taynton
+ * Bowl runs are never used. The live games were picked by hand; this is
+ * for quick drafts. `avoid`: run ids not to use (for example those of
  * nearby dates). Throws when no game fits after many tries.
  */
 const makeHigherLower = (date, avoid = []) => {
@@ -51,10 +52,9 @@ const makeHigherLower = (date, avoid = []) => {
   const allIds = runs
     .map((run) => run.id)
     .filter((id) => !skip.has(id) && isUsable(id))
-  const others = Object.keys(MEASURES).filter((by) => by !== 'year')
   for (let attempt = 0; attempt < 500; attempt += 1) {
-    const bys = shuffled(random, others).slice(0, GAPS.length - 1)
-    bys.splice(Math.floor(random() * 2), 0, 'year')
+    const bys = shuffled(random, Object.keys(MEASURES)).slice(0, GAPS.length)
+    if (bys.indexOf('year') === GAPS.length - 1) continue
     // A run's top and bottom go together, so a game uses one of them.
     if (bys.includes('top') && bys.includes('bottom')) continue
     const asks = bys.map(() => pickFrom(random, ['higher', 'lower']))
