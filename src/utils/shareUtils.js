@@ -165,9 +165,12 @@ export const round2ShareLines = (game, state, guesses, seconds = 0) => {
     case 'groups': {
       if (!state.done) return ''
       const mistakes = plural(state.mistakes, 'mistake', 'mistakes')
+      const hintCount = state.hints?.length ?? 0
+      const hints =
+        hintCount > 0 ? `, ${plural(hintCount, 'hint', 'hints')}` : ''
       const title = state.won
-        ? `Round 2: all ${game.groupCount} groups, ${mistakes}`
-        : `Round 2: ${state.scoredFound}/${game.groupCount} groups`
+        ? `Round 2: all ${game.groupCount} groups, ${mistakes}${hints}`
+        : `Round 2: ${state.scoredFound}/${game.groupCount} groups${hints}`
       // One row for each try, a square for each run's group.
       const rows = state.tries.map((groups) =>
         groups.map((group) => GROUP_SQUARES[group]).join('')

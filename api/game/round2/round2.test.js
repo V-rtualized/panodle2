@@ -286,6 +286,104 @@ test('groups: no score before the score is fixed', () => {
   expect(scoreRound2(GROUPS, [SUN, SIX_WRONG[0]])).toBeNull()
 })
 
+const W = SIX_WRONG
+
+test('groups: a hint every 2 wrong tries, for the easiest group not found', () => {
+  const one = checkRound2(GROUPS, [W[0], 'hint'])
+  expect(one.hints).toEqual([])
+  expect(one.hintsToUse).toBe(0)
+  expect(one.triesToNextHint).toBe(1)
+
+  const two = checkRound2(GROUPS, [W[0], W[1]])
+  expect(two.hintsToUse).toBe(1)
+  expect(two.triesToNextHint).toBe(2)
+  const used = checkRound2(GROUPS, [W[0], W[1], 'hint'])
+  expect(used.hints).toEqual([
+    { difficulty: 0, hint: 'Names that start with "Sun"' }
+  ])
+  expect(used.hintsToUse).toBe(0)
+
+  // Green found already: the hint is for Blue.
+  const blue = checkRound2(GROUPS, [SUN, W[0], W[1], 'hint'])
+  expect(blue.hints.map((hint) => hint.difficulty)).toEqual([1])
+})
+
+test('groups: a hint is never used twice; a found hinted group is passed over', () => {
+  const state = checkRound2(GROUPS, [
+    W[0],
+    W[1],
+    'hint',
+    'hint',
+    W[2],
+    W[3],
+    SUN,
+    'hint'
+  ])
+  expect(state.hints.map((hint) => hint.difficulty)).toEqual([0, 1])
+  expect(state.hintsToUse).toBe(0)
+  // A "hint" with none to use is skipped for good.
+  const early = checkRound2(GROUPS, ['hint', W[0], W[1]])
+  expect(early.hints).toEqual([])
+  expect(early.hintsToUse).toBe(1)
+})
+
+test('groups: no more hints than groups left; none once done', () => {
+  // Two groups left, six wrong tries (three hints' worth): two to use.
+  const mixes = [
+    [0, 1, 0, 1],
+    [0, 2, 0, 1],
+    [0, 1, 0, 2],
+    [1, 2, 2, 3],
+    [0, 3, 1, 3],
+    [2, 3, 0, 3]
+  ].map(([a, b, c, d]) => [SUN[a], SUN[b], CAT[c], CAT[d]])
+  const state = checkRound2(GROUPS, [TAYNTON, GLADES, ...mixes])
+  expect(state.mistakes).toBe(6)
+  expect(state.hintsToUse).toBe(2)
+  const done = checkRound2(GROUPS, [SUN, ...W], true)
+  expect(done.hintsToUse).toBe(0)
+})
+
+test('groups: hints do not change the score', () => {
+  const plain = scoreRound2(GROUPS, [SUN, ...W])
+  const hinted = scoreRound2(GROUPS, [
+    SUN,
+    W[0],
+    W[1],
+    'hint',
+    W[2],
+    W[3],
+    'hint',
+    W[4],
+    W[5]
+  ])
+  expect(hinted).toEqual(plain)
+})
+
+test('groups: a group may have its own hint text', () => {
+  const groups = require('./groups')
+  const game = groups.prepare('2099-01-01', {
+    groups: [
+      { label: 'Sun', hint: 'Look up', runs: SUN },
+      { label: 'Cat Tracks', runs: CAT }
+    ]
+  })
+  const wrong = [
+    [SUN[0], SUN[1], CAT[0], CAT[1]],
+    [SUN[0], SUN[2], CAT[0], CAT[1]]
+  ]
+  const state = groups.check(game, [...wrong, 'hint'], false)
+  expect(state.hints).toEqual([{ difficulty: 0, hint: 'Look up' }])
+  expect(() =>
+    groups.prepare('2099-01-01', {
+      groups: [
+        { label: 'Sun', hint: ' ', runs: SUN },
+        { label: 'Cat Tracks', runs: CAT }
+      ]
+    })
+  ).toThrow(/"hint" must be text/)
+})
+
 test('groups: rank by groups found, then mistakes', () => {
   const perfect = scoreRound2(GROUPS, [TAYNTON, SUN, GLADES, CAT])
   expect(perfect.result).toEqual({ found: 4, total: 4, mistakes: 0 })

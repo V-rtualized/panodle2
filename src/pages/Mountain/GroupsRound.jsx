@@ -8,6 +8,9 @@ const GROUP_COLOURS = ['#15803d', '#1d4ed8', '#0b1120', '#6b21a8']
 
 const tryKey = (ids) => [...ids].sort().join(',')
 
+// The guess that uses a hint (see api/game/round2/groups.js).
+const HINT_GUESS = 'hint'
+
 const shuffled = (items) => {
   const next = [...items]
   for (let i = next.length - 1; i > 0; i -= 1) {
@@ -56,6 +59,30 @@ const GroupBar = ({ group, isMissed }) => (
     <div style={{ fontSize: 13, color: '#e2e8f0' }}>
       {group.runs.map((run) => run.name).join(', ')}
     </div>
+  </div>
+)
+
+/** A hint the player used, for a group not found yet. */
+const HintLine = ({ hint }) => (
+  <div
+    style={{
+      display: 'flex',
+      alignItems: 'center',
+      gap: 8,
+      padding: '8px 12px',
+      borderRadius: 10,
+      background: 'rgba(51, 65, 85, 0.55)',
+      borderLeft: `4px solid ${GROUP_COLOURS[hint.difficulty]}`,
+      fontSize: 13
+    }}>
+    <DifficultyIcon
+      difficulty={GROUP_DIFFICULTIES[hint.difficulty]}
+      size={12}
+    />
+    <span style={{ color: '#94a3b8', fontWeight: 700 }}>
+      {GROUP_DIFFICULTIES[hint.difficulty]} hint:
+    </span>
+    <span style={{ fontWeight: 800 }}>{hint.hint}</span>
   </div>
 )
 
@@ -122,7 +149,10 @@ const scoreText = (state, groupCount) =>
     : `Out of mistakes. Your score: ${state.scoredFound}/${groupCount} groups.`
 
 /**
- * Groups: sort the runs into groups of four. Select four runs and submit;
+ * Groups: sort the runs into groups of four.
+ * Every 2 wrong tries unlock a hint; using one shows the hint of the
+ * easiest group not found or hinted yet. With one mistake left, the
+ * player is told to try a hint when they have one. Select four runs and submit;
  * a wrong try is a mistake, and three runs of one group show "One away".
  * Found groups show as bars in their difficulty colour (Green easiest,
  * Double Black hardest). A try already made is not sent again.
@@ -167,6 +197,18 @@ const GroupsRound = ({ game, round2 }) => {
     (keepGoing || (state?.solved ?? []).some((group) => group.unscored))
   const isChoosing = isOutOfMistakes && !isUnscored && !isOver
   const open = order.filter((id) => !solvedIds.has(id))
+  const hintsToUse = state?.hintsToUse ?? 0
+  const solvedLevels = new Set(
+    (state?.solved ?? []).map((group) => group.difficulty)
+  )
+  const openHints = (state?.hints ?? []).filter(
+    (hint) => !solvedLevels.has(hint.difficulty)
+  )
+  // Groups no hint covers yet: when none are left, no more hints come.
+  const moreHints =
+    (state?.hints?.length ?? 0) + solvedLevels.size < game.groupCount
+  const isLastMistake =
+    !isUnscored && !isOutOfMistakes && state?.mistakesLeft === 1
   const triedKeys = new Set(
     round2.guesses.filter(Array.isArray).map((ids) => tryKey(ids))
   )
@@ -189,6 +231,11 @@ const GroupsRound = ({ game, round2 }) => {
     }
     setMessage(null)
     round2.guess([...selected])
+  }
+
+  const takeHint = () => {
+    setMessage(null)
+    round2.guess(HINT_GUESS)
   }
 
   const showAnswersButton = (
@@ -221,6 +268,8 @@ const GroupsRound = ({ game, round2 }) => {
           </div>
           <div style={{ fontSize: 13, color: '#94a3b8' }}>
             Your score is saved. You can keep going for fun, or see the answers.
+            {hintsToUse > 0 &&
+              ` You have ${plural(hintsToUse, 'hint', 'hints')} to use if you keep going.`}
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button
@@ -235,6 +284,13 @@ const GroupsRound = ({ game, round2 }) => {
       )}
       {!isOver && !isChoosing && (
         <>
+          {openHints.length > 0 && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+              {openHints.map((hint) => (
+                <HintLine key={hint.difficulty} hint={hint} />
+              ))}
+            </div>
+          )}
           <div
             style={{
               display: 'grid',
@@ -271,6 +327,33 @@ const GroupsRound = ({ game, round2 }) => {
               total={game.mistakes}
             />
           )}
+          {isLastMistake ? (
+            <div
+              style={{
+                textAlign: 'center',
+                fontSize: 13,
+                fontWeight: 800,
+                color: '#fca5a5'
+              }}>
+              {hintsToUse > 0
+                ? `Last mistake! Try a hint before your next guess.`
+                : 'Last mistake!'}
+            </div>
+          ) : (
+            hintsToUse === 0 &&
+            moreHints &&
+            state && (
+              <div
+                style={{
+                  textAlign: 'center',
+                  fontSize: 12,
+                  color: '#64748b'
+                }}>
+                Next hint after{' '}
+                {plural(state.triesToNextHint, 'more mistake', 'more mistakes')}
+              </div>
+            )
+          )}
           <div
             style={{
               display: 'flex',
@@ -296,6 +379,17 @@ const GroupsRound = ({ game, round2 }) => {
                 opacity: selected.length === 0 ? 0.45 : 1
               }}>
               Deselect all
+            </button>
+            <button
+              type="button"
+              disabled={hintsToUse === 0}
+              onClick={takeHint}
+              style={{
+                ...buttonStyle(isLastMistake && hintsToUse > 0),
+                opacity: hintsToUse === 0 ? 0.45 : 1,
+                cursor: hintsToUse === 0 ? 'default' : 'pointer'
+              }}>
+              {hintsToUse > 0 ? `Hint (${hintsToUse})` : 'Hint'}
             </button>
             <button
               type="button"

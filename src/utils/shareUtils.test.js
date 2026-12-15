@@ -134,3 +134,18 @@ test('crossword share text: the time when solved, else the words right', () => {
   ).toBe('Round 2: gave up, 8/10 words')
   expect(round2ShareLines(game, { done: false, won: false })).toBe('')
 })
+
+test('groups share text counts the hints used', () => {
+  const game = { type: 'groups', groupCount: 4 }
+  const state = {
+    done: true,
+    won: true,
+    mistakes: 2,
+    scoredFound: 4,
+    hints: [{ difficulty: 0, hint: 'Sun' }],
+    tries: [[0, 0, 0, 0]]
+  }
+  expect(round2ShareLines(game, state, [])).toBe(
+    'Round 2: all 4 groups, 2 mistakes, 1 hint\n🟩🟩🟩🟩'
+  )
+})

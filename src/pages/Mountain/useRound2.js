@@ -40,8 +40,9 @@ export const useRound2 = (date, game, startedAt) => {
   const isFinished = stopped || isTimeUp
   // A trail run that did not fit may be named again later, and "find it"
   // may select the same run for two names. A crossword's guess is the
-  // whole grid, which may come back to an earlier one.
-  const allowRepeats = ['buildTrail', 'findIt', 'crossword'].includes(
+  // whole grid, which may come back to an earlier one. Groups may use
+  // "hint" more than once (the server skips a repeated try).
+  const allowRepeats = ['buildTrail', 'findIt', 'crossword', 'groups'].includes(
     game?.type
   )
 

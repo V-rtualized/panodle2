@@ -1,6 +1,6 @@
 /**
- * { "type": "groups", "groups": [{ "label": text, "runs": [4 run ids] },
- *   ...], "mistakes"?: number }
+ * { "type": "groups", "groups": [{ "label": text, "runs": [4 run ids],
+ *   "hint"?: text }, ...], "mistakes"?: number }
  * Sort the runs into their groups of four. A try is four runs; a wrong try
  * is a mistake. After `mistakes` of them (default 6) the score is fixed;
  * the player may then keep going, unscored, or ask for the answers.
@@ -8,6 +8,10 @@
  * Green (easiest), then Blue, Black, Double Black (hardest).
  * The server does not check a label; it only shows it once the group is
  * found. Score: groups found, then fewest mistakes.
+ * Hints: every 2 wrong tries (scored or not) unlock a hint. A guess of
+ * "hint" uses one: it shows the hint of the easiest group not yet found
+ * or hinted. A group's hint is its "hint", or else its label. Hints do not
+ * change the score.
  * Runs may include the name-only runs (see nameOnlyRuns in
  * api/data/osm-runs.json), such as Sunbird.
  */
@@ -31,6 +35,10 @@ const checkRunIds = (date, ids) =>
 const GROUP_SIZE = 4
 const DIFFICULTIES = ['Green', 'Blue', 'Black', 'Double Black']
 const DEFAULT_MISTAKES = 6
+// Wrong tries for each hint.
+const MISTAKES_PER_HINT = 2
+// The guess that uses a hint, in place of a try.
+const HINT_GUESS = 'hint'
 
 const prepare = (date, game) => {
   const groups = game.groups
@@ -51,6 +59,12 @@ const prepare = (date, game) => {
       throw new Error(
         `${date}: group ${index + 1} must list ${GROUP_SIZE} run ids`
       )
+    }
+    if (
+      'hint' in group &&
+      (typeof group.hint !== 'string' || !group.hint.trim())
+    ) {
+      throw new Error(`${date}: group ${index + 1} "hint" must be text`)
     }
     checkRunIds(date, group.runs)
   })
@@ -101,8 +115,14 @@ const solvedGroup = (game, index) => ({
   runs: game.groups[index].runs.map(publicRun)
 })
 
+const groupHint = (game, index) => ({
+  difficulty: index,
+  hint: game.groups[index].hint ?? game.groups[index].label
+})
+
 /**
- * guesses: tries, oldest first; each try is four run ids. A try that is
+ * guesses: tries, oldest first; each try is four run ids, or "hint" to use
+ * a hint (one with none to use does nothing). A try that is
  * not four runs of the game, uses a found group's run, or repeats an
  * earlier try, does not count.
  *
@@ -121,10 +141,22 @@ const check = (game, guesses, finished) => {
   let mistakes = 0
   let scoredFound = 0
   let oneAway = false
+  let wrongTries = 0
+  const hinted = []
   const isScored = () =>
     mistakes < game.mistakes && solved.length < game.groups.length
   ;(Array.isArray(guesses) ? guesses : []).forEach((value) => {
     if (solved.length === game.groups.length) return
+    if (value === HINT_GUESS) {
+      if (hinted.length >= Math.floor(wrongTries / MISTAKES_PER_HINT)) return
+      // The easiest group not yet found or hinted (groups are in
+      // difficulty order).
+      const next = game.groups.findIndex(
+        (group, index) => !solvedSet.has(index) && !hinted.includes(index)
+      )
+      if (next !== -1) hinted.push(next)
+      return
+    }
     const ids = cleanTry(game, value)
     if (!ids) return
     if (ids.some((id) => solvedSet.has(game.groupOf.get(id)))) return
@@ -146,12 +178,18 @@ const check = (game, guesses, finished) => {
       oneAway = false
     } else {
       if (scored) mistakes += 1
+      wrongTries += 1
       oneAway = most === GROUP_SIZE - 1
     }
   })
   const allFound = solved.length === game.groups.length
   const won = scoredFound === game.groups.length
   const done = allFound || Boolean(finished)
+  const unlocked = Math.floor(wrongTries / MISTAKES_PER_HINT)
+  // Hints to use: at most one for each group neither found nor hinted.
+  const hintable = game.groups.filter(
+    (group, index) => !solvedSet.has(index) && !hinted.includes(index)
+  ).length
   const state = {
     done,
     won,
@@ -161,6 +199,9 @@ const check = (game, guesses, finished) => {
     mistakesLeft: game.mistakes - mistakes,
     oneAway: !done && oneAway,
     seenCount: seen.size,
+    hints: hinted.map((index) => groupHint(game, index)),
+    hintsToUse: done ? 0 : Math.min(unlocked - hinted.length, hintable),
+    triesToNextHint: MISTAKES_PER_HINT - (wrongTries % MISTAKES_PER_HINT),
     solved: solved.map(({ index, scored }) => ({
       ...solvedGroup(game, index),
       ...(scored ? {} : { unscored: true })
@@ -196,4 +237,4 @@ const score = (game, state) =>
       }
     : null
 
-module.exports = { prepare, check, score }
+module.exports = { prepare, check, score, HINT_GUESS }
