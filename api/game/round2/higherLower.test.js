@@ -191,4 +191,15 @@ test('higher or lower: the live schedule has the three games', () => {
   })
   // One question about the year a run opened, over all three days.
   expect(yearRounds).toBe(1)
+  // At most one day shows the same run in every round.
+  const sameRunDays = dates.filter((date) => {
+    const game = higherLower.prepare(date, schedule.games[date])
+    const [first, ...rest] = game.rounds.map((round) => round.pair)
+    return first.some((id) => rest.every((pair) => pair.includes(id)))
+  })
+  expect(sameRunDays).toHaveLength(1)
+  // Dec 17 asks nothing about vertical drop.
+  expect(
+    schedule.games['2026-12-17'].rounds.map((round) => round.by)
+  ).not.toContain('drop')
 })
