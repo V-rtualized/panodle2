@@ -179,7 +179,7 @@ test('higher or lower: the live schedule has the three games', () => {
   const dates = Object.entries(schedule.games)
     .filter(([, game]) => game.type === 'higherLower')
     .map(([date]) => date)
-  expect(dates).toEqual(['2026-12-17', '2026-12-21', '2026-12-30'])
+  expect(dates).toEqual(['2026-12-17', '2026-12-20', '2026-12-30'])
   let yearRounds = 0
   dates.forEach((date) => {
     const game = schedule.games[date]
