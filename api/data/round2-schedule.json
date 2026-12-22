@@ -248,6 +248,25 @@
       ]
     },
     "2026-12-22": {
+      "type": "order",
+      "runs": ["cafe", "orca", "elmo", "trigger"],
+      "by": ["steepness", "length"]
+    },
+    "2026-12-23": {
+      "type": "trail",
+      "from": "picture-perfect",
+      "to": "ostrander-alley"
+    },
+    "2026-12-24": {
+      "type": "findIt",
+      "runs": ["loose-moose", "secret-forest", "alive-glades"]
+    },
+    "2026-12-25": {
+      "type": "nameAll",
+      "terrain": "Cat Track",
+      "seconds": 240
+    },
+    "2026-12-26": {
       "type": "crossword",
       "words": [
         {
@@ -364,25 +383,6 @@
           "clue": "Ride the waves"
         }
       ]
-    },
-    "2026-12-23": {
-      "type": "order",
-      "runs": ["cafe", "orca", "elmo", "trigger"],
-      "by": ["steepness", "length"]
-    },
-    "2026-12-24": {
-      "type": "trail",
-      "from": "picture-perfect",
-      "to": "ostrander-alley"
-    },
-    "2026-12-25": {
-      "type": "nameAll",
-      "terrain": "Cat Track",
-      "seconds": 240
-    },
-    "2026-12-26": {
-      "type": "findIt",
-      "runs": ["loose-moose", "secret-forest", "alive-glades"]
     },
     "2026-12-27": {
       "type": "order",
