@@ -266,6 +266,96 @@
       "terrain": "Cat Track",
       "seconds": 240
     },
+    "2026-12-26": {
+      "type": "crossword",
+      "words": [
+        {
+          "word": "GLADES",
+          "x": 3,
+          "y": 0,
+          "dir": "across",
+          "clue": "A terrain; the theme of this crossword",
+          "star": true
+        },
+        {
+          "word": "CLIFFGLADES",
+          "x": 0,
+          "y": 2,
+          "dir": "across",
+          "clue": "The lowest double black on the mountain"
+        },
+        {
+          "word": "HIDEAWAY",
+          "x": 3,
+          "y": 4,
+          "dir": "across",
+          "clue": "Secret retreat"
+        },
+        {
+          "word": "GUNBARREL",
+          "x": 6,
+          "y": 6,
+          "dir": "across",
+          "clue": "Another piece of the whole that 2 Down is a piece of"
+        },
+        {
+          "word": "OUTERLIMITS",
+          "x": 4,
+          "y": 9,
+          "dir": "across",
+          "clue": "The far edges of what's possible"
+        },
+        {
+          "word": "TIGHTSPOTS",
+          "x": 4,
+          "y": 12,
+          "dir": "across",
+          "clue": "Sticky situation"
+        },
+        {
+          "word": "ELKHORN",
+          "x": 0,
+          "y": 14,
+          "dir": "across",
+          "clue": "The antler of a big deer"
+        },
+        {
+          "word": "SIDEWINDER",
+          "x": 8,
+          "y": 0,
+          "dir": "down",
+          "clue": "A rattlesnake; the newest run on this crossword"
+        },
+        {
+          "word": "TRIGGER",
+          "x": 12,
+          "y": 0,
+          "dir": "down",
+          "clue": "The steepest run on this crossword"
+        },
+        {
+          "word": "MARSHALL",
+          "x": 14,
+          "y": 0,
+          "dir": "down",
+          "clue": "Old West lawman"
+        },
+        {
+          "word": "ALIVEGLADES",
+          "x": 1,
+          "y": 1,
+          "dir": "down",
+          "clue": "The trees are living"
+        },
+        {
+          "word": "ZONETWO",
+          "x": 4,
+          "y": 8,
+          "dir": "down",
+          "clue": "Leads to coffee; a sequel with no prequel"
+        }
+      ]
+    },
     "2026-12-27": {
       "type": "order",
       "runs": [
